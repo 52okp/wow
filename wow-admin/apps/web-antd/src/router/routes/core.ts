@@ -1,0 +1,3 @@
+import type {RouteRecordRaw} from 'vue-router';
+const fallbackNotFoundRoute:RouteRecordRaw={path:'/:path(.*)*',name:'FallbackNotFound',component:()=>import('#/views/_core/fallback/not-found.vue'),meta:{title:'页面不存在',hideInMenu:true,hideInTab:true}};
+const coreRoutes:RouteRecordRaw[]=[{path:'/',name:'Root',component:()=>import('#/layouts/basic.vue'),redirect:'/overview',meta:{title:'首页',hideInBreadcrumb:true},children:[]},{path:'/auth',name:'Authentication',component:()=>import('#/layouts/auth.vue'),redirect:'/auth/login',meta:{title:'登录',hideInTab:true},children:[{path:'login',name:'Login',component:()=>import('#/views/_core/authentication/login.vue'),meta:{title:'管理员登录'}}]}];export{coreRoutes,fallbackNotFoundRoute};

@@ -1,0 +1,6 @@
+<script setup lang="ts">
+import {ref,watch} from 'vue';import {Modal,Input,Pagination,Empty} from 'ant-design-vue';import {api} from '#/api/console';
+const props=defineProps<{open:boolean}>();const emit=defineEmits<{'update:open':[value:boolean];select:[url:string]}>();const rows=ref<any[]>([]);const total=ref(0);const page=ref(1);const q=ref('');
+async function load(){try{const r=await api('console/listing',undefined,{scope:'file',page:page.value,q:q.value});rows.value=r.list;total.value=r.total;}catch{}}
+watch(()=>props.open,v=>{if(v)load();});
+</script><template><Modal :open="open" title="选择已有图片" :footer="null" :width="760" @cancel="emit('update:open',false)"><Input v-model:value="q" placeholder="搜索文件名，回车查询" @press-enter="page=1;load()" /><div class="my-5 grid grid-cols-3 gap-3"><button v-for="item in rows.filter(x=>['png','jpg','jpeg','gif','webp','bmp'].includes(x.xext))" :key="item.id" class="overflow-hidden rounded border p-2 text-left" @click="emit('select',item.xurl)"><img :src="item.xurl" :alt="item.name" loading="lazy" class="h-28 w-full object-contain" /><p class="mt-2 truncate">{{item.name}}</p></button></div><Empty v-if="!rows.length" description="暂无素材" /><Pagination v-model:current="page" :total="total" :page-size="20" :show-size-changer="false" @change="load" /></Modal></template>

@@ -1,0 +1,1 @@
+import type {UserInfo} from '@vben/types';import {api} from '../console';export async function getUserInfoApi(){return api<UserInfo>('console/session');}

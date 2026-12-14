@@ -1,0 +1,1 @@
+<script setup lang="ts">import {AuthPageLayout} from '@vben/layouts';</script><template><AuthPageLayout app-name="魔兽世界无限" logo="/static/console/logo.svg" page-title="让每一份资料井然有序" page-description="资料维护 · 攻略创作 · 内容发布" /></template>

@@ -1,0 +1,4 @@
+<script setup lang="ts">
+import {computed} from 'vue';import {useRouter} from 'vue-router';import {BasicLayout,UserDropdown} from '@vben/layouts';import {useUserStore} from '@vben/stores';import {useAuthStore} from '#/store';
+const users=useUserStore();const auth=useAuthStore();const router=useRouter();const menus=computed(()=>[{text:'账号与密码',icon:'lucide:user-round',handler:()=>router.push('/profile')}]);
+</script><template><BasicLayout @clear-preferences-and-logout="auth.logout(false)"><template #user-dropdown><UserDropdown :avatar="users.userInfo?.avatar" :text="users.userInfo?.realName" :description="users.userInfo?.username" :menus="menus" tag-text="管理端" @logout="auth.logout(false)" @clear-preferences-and-logout="auth.logout(false)" /></template></BasicLayout></template>
