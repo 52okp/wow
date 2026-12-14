@@ -1,0 +1,496 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pages, pageUrl, recordUrl } from '../data/routes.mjs';
+import { recordsFor } from '../data/records.mjs';
+import DirectoryIcon from './DirectoryIcon.astro';
+import { directoryIconFile, sectionIconFile } from '../data/directory-icons.mjs';
+import { dungeonUrl } from '../data/dungeons.mjs';
+import ItemIcon from './ItemIcon.astro';
+import { firstMountGuideUrl, firstMountIconId } from '../data/first-mount.mjs';
+import { paladinWarhorseGuideUrl, paladinWarhorseIconFile } from '../data/paladin-warhorse.mjs';
+import { sleepingBagGuideUrl } from '../data/sleeping-bag.mjs';
+import FoodClassCards from './FoodClassCards.astro';
+
+const features = [
+  ['classes', '从职业资源、专精和职责入手，了解九个职业的玩法。'],
+  ['races', '按阵营查看种族特长与可选职业。'],
+  ['legacy', '用账号挑战获得的点数，规划冒险、充裕和专业三系特长。'],
+  ['commerce', '装填并上缴遭劫的板条箱，积累青睐以兑换配方和物资。'],
+  ['undermine-real', '在满级附近的五人本获取代币，前往藏宝海湾兑换装备、圣物和补给。'],
+  ['pvp', '按部位、装备等级和军衔要求查询荣誉装备。'],
+  ['camping', '查看帐篷、营火与专业设施的用途，以及休息和营地增益规则。'],
+  ['mega-servers', '了解大区规则集、位面、角色转移和拍卖行范围。'],
+  ['travel', '查询船只与飞艇的停靠顺序，包括前往泽风岛的航线。'],
+];
+
+function quickRecords(kind, picks) {
+  const { rows } = recordsFor(kind);
+  return picks.flatMap(([id, localName]) => {
+    const entry = rows.find(row => row.id === id);
+    if (!entry) return [];
+    const meta = kind === 'item'
+      ? '物品等级 ' + entry.level
+      : [entry.area, entry.level != null ? entry.level + ' 级' : ''].filter(Boolean).join(' · ');
+    return [{ name: localName ?? entry.name, href: recordUrl(kind, id), meta, itemId: kind === 'item' ? id : undefined, file: directoryIconFile('npcs', entry) }];
+  });
+}
+
+const featuredQuests = [
+  [79008, '舒适的睡袋 · 起始任务', 211527], [79007, '舒适的睡袋 · 起始任务', 211527],
+  [4182], [4903], [6502], [7848],
+].flatMap(([id, label, iconItemId]) => {
+  const quest = recordsFor('quest').rows.find(row => row.id === id);
+  return quest ? [{ ...quest, label: label ?? quest.name, iconItemId }] : [];
+});
+
+const dungeons = JSON.parse(readFileSync(resolve('public/data/library/dungeons.json'), 'utf8'));
+const dungeonLinks = [36, 33, 230].flatMap(id => {
+  const entry = dungeons.rows.find(row => row.id === id);
+  if (!entry) return [];
+  return [{
+    name: entry.name,
+    file: directoryIconFile('dungeons', entry),
+    href: dungeonUrl(entry.id),
+    meta: [entry.area, entry.level != null ? '建议 ' + entry.level + ' 级' : ''].filter(Boolean).join(' · '),
+  }];
+});
+
+const quickLookups = [
+  { title: '物品', page: 'items', links: quickRecords('item', [[19019], [19999], [13510]]) },
+  { title: '地下城', page: 'dungeons', links: dungeonLinks },
+  { title: 'NPC', page: 'npcs', links: quickRecords('npc', [[9023, '温德索尔元帅'], [639, '艾德温·范克里夫'], [334]]) },
+];
+
+const professionGroups = [
+  { title: '制造专业', skills: ['alchemy', 'blacksmithing', 'enchanting', 'engineering', 'leatherworking', 'tailoring'] },
+  { title: '采集专业', skills: ['herbalism', 'mining', 'skinning'] },
+  { title: '辅助技能', skills: ['cooking', 'first-aid', 'fishing'] },
+];
+---
+<section class="home-directory" aria-labelledby="home-quest-title">
+  <header class="home-directory-heading">
+    <h2 id="home-quest-title">任务</h2>
+    <a class="home-section-link" href={pageUrl('quests')}>查看全部任务</a>
+  </header>
+  <h3 class="home-quest-recommendation-title">特别推荐</h3>
+  <ul class="home-quest-recommendations">
+    <li>
+      <a class="home-quest-card" href={paladinWarhorseGuideUrl}>
+        <div class="home-quest-card-top">
+          <DirectoryIcon file={paladinWarhorseIconFile} />
+          <span class="home-quest-hot" aria-hidden="true">Hot</span>
+        </div>
+        <strong>圣骑士 40 级免费军马</strong>
+        <small>初级骑术也免费</small>
+      </a>
+    </li>
+    <li>
+      <a class="home-quest-card" href={firstMountGuideUrl}>
+        <div class="home-quest-card-top">
+          <ItemIcon id={firstMountIconId} />
+          <span class="home-quest-hot" aria-hidden="true">Hot</span>
+        </div>
+        <strong>40 级免费坐骑</strong>
+        <small>联盟、部落领取点</small>
+      </a>
+    </li>
+    <li>
+      <a class="home-quest-card" href={sleepingBagGuideUrl}>
+        <div class="home-quest-card-top">
+          <ItemIcon id={211527} />
+          <span class="home-quest-hot" aria-hidden="true">Hot</span>
+        </div>
+        <strong>舒适的睡袋</strong>
+        <small>14 级可接 · 六步路线</small>
+      </a>
+    </li>
+  </ul>
+  <ul class="home-quest-list">
+    {featuredQuests.map(quest => (
+      <li>
+        <a class="home-quest-link" href={recordUrl('quest', quest.id)}>
+          {quest.iconItemId
+            ? <ItemIcon id={quest.iconItemId} />
+            : <DirectoryIcon file={directoryIconFile('quests', quest)} />}
+          <span class="home-quest-copy">
+            <strong>{quest.label}</strong>
+            <small>{[quest.faction, quest.area].filter(Boolean).join(' · ')}</small>
+          </span>
+          {quest.requiredLevel > 0 && <span class="home-quest-level">{quest.requiredLevel} 级可接</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="home-directory home-food-directory" aria-labelledby="home-class-food-title">
+  <header class="home-directory-heading">
+    <h2 id="home-class-food-title" class="item-icon-label"><DirectoryIcon file={pages['class-food'].iconFileId} size={26} />职业食物推荐</h2>
+  </header>
+  <FoodClassCards />
+</section>
+
+<section class="home-directory" aria-labelledby="home-profession-title">
+  <header class="home-directory-heading">
+    <h2 id="home-profession-title">专业技能</h2>
+    <a class="home-section-link" href={pageUrl('professions')}>专业升级总览</a>
+  </header>
+  <div class="home-profession-grid">
+    {professionGroups.map(({title, skills}) => (
+      <section class:list={['home-directory-panel', { 'home-profession-wide': skills.length > 3 }]}>
+        <h3>{title}</h3>
+        <ul class="home-profession-list">
+          {skills.map(id => {
+            const professionId = 'profession-' + id;
+            const profession = pages[professionId];
+            const guideHref = profession.levelingGuide
+              ? pageUrl(profession.levelingGuide)
+              : pageUrl(professionId) + '#leveling-guide';
+            return (
+              <li class="home-profession">
+                <a class="home-profession-link" href={guideHref} aria-label={profession.title + ' 1–300 升级指南'}>
+                  <div class="home-profession-heading">
+                    <strong class="item-icon-label"><DirectoryIcon file={profession.iconFileId} size={24} />{profession.title}</strong>
+                    <span class="home-profession-route" aria-hidden="true">1–300</span>
+                  </div>
+                  <p>{profession.description}</p>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<section class="home-directory" aria-labelledby="home-feature-title">
+  <header class="home-directory-heading">
+    <h2 id="home-feature-title">特色系统</h2>
+  </header>
+  <ul class="home-feature-grid">
+    {features.map(([id, description]) => (
+      <li>
+        <a href={pageUrl(id)} class="home-feature-card">
+          <strong class="item-icon-label"><DirectoryIcon file={sectionIconFile(id, pages[id])} />{pages[id].title}</strong>
+          <span>{description}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="home-directory" aria-labelledby="home-lookup-title">
+  <header class="home-directory-heading">
+    <h2 id="home-lookup-title">大家都在查</h2>
+    <a class="home-section-link" href="/search/">站内搜索</a>
+  </header>
+  <div class="home-lookup-grid">
+    {quickLookups.map(({title, page, links}) => (
+      <section class="home-directory-panel">
+        <h3><a href={pageUrl(page)}>{title}</a></h3>
+        <ul class="home-lookup-list">
+          {links.map(link => (
+            <li>
+              <a href={link.href} data-tooltip={link.itemId ? 'item:' + link.itemId : undefined}>
+                <span class="item-icon-label">
+                  {link.itemId ? <ItemIcon id={link.itemId} /> : <DirectoryIcon file={link.file} size={24} />}{link.name}
+                </span>
+                {link.meta && <small>{link.meta}</small>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .home-directory {
+    margin-top: 2.45rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .home-directory-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    margin-bottom: .8rem;
+    flex-wrap: wrap;
+  }
+
+  .home-directory-heading h2 {
+    color: var(--ink);
+    font-size: clamp(1.22rem, 1rem + .72vw, 1.55rem);
+    line-height: 1.3;
+    letter-spacing: .025em;
+  }
+
+  .home-section-link {
+    color: var(--navy);
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+
+  .home-feature-grid,
+  .home-lookup-list,
+  .home-quest-recommendations,
+  .home-quest-list,
+  .home-profession-list {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .68rem;
+  }
+
+  .home-food-directory { scroll-margin-top: 1rem; }
+
+  .home-feature-card,
+  .home-directory-panel {
+    border: 1px solid var(--line);
+    border-radius: .48rem;
+    background: var(--pale);
+  }
+
+  .home-feature-card {
+    display: grid;
+    height: 100%;
+    align-content: start;
+    gap: .38rem;
+    padding: .78rem .84rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .home-feature-card strong {
+    color: var(--navy);
+    font-size: .94rem;
+    font-weight: 700;
+  }
+
+  .home-feature-card span,
+  .home-profession p {
+    color: var(--muted);
+    font-size: .83rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .home-feature-card:hover,
+  .home-feature-card:focus-visible {
+    border-color: var(--accent-border);
+    background: var(--accent-tint);
+  }
+
+  .home-lookup-grid,
+  .home-profession-grid {
+    display: grid;
+    gap: .68rem;
+  }
+
+  .home-lookup-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-profession-grid { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+
+  .home-directory-panel {
+    min-width: 0;
+    padding: .73rem .76rem;
+  }
+
+  .home-directory-panel h3 {
+    margin-bottom: .54rem;
+    color: var(--navy);
+    font-size: .91rem;
+  }
+
+  .home-directory-panel h3 a { color: inherit; }
+
+  .home-lookup-list li + li { border-top: 1px solid var(--line); }
+
+  .home-lookup-list a {
+    display: grid;
+    gap: .18rem;
+    padding: .44rem .15rem;
+    color: var(--ink);
+    font-size: .85rem;
+    line-height: 1.32;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .home-lookup-list a:hover,
+  .home-lookup-list a:focus-visible {
+    color: var(--blue);
+  }
+
+  .home-lookup-list small {
+    color: var(--muted);
+    font-size: .77rem;
+  }
+
+  .home-quest-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem .6rem;
+    padding: .5rem;
+    border: 1px solid var(--line);
+    border-radius: .48rem;
+    background: var(--pale);
+  }
+
+  .home-quest-recommendation-title {
+    margin: 0 0 .38rem;
+    color: var(--navy);
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .home-quest-recommendations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .6rem;
+    max-width: 29rem;
+    margin-bottom: .8rem;
+  }
+
+  .home-quest-card {
+    display: grid;
+    align-content: start;
+    gap: .16rem;
+    height: 100%;
+    padding: .56rem .64rem;
+    border: 1px solid var(--line);
+    border-radius: .48rem;
+    background: var(--pale);
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .home-quest-card:hover, .home-quest-card:focus-visible {
+    border-color: var(--accent-border);
+    background: var(--accent-tint);
+  }
+
+  .home-quest-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .18rem; }
+  .home-quest-hot {
+    margin-inline-start: auto;
+    padding: .1rem .35rem;
+    border-radius: .28rem;
+    background: var(--warning);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+
+  .home-quest-card strong { font-size: .94rem; line-height: 1.35; }
+  .home-quest-card small { color: var(--muted); font-size: .75rem; line-height: 1.4; }
+
+  .home-quest-link {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .58rem .54rem;
+    border: 1px solid transparent;
+    border-radius: .34rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .home-quest-link:hover,
+  .home-quest-link:focus-visible {
+    border-color: var(--accent-border);
+    background: var(--accent-tint);
+  }
+
+  .home-quest-link :global(.item-icon) { flex: none; }
+  .home-quest-copy { display: grid; flex: 1; min-width: 0; gap: .18rem; }
+  .home-quest-copy strong { font-size: .9rem; overflow-wrap: anywhere; }
+  .home-quest-copy small { color: var(--muted); font-size: .8125rem; }
+  .home-quest-level {
+    flex: none;
+    padding: .18rem .42rem;
+    border-radius: .25rem;
+    background: var(--surface-muted);
+    color: var(--muted);
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+
+  .home-profession-list {
+    display: grid;
+    gap: .39rem .63rem;
+  }
+
+  .home-profession-wide .home-profession-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-profession { min-width: 0; }
+
+  .home-profession-link {
+    display: block;
+    height: 100%;
+    padding: .44rem .48rem;
+    border-radius: .32rem;
+    background: var(--surface-muted);
+    text-decoration: none;
+  }
+
+  .home-profession-link:hover,
+  .home-profession-link:focus-visible { background: var(--accent-tint); }
+
+  .home-profession-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem .45rem;
+    flex-wrap: wrap;
+  }
+
+  .home-profession-heading strong {
+    color: var(--navy);
+    font-weight: 650;
+    font-size: .86rem;
+  }
+
+  .home-profession-heading .home-profession-route {
+    color: var(--navy);
+    font-size: .78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-profession p { margin-top: .23rem; }
+
+  @media (max-width: 1000px) {
+    .home-profession-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-profession-wide { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 780px) {
+    .home-directory { margin-top: 1.75rem; }
+    .home-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-feature-card, .home-directory-panel { padding: .64rem; }
+    .home-quest-list { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  }
+
+  @media (max-width: 520px) {
+    .home-lookup-grid, .home-profession-grid { grid-template-columns: minmax(0, 1fr); }
+    .home-profession-wide .home-profession-list { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 360px) {
+    .home-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

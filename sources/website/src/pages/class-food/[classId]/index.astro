@@ -1,0 +1,277 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import DirectoryIcon from '../../../components/DirectoryIcon.astro';
+import { foodClasses } from '../../../data/class-food.mjs';
+import { pageUrl } from '../../../data/routes.mjs';
+
+export function getStaticPaths() {
+  return foodClasses.map(character => ({ params: { classId: character.id }, props: { character } }));
+}
+
+const { character } = Astro.props;
+const title = character.name + '食物推荐';
+const cookingGuide = pageUrl('guide-cooking');
+---
+<SiteLayout title={title + ' · 魔兽世界无限'} description={character.advice} canonicalPath={character.href} activeId="class-food">
+  <main class="content-width resource-page food-page" id="main-content" data-class-food data-pagefind-body>
+    <nav class="food-class-switch" aria-labelledby="food-class-switch-label" data-food-class-switch data-pagefind-ignore>
+      <span class="food-class-switch-label" id="food-class-switch-label">切换职业</span>
+      {foodClasses.map(entry => (
+        <a class="button item-icon-label" href={entry.href} aria-current={entry.id === character.id ? 'page' : undefined}>
+          <img class="item-icon" src={'/icons/' + entry.icon + '.webp'} alt="" width="20" height="20" decoding="async" />{entry.name}
+        </a>
+      ))}
+    </nav>
+
+    <header class="resource-heading">
+      <h1 class="item-icon-label" data-pagefind-meta="title"><DirectoryIcon file={character.icon} size={34} />{title}</h1>
+      <p class="resource-description">{character.advice}</p>
+    </header>
+
+    <div class="food-specialization">
+      <h2 id="food-specialization-title">{character.name}专精</h2>
+      <nav class="food-spec-nav" aria-labelledby="food-specialization-title">
+        {character.specs.map(spec => (
+          <a class="button item-icon-label" href={'#' + character.id + '-' + spec.id}>
+            <DirectoryIcon file={spec.icon} size={20} />{spec.name}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="food-filter-bar" data-pagefind-ignore>
+      <form class="food-filters" data-food-filters hidden aria-label="筛选食物">
+        <label>角色等级
+          <input class="resource-input" name="level" type="number" min="1" max="60" inputmode="numeric" placeholder="不限" />
+        </label>
+        <label>烹饪点数
+          <input class="resource-input" name="skill" type="number" min="0" max="300" inputmode="numeric" placeholder="不限" />
+        </label>
+        <label>制作设施
+          <select class="select" name="facility">
+            <option value="">全部设施</option>
+            <option value="fire">仅普通用火</option>
+          </select>
+        </label>
+        <button type="reset" class="button">清除筛选</button>
+      </form>
+      <p class="food-filter-status" data-food-status aria-live="polite" hidden></p>
+    </div>
+
+    <div class="food-class resource-section" id={character.id}>
+        {character.specs.map(spec => (
+          <section class="food-spec" id={character.id + '-' + spec.id} aria-labelledby={character.id + '-' + spec.id + '-title'} data-food-spec>
+            <header class="food-spec-heading">
+              <h2 class="item-icon-label" id={character.id + '-' + spec.id + '-title'}>
+                <DirectoryIcon file={spec.icon} size={24} />{spec.name}<span>{spec.role}</span>
+              </h2>
+            </header>
+            <p class="food-advice">{spec.advice}</p>
+            <div class="food-groups">
+              {spec.groups.map(group => (
+                <section class="food-group" data-food-group>
+                  <h3>{group.name}</h3>
+                  <ul class="food-recipes">
+                    {group.recipes.map(recipe => (
+                      <li data-food-recipe data-level={recipe.level} data-skill={recipe.skill} data-facility={recipe.facility}>
+                        <details class="food-recipe">
+                          <summary>
+                            <span class="food-recipe-main item-icon-label">
+                              <DirectoryIcon file={recipe.icon} size={25} />
+                              <strong>{recipe.name}</strong>
+                              <span class="food-effect">{recipe.effect}</span>
+                            </span>
+                            <span class="food-recipe-requirements">
+                              <span>烹饪 {recipe.skill} 点</span>
+                              <span>{recipe.level} 级可吃</span>
+                              <span class:list={['food-facility', { 'food-facility-oven': recipe.facility === 'oven' }]}>
+                                {recipe.facility === 'oven' ? '需要铁炉' : '普通烹饪用火'}
+                              </span>
+                            </span>
+                          </summary>
+                          <dl class="food-recipe-detail">
+                            <div><dt>每次制作材料</dt><dd>{recipe.materials}</dd></div>
+                            <div><dt>食谱怎么学</dt><dd>{recipe.source}</dd></div>
+                          </dl>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <p class="food-empty" data-food-empty hidden data-pagefind-ignore>当前条件下没有可制作且可食用的推荐。可清除筛选查看后续配方。</p>
+          </section>
+        ))}
+    </div>
+
+    <p class="food-oven-note">铁炉是制作条件，放置铁炉需要烹饪 300 点。成品的食用等级见各道食物。 <a href="https://www.wowhead.com/forever/item=279982/iron-oven">查看铁炉资料</a></p>
+
+    <section class="food-questions resource-section" aria-labelledby="food-questions-title">
+      <h2 id="food-questions-title">{character.name}食物推荐常见问题</h2>
+      <div class="food-questions-grid">
+        <details>
+          <summary>{'魔兽世界无限服' + character.name + '烹饪适合做哪些食物？'}</summary>
+          <p>{character.advice} <a href={'#' + character.id}>查看{character.name}食物推荐</a></p>
+        </details>
+        {character.specs.map(spec => (
+          <details>
+            <summary>{spec.question}</summary>
+            <p>{spec.advice} <a href={'#' + character.id + '-' + spec.id}>查看{spec.name}推荐</a></p>
+          </details>
+        ))}
+        <details>
+          <summary>没有铁炉，哪些推荐食物还能做？</summary>
+          <p>普通烹饪用火就能制作标有「普通烹饪用火」的食物。 <a href={'?facility=fire#' + character.id}>筛选无需铁炉的食物</a></p>
+        </details>
+        <details>
+          <summary>烹饪卡在 225，去哪学下一阶段？</summary>
+          <p><a href={cookingGuide}>查看烹饪升级指南</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../../runtime/class-food.js';
+</script>
+
+<style>
+  .food-class, .food-spec { scroll-margin-top: 5.25rem; }
+  .food-class-switch, .food-specialization, .food-spec-nav, .food-filter-bar, .food-filters,
+  .food-recipe-main, .food-recipe-requirements {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+  }
+  .food-class-switch { gap: .4rem; margin-bottom: 1.1rem; }
+  .food-class-switch-label { margin-inline-end: .2rem; color: var(--muted); font-size: .82rem; }
+  .food-class-switch .button { gap: .36rem; text-decoration: none; }
+  .food-class-switch .item-icon { object-position: center top; }
+  .food-class-switch .button[aria-current="page"] {
+    border-color: var(--accent-border);
+    background: var(--accent-tint);
+    color: var(--navy);
+  }
+  .food-specialization {
+    gap: .45rem .75rem;
+    padding: .55rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: .38rem;
+    background: var(--surface-muted);
+  }
+  .food-specialization h2 { margin: 0; color: var(--navy); font-size: .96rem; }
+  .food-spec-nav { gap: .35rem; }
+  .food-spec-nav .button { min-height: 2rem; padding: .24rem .6rem; }
+  .food-recipe summary:hover { background: var(--surface-muted); }
+  .food-questions {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .food-questions h2 { margin: 0 0 1rem; text-align: center; }
+  .food-questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .65rem .85rem;
+  }
+  .food-questions details {
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    background: var(--surface-raised);
+  }
+  .food-questions details[open] { border-color: var(--accent-border); }
+  .food-questions summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem;
+    min-height: 3rem;
+    padding: .72rem .9rem;
+    list-style: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .food-questions summary::-webkit-details-marker { display: none; }
+  .food-questions summary::after {
+    content: '';
+    flex: none;
+    width: .46rem;
+    height: .46rem;
+    border-right: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+    transform: translateY(-.12rem) rotate(45deg);
+  }
+  .food-questions details[open] summary::after { transform: translateY(.12rem) rotate(225deg); }
+  .food-questions summary:hover { background: var(--surface-muted); }
+  .food-questions p {
+    margin: 0;
+    padding: .72rem .9rem .85rem;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .food-questions a, .food-oven-note a {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+  .food-filter-bar { justify-content: space-between; margin-top: .55rem; }
+  .food-filters { gap: .42rem .75rem; }
+  .food-filters label { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; color: var(--muted); }
+  .food-filters :is(input, select, button) { min-height: 1.85rem; font-size: .82rem; }
+  .food-filters input { width: 4.25rem; padding: .18rem .36rem; }
+  .food-filters select { width: 7.1rem; padding-block: .18rem; padding-inline-start: .4rem; }
+  .food-filters button { padding: .18rem .48rem; font-weight: 500; }
+  .food-filter-status { margin: 0; font-size: .8rem; color: var(--muted); }
+  .food-spec-heading h2, .food-group h3 { margin: 0; }
+  .food-spec {
+    padding: .95rem .8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .food-spec-heading h2 { font-size: 1.12rem; }
+  .food-spec-heading h2 span { color: var(--muted); font-size: .84rem; font-weight: 500; }
+  .food-advice { margin: .45rem 0 .9rem; }
+  .food-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    align-items: start;
+    gap: .75rem;
+  }
+  .food-group h3 { font-size: .88rem; color: var(--muted); }
+  .food-recipes {
+    display: grid;
+    gap: .35rem;
+    list-style: none;
+    margin: .4rem 0 0;
+    padding: 0;
+  }
+  .food-recipe { border: 1px solid var(--line); border-radius: .28rem; background: var(--surface-raised); }
+  .food-recipe summary {
+    position: relative;
+    display: grid;
+    gap: .15rem;
+    padding: .38rem 1.7rem .38rem .55rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .food-recipe summary::-webkit-details-marker { display: none; }
+  .food-recipe summary::after { content: '+'; position: absolute; right: .58rem; top: .4rem; color: var(--muted); }
+  .food-recipe[open] summary::after { content: '−'; }
+  .food-effect { color: #38613c; font-size: .87rem; font-weight: 700; }
+  .food-recipe-requirements { margin-left: 2rem; font-size: .8rem; color: var(--muted); gap: .15rem .68rem; }
+  .food-facility { font-weight: 600; }
+  .food-facility-oven { color: #8a431d; }
+  .food-recipe-detail { margin: 0; padding: .55rem .65rem; border-top: 1px solid var(--line); font-size: .9rem; }
+  .food-recipe-detail div + div { margin-top: .3rem; }
+  .food-recipe-detail dt { font-weight: 700; }
+  .food-recipe-detail dd { margin: 0; }
+  .food-empty, .food-oven-note { color: var(--muted); font-size: .9rem; }
+  .food-oven-note { margin: .9rem .8rem 0; }
+  @media (max-width: 640px) {
+    .food-questions-grid { grid-template-columns: minmax(0, 1fr); }
+    .food-filters :is(input, select, button) { min-height: 2rem; }
+  }
+</style>

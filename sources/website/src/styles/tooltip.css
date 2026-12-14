@@ -1,0 +1,73 @@
+.site-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: .65rem .8rem;
+  border: 1px solid var(--tooltip-border);
+  border-radius: .35rem;
+  background: var(--tooltip-surface);
+  color: var(--tooltip-ink);
+  box-shadow: 0 .55rem 1.6rem #201a1252;
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.site-tooltip[hidden] {
+  display: none;
+}
+
+.site-tooltip__header {
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+}
+
+.site-tooltip__header .item-icon { width: 2.5rem; height: 2.5rem; }
+
+.site-tooltip__host { color: var(--tooltip-muted); font-size: .72rem; }
+
+.site-tooltip__footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  margin-top: .5rem;
+  padding-top: .42rem;
+  border-top: 1px solid var(--tooltip-line);
+  color: var(--tooltip-muted);
+  font-size: .75rem;
+}
+
+.site-tooltip__name {
+  margin: 0;
+  color: var(--tooltip-ink);
+  font-weight: 700;
+}
+
+.site-tooltip__name[data-quality="poor"] { color: var(--color-q-poor, #9d9d9d); }
+.site-tooltip__name[data-quality="common"] { color: var(--color-q-common, var(--tooltip-ink)); }
+.site-tooltip__name[data-quality="uncommon"] { color: var(--color-q-uncommon, #1eff00); }
+.site-tooltip__name[data-quality="rare"] { color: #74baff; }
+.site-tooltip__name[data-quality="epic"] { color: #d293ff; }
+.site-tooltip__name[data-quality="legendary"] { color: var(--color-q-legendary, #ff8000); }
+.site-tooltip__name[data-quality="heirloom"] { color: var(--color-q-heirloom, #e6cc80); }
+
+.site-tooltip__facts {
+  margin: .3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-tooltip__detail {
+  margin: .4rem 0 0;
+  padding-top: .35rem;
+  border-top: 1px solid var(--tooltip-line);
+  color: var(--tooltip-ink);
+  white-space: pre-line;
+}

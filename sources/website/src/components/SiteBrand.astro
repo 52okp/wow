@@ -1,0 +1,25 @@
+---
+import { siteHostname, siteMarkPath, siteName } from '../../site/identity.mjs';
+import { pageUrl } from '../data/routes.mjs';
+
+const { current = false, loading = 'eager' } = Astro.props;
+---
+<a class="brand" href={pageUrl('home')} aria-current={current ? 'page' : undefined}>
+  <img class="brand-mark" src={siteMarkPath} alt="" width="64" height="64" {loading} />
+  <span class="brand-wordmark">
+    <span class="brand-heading">
+      <span class="brand-title">{siteName}</span>
+      <span class="brand-disclaimer">非官方</span>
+    </span>
+    <span class="brand-url">{siteHostname}</span>
+  </span>
+</a>
+
+<style>
+  .brand { justify-self: start; text-decoration: none; }
+  .brand-wordmark { display: grid; gap: .18rem; line-height: 1.15; white-space: nowrap; }
+  .brand-title { color: var(--navy); font-size: clamp(.875rem, .52rem + .72vw, 1.125rem); letter-spacing: .01em; font-weight: 750; }
+  .brand-heading { display: flex; align-items: flex-start; gap: .35rem; }
+  .brand-url { color: var(--muted); font-size: .75rem; letter-spacing: .035em; font-weight: 600; }
+  .brand-disclaimer { margin-top: -.12rem; padding: .06rem .25rem; border: 1px solid var(--line-strong); border-radius: .25rem; background: var(--surface-muted); color: var(--muted); font-size: .6875rem; letter-spacing: 0; font-weight: 600; }
+</style>

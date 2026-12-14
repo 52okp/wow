@@ -1,0 +1,22 @@
+---
+import { pageUrl } from '../../data/routes.mjs';
+
+const auctionPath = pageUrl('auction');
+const canonical = new URL(auctionPath, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href={canonical.href}>
+    <title>实时拍卖行 | 魔兽世界无限</title>
+    <script define:vars={{ auctionPath }}>
+      location.replace(auctionPath + location.search + location.hash);
+    </script>
+  </head>
+  <body><a href={auctionPath}>打开实时拍卖行</a></body>
+</html>

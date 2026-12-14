@@ -1,0 +1,9 @@
+.backend-view .backend-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; }
+.backend-view .backend-controls input { max-width:100%; }
+.backend-view .backend-text { white-space:pre-wrap; }
+.backend-view .backend-image { max-width:100%; height:auto; border-radius:.4rem; }
+.backend-view .library-table td { overflow-wrap:anywhere; }
+.backend-view .backend-error { padding:1rem; border:1px solid var(--line); border-radius:.4rem; }
+.backend-view .resource-cards small { display:block; }
+.backend-view .library-pager { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
+.backend-view [hidden] { display:none !important; }

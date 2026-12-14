@@ -1,0 +1,56 @@
+.qr-cards,.home-directory ul.qr-cards.home-quest-recommendations{
+  max-width:none;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));
+  gap:10px;list-style:none;padding:0;margin:.4rem 0 1rem
+}
+.qr-cards>li{min-width:0}
+.qr-cards .home-quest-card,.qr-card>a{
+  display:flex;flex-direction:column;gap:4px;height:100%;padding:10px;background:var(--pale,#fff8e9);
+  border:1px solid var(--line,#d7c4a2);border-radius:8px;color:var(--navy,#10394e);text-decoration:none;overflow-wrap:anywhere
+}
+.qr-card>a:hover,.qr-card>a:focus-visible{border-color:#b38548;box-shadow:0 2px 8px #7d561724}
+.qr-card span{display:flex;align-items:start;justify-content:space-between;margin-bottom:3px}
+.qr-card b{font:bold 11px/1.4 system-ui;color:#fff;background:#983824;border-radius:4px;padding:1px 6px}
+.qr-card strong{font-size:.94rem;line-height:1.35}
+.qr-card small{color:#715c45;font-size:.78rem}
+.qr-card img,.qr-page h1 img,.qr-reward img{border-radius:5px;object-fit:cover;flex:none}
+.qr-directory{margin:1.2rem 0}
+.qr-directory h2,.qr-page h2{font-weight:700;font-size:1.3rem;color:#09344c;margin:0 0 12px}
+.qr-page{color:#342918;line-height:1.75;overflow-wrap:anywhere;--line-color:#d8c6a4;--paper:#fff9ec;--head:#f2e6cc;--ink:#093b54}
+.qr-page h1,.qr-reward{display:flex;align-items:center;gap:12px}
+.qr-page a{color:#0a5777;text-underline-offset:3px}
+.qr-page p{margin:.55rem 0;white-space:pre-line}
+.qr-page section{margin:28px 0;scroll-margin-top:18px}
+.qr-jumps,.qr-links,.qr-point{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.qr-jumps{margin:16px 0}
+.qr-alliance{--ink:#144f73;--paper:#edf5f6;--head:#dcecf0;--line-color:#90b0bb;--banner:url(/images/races/alliance-banner.webp);--crest:url(/images/races/alliance-crest.webp)}
+.qr-horde{--ink:#873b20;--paper:#fbefe4;--head:#f3dfcc;--line-color:#cfab90;--banner:url(/images/races/horde-banner.webp);--crest:url(/images/races/horde-crest.webp)}
+.qr-jumps a,.qr-page button,.qr-reward{padding:.45rem .85rem;background:var(--paper);border:1px solid var(--line-color);border-radius:7px;color:var(--ink);text-decoration:none;font-weight:650;cursor:pointer}
+.qr-jumps a:hover,.qr-page button:hover{background:var(--head)}
+.qr-cols{display:flex;align-items:start;gap:16px}
+.qr-cols>div{flex:1;min-width:0;scroll-margin-top:15px}
+.qr-step{border-radius:11px;border:1px solid var(--line-color);overflow:hidden;background:var(--paper);box-shadow:0 3px 8px #50331a0c}
+.qr-step+.qr-step{margin-top:12px}
+.qr-step h3{padding:12px 18px;color:var(--ink);font-weight:700;font-size:1.12rem;background:var(--head);margin:0}
+.qr-inner{position:relative;isolation:isolate;padding:16px 19px}
+.qr-inner:before,.qr-inner:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--banner,none) right 10px top/110px auto no-repeat;z-index:-1;opacity:.11}
+.qr-inner:after{background:var(--crest,none) right 36px top 38px/58px auto no-repeat;opacity:.2}
+.qr-links{gap:16px;font-size:.88rem}
+.qr-inner ol{list-style:decimal;margin:7px 0;padding-left:1.45em}
+.qr-inner li{margin:.3rem 0}
+.qr-inner li::marker{color:var(--ink);font-weight:700}
+.qr-point{margin-top:10px;font-size:.91rem}
+.qr-point button{padding:5px 10px;font-size:.84rem}
+.qr-point b,.qr-maps b,#qr-lightbox b{display:grid;place-items:center;width:24px;height:24px;background:#123e54;border:2px solid #ffedba;color:white;border-radius:50%;box-shadow:0 2px 4px #39261340;font-size:13px;line-height:1}
+.qr-maps{display:flex;flex-wrap:wrap;gap:12px}
+.qr-maps a{width:min(100%,330px);font-size:.88rem;margin-top:14px}
+.qr-maps span,#qr-lightbox span{position:relative;display:block}
+.qr-maps img,#qr-lightbox img{display:block;width:100%;height:auto;border-radius:6px}
+.qr-maps b,#qr-lightbox b{position:absolute;transform:translate(-50%,-50%)}
+#qr-lightbox{width:min(96vw,1080px);max-height:92vh;overflow:auto;border:1px solid #c2ae87;border-radius:10px;margin:auto;background:#fff9ec;padding:12px}
+#qr-lightbox:not([open]){display:none}
+#qr-lightbox::backdrop{background:#091620b8}
+#qr-lightbox button{position:sticky;top:0;margin:0 0 8px auto;display:block;z-index:1}
+.qr-tip{border-left:3px solid #b48138;padding:4px 12px}
+.qr-next{display:inline-block;margin-top:12px;font-weight:650}
+.qr-reward{cursor:auto;padding:1.1rem}
+@media(max-width:780px){.qr-cols{display:grid;grid-template-columns:minmax(0,1fr)}.qr-inner{padding:12px}.qr-maps a{width:100%}.qr-jumps a{padding:.5rem .7rem}.qr-cards,.home-directory ul.qr-cards.home-quest-recommendations{grid-template-columns:repeat(2,minmax(0,1fr))}}

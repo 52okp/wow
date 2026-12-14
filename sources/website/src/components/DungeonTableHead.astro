@@ -1,0 +1,8 @@
+---
+const { columns } = Astro.props;
+---
+<thead><tr>
+  {columns.map(([title, key]) => <th scope="col">
+    {key ? <button type="button" class="dungeon-sort" data-sort-key={key}>{title}</button> : title}
+  </th>)}
+</tr></thead>

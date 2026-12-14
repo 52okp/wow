@@ -1,0 +1,59 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+
+@theme static {
+  --color-wow-bg: #f8efdc;
+  --color-wow-surface: #fbf4e2;
+  --color-wow-panel: #f1e6cc;
+  --color-wow-border: #d6c8ae;
+
+  --color-q-poor: #9d9d9d;
+  --color-q-common: #ffffff;
+  --color-q-uncommon: #1eff00;
+  --color-q-rare: #0070dd;
+  --color-q-epic: #a335ee;
+  --color-q-legendary: #ff8000;
+  --color-q-heirloom: #e6cc80;
+
+  --color-cls-warrior: #c79c6e;
+  --color-cls-paladin: #f58cba;
+  --color-cls-hunter: #abd473;
+  --color-cls-rogue: #fff569;
+  --color-cls-priest: #ffffff;
+  --color-cls-dk: #c41f3b;
+  --color-cls-shaman: #0070de;
+  --color-cls-mage: #69ccf0;
+  --color-cls-warlock: #9482c9;
+  --color-cls-monk: #00ff96;
+  --color-cls-druid: #ff7d0a;
+  --color-cls-dh: #a330c9;
+  --color-cls-evoker: #33937f;
+}
+
+.quality-poor, .q-border-poor { --quality-color: var(--color-q-poor, #9d9d9d); --quality-ink: #625d53; }
+.quality-common, .q-border-common { --quality-color: var(--color-q-common, #fff); --quality-ink: var(--ink); }
+.quality-uncommon, .q-border-uncommon { --quality-color: var(--color-q-uncommon, #1eff00); --quality-ink: #286827; }
+.quality-rare, .q-border-rare { --quality-color: var(--color-q-rare, #0070dd); --quality-ink: #145a9e; }
+.quality-epic, .q-border-epic { --quality-color: var(--color-q-epic, #a335ee); --quality-ink: #7028a0; }
+.quality-legendary, .q-border-legendary { --quality-color: var(--color-q-legendary, #ff8000); --quality-ink: #934007; }
+.quality-heirloom, .q-border-heirloom { --quality-color: var(--color-q-heirloom, #e6cc80); --quality-ink: #74601c; }
+
+:is(.quality-poor, .quality-common, .quality-uncommon, .quality-rare, .quality-epic, .quality-legendary, .quality-heirloom) {
+  color: var(--quality-ink);
+}
+
+:is(.q-border-poor, .q-border-common, .q-border-uncommon, .q-border-rare, .q-border-epic, .q-border-legendary, .q-border-heirloom) {
+  border-color: var(--quality-color);
+  color: var(--quality-ink);
+}
+
+:is(.q-border-rare, .q-border-epic, .q-border-legendary):hover {
+  box-shadow: 0 0 .62rem color-mix(in srgb, var(--quality-color) 32%, transparent);
+}
+
+.wow-tooltip {
+  background: var(--tooltip-surface);
+  border: 1px solid var(--tooltip-border);
+  box-shadow: inset 0 0 0 1px #ffffff0d, 0 .75rem 2rem #201a1252;
+}

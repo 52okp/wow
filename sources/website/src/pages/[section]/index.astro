@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ToolSurface from '../../components/ToolSurface.vue';
+import { kindForSection, pages, pageUrl } from '../../data/routes.mjs';
+import { resourceView } from '../../data/resource-view.mjs';
+
+export function getStaticPaths() {
+  return Object.keys(pages).filter(section => !['sets', 'races', 'raid-enchants', 'quests', 'map', 'dungeons', 'auction', 'class-food'].includes(section)).map(section => ({ params: { section } }));
+}
+const id = Astro.params.section;
+const page = pages[id];
+const content = resourceView(id, page);
+const kind = kindForSection[id];
+---
+<SiteLayout title={page.title + ' · 魔兽世界无限'} description={content.description} canonicalPath={pageUrl(id)} activeId={id}>
+  {(content.library || content.component || content.widget) ? (
+    <ToolSurface client:load library={content.library} component={content.component} widget={content.widget}>
+      <Fragment set:html={content.markup}/>
+    </ToolSurface>
+  ) : <Fragment set:html={content.markup}/>}
+  {kind && <section class="content-width record-section">
+    <h2>资料详情</h2>
+    <a href={pageUrl(id) + 'page/1/'}>按页浏览{page.title}</a>
+  </section>}
+</SiteLayout>

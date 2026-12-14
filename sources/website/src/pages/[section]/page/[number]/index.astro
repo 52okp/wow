@@ -1,0 +1,47 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import DirectoryIcon from '../../../../components/DirectoryIcon.astro';
+import { directoryIconFile } from '../../../../data/directory-icons.mjs';
+import ItemIcon from '../../../../components/ItemIcon.astro';
+import { recordKinds, pageUrl, recordUrl, pageName } from '../../../../data/routes.mjs';
+import { listPages, listingSize, qualityClass, recordsFor } from '../../../../data/records.mjs';
+
+export function getStaticPaths() {
+  return Object.entries(recordKinds).flatMap(([kind, { section }]) =>
+    Array.from({ length: listPages(recordsFor(kind).rows.length) }, (_, offset) => ({
+      params: { section, number: String(offset + 1) }, props: { kind },
+    })),
+  );
+}
+const { kind } = Astro.props;
+const section = Astro.params.section;
+const number = Number(Astro.params.number);
+const base = pageUrl(section);
+const collection = recordsFor(kind);
+const rows = collection.rows.slice((number - 1) * listingSize, number * listingSize);
+const pages = listPages(collection.rows.length);
+const current = base + 'page/' + number + '/';
+const title = pageName(section) + ' · 第 ' + number + ' 页';
+---
+<SiteLayout title={title + ' · 魔兽世界无限'} description="按页浏览游戏资料条目。" canonicalPath={current} activeId={section} noindex>
+  <main id="main-content" class="content-width resource-page record-page" data-pagefind-ignore="all">
+    <header class="resource-heading">
+      <h1>{title}</h1>
+      <p class="resource-description"><a href={base}>返回资料筛选</a></p>
+    </header>
+    <section class="resource-section record-section">
+      <ul class="resource-cards">
+        {rows.map(row => <li><a href={recordUrl(kind, row.id)} data-tooltip={kind === 'item' || kind === 'spell' ? kind + ':' + row.id : undefined} data-spell-icon={kind === 'spell' ? directoryIconFile(section, row) : undefined}>
+          <strong class:list={[qualityClass(row.quality), 'item-icon-label']}>
+            {kind === 'item' ? <ItemIcon id={row.id} /> : <DirectoryIcon file={directoryIconFile(section, row)} />}{row.name}
+          </strong><small>#{row.id}</small>
+        </a></li>)}
+      </ul>
+      <nav class="library-pager" aria-label="分页">
+        {number > 1 && <a href={base + 'page/' + (number - 1) + '/'}>上一页</a>}
+        <span>第 {number} / {pages} 页</span>
+        {number < pages && <a href={base + 'page/' + (number + 1) + '/'}>下一页</a>}
+      </nav>
+    </section>
+  </main>
+</SiteLayout>

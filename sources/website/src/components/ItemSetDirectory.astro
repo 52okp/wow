@@ -1,0 +1,85 @@
+---
+import { itemSetData } from '../data/item-sets.mjs';
+import { groupItemSetsByName, itemSetPageSize, itemSetRows, itemSetSorts, selectItemSets } from '../data/item-set-list.mjs';
+
+const { classIcons, rows } = itemSetData;
+const values = (field) => [...new Set(rows.flatMap(row => row[field] ?? []))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+const filters = [
+  ['class', '职业', Object.keys(classIcons).filter(name => rows.some(row => row.classes.includes(name)))],
+  ['tag', '标签', values('tag')],
+  ['quality', '品质', ['粗糙', '普通', '优秀', '精良', '史诗', '传说', '神器', '传家宝'].filter(value => values('qualities').includes(value))],
+  ['type', '类型', values('types')],
+  ['origin', '内容起源', values('origin')],
+];
+const ranges = [
+  ['min-required', '最低需求等级'], ['max-required', '最高需求等级'],
+  ['min-level', '最低物品等级'], ['max-level', '最高物品等级'],
+];
+const initial = selectItemSets(rows).slice(0, itemSetPageSize);
+const nameGroups = groupItemSetsByName(rows);
+---
+<main id="main-content" class="content-width resource-page" data-item-set-directory data-pagefind-body>
+  <header class="resource-heading set-directory-heading">
+    <div>
+      <h1>全部套装</h1>
+      <p class="resource-description">浏览 {rows.length} 套装备，查阅部件、职业限制和套装奖励。</p>
+    </div>
+    <a class="button" href="/tier-one/">新 T1 套装</a>
+  </header>
+
+  <form id="item-set-filters" class="set-filter-panel resource-section" data-set-filters data-pagefind-ignore>
+    <div class="set-search-line">
+      <label>搜索套装<input name="q" class="resource-input" type="search" placeholder="套装名称、部件或编号" autocomplete="off"></label>
+      <button class="button button-primary" type="submit">应用</button>
+      <button class="button" type="button" data-set-clear>清除</button>
+    </div>
+    <section class="set-filter-options" aria-labelledby="set-filter-heading">
+      <h2 id="set-filter-heading">筛选条件</h2>
+      <div class="set-filter-grid">
+        {filters.map(([name, label, options]) => (
+          <div class="set-filter-select">
+            <label id={'set-filter-label-' + name} for={'set-filter-' + name}>{label}</label>
+            <select class="select" id={'set-filter-' + name} name={name}>
+              <option value="">全部</option>
+              {options.map(value => <option value={value}>{value}</option>)}
+            </select>
+          </div>
+        ))}
+        {ranges.map(([name, label]) => (
+          <label>{label}<input type="number" inputmode="numeric" min="0" class="resource-input" name={name} placeholder="不限"></label>
+        ))}
+      </div>
+    </section>
+  </form>
+
+  <section class="resource-section" aria-labelledby="item-sets-results" data-pagefind-ignore>
+    <div class="set-results-heading">
+      <div>
+        <h2 id="item-sets-results">套装列表</h2>
+        <p class="set-results-count" data-set-count role="status">共 {rows.length} 套 · 显示 1–{initial.length}</p>
+        <p class="set-results-count set-name-note">同名套装按内容起源和套装 ID 区分。</p>
+      </div>
+      <label class="set-sort">排序<select class="select" name="sort" form="item-set-filters" data-set-sort>
+        {itemSetSorts.map(([value, name]) => <option value={value}>{name}</option>)}
+      </select></label>
+    </div>
+    <div class="library-scroll" role="region" aria-label="套装列表" tabindex="0">
+      <table class="library-table set-list-table">
+        <thead><tr>
+          <th scope="col">名称</th><th scope="col">物品等级</th><th scope="col">部件</th>
+          <th scope="col">类型</th><th scope="col">职业</th>
+        </tr></thead>
+        <tbody data-set-results set:html={itemSetRows(initial, classIcons, nameGroups)}></tbody>
+      </table>
+    </div>
+    <nav class="library-pager" aria-label="套装分页">
+      <button type="button" class="button" data-set-prev disabled>上一页</button>
+      <span data-set-page>第 1 / {Math.ceil(rows.length / itemSetPageSize)} 页</span>
+      <button type="button" class="button" data-set-next disabled={rows.length <= itemSetPageSize}>下一页</button>
+    </nav>
+  </section>
+</main>
+
+<script>
+  import '../runtime/item-sets.js';
+</script>

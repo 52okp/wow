@@ -1,0 +1,1 @@
+import{An as e,sr as t}from"../jse/index-index-Jb8laohl.js";var n=()=>{let n=t(new Map);return e(()=>{n.value=new Map}),[e=>t=>{n.value.set(e,t)},n]};export{n as t};

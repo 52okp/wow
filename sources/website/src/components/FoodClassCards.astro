@@ -1,0 +1,72 @@
+---
+import { foodClasses } from '../data/class-food.mjs';
+---
+<ul class="food-class-grid">
+  {foodClasses.map(character => (
+    <li>
+      <a class="food-class-card" href={character.href} data-food-class-link={character.id} style={{ '--food-class-color': character.color }}>
+        <img class="item-icon" src={'/icons/' + character.icon + '.webp'} alt="" width="34" height="34" loading="lazy" decoding="async" />
+        <span class="food-class-card-copy">
+          <strong>{character.name}</strong>
+          <small>{character.specs.map(spec => spec.name).join(' · ')}</small>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .food-class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .food-class-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .6rem;
+    min-height: 3.8rem;
+    height: 100%;
+    padding: .5rem .7rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--food-class-color, #b9a784);
+    border-radius: .42rem;
+    background: var(--surface-raised);
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .food-class-card .item-icon { object-position: center top; }
+
+  .food-class-card:is(:hover, :focus-visible) {
+    border-block-color: var(--accent-border);
+    border-inline-end-color: var(--accent-border);
+    background: var(--accent-tint);
+  }
+
+  .food-class-card::after {
+    content: '';
+    width: .42rem;
+    height: .42rem;
+    margin-inline-end: .15rem;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .food-class-card-copy { display: grid; gap: .18rem; }
+  .food-class-card strong { font-size: .94rem; }
+  .food-class-card small { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+
+  @media (max-width: 520px) {
+    .food-class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .food-class-card { gap: .35rem; padding-inline: .42rem; }
+    .food-class-card .item-icon { width: 29px; height: 29px; }
+  }
+</style>

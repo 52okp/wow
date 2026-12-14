@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8EFDC">
+  <meta name="description" content="魔兽世界无限简体中文天赋模拟器。为九大职业分配三系天赋，查看逐级效果并分享配点。">
+  <title>天赋模拟器 · 魔兽世界无限</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/navigation.js"></script>
+  <link rel="modulepreload" href="/model.js">
+  <link rel="modulepreload" href="/tree-view.js">
+  <script id="talent-catalog" type="application/json"><!-- talent-catalog --></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <!-- site-header -->
+  <main id="main-content" class="content-width" data-pagefind-body>
+    <div class="page-heading">
+      <h1>天赋模拟器</h1>
+      <p class="desktop-hint">左键加点 <span aria-hidden="true">·</span> 右键退点</p>
+    </div>
+
+    <p id="load-status" class="load-status" role="status">正在读取天赋数据…</p>
+    <button id="retry" class="button" type="button" hidden>重新加载</button>
+    <script>
+      (function () {
+        var status = document.getElementById('load-status');
+        var retry = document.getElementById('retry');
+        retry.onclick = function () { location.reload(); };
+        setTimeout(function () {
+          if (status.hidden || !retry.hidden) return;
+          status.setAttribute('data-failed', '');
+          status.textContent = '天赋模拟器启动较慢，请检查网络或点击重新加载。';
+          retry.hidden = false;
+        }, 12000);
+      })();
+    </script>
+
+    <section id="calculator" aria-label="天赋加点" hidden>
+      <div id="class-list" class="class-list" role="group" aria-label="选择职业"></div>
+      <div class="mobile-class">
+        <span id="mobile-class-icon" class="mobile-class-icon" aria-hidden="true"></span>
+        <label class="visually-hidden" for="class-select">选择职业</label>
+        <select id="class-select" class="select"></select>
+      </div>
+
+      <div class="control-area">
+        <div class="control-row">
+          <div class="level-control">
+            <label for="level-select">角色等级</label>
+            <select id="level-select" class="select"></select>
+          </div>
+          <div class="budget-control" role="status" aria-atomic="true">
+            <span id="budget-caption">剩余点数</span>
+            <div class="budget-number">
+              <strong id="remaining-points">51</strong><span aria-hidden="true"> / </span><span id="budget-points">51</span>
+            </div>
+          </div>
+          <ul id="tree-totals" class="tree-totals" aria-label="三系投入"></ul>
+          <div class="actions" role="group" aria-label="方案操作">
+            <button id="undo" class="button" type="button" disabled>撤销</button>
+            <button id="reset" class="button" type="button" disabled>重置</button>
+            <button id="share" class="button button-primary" type="button">
+              <span class="link-icon" aria-hidden="true"></span><span>复制分享链接</span>
+            </button>
+          </div>
+        </div>
+        <p id="overflow-note" class="overflow-note" role="status" hidden></p>
+        <div id="tree-tabs" class="tree-tabs" role="tablist" aria-label="选择专精"></div>
+      </div>
+
+      <section id="recommendations" class="recommendations" aria-labelledby="recommendations-title" hidden>
+        <div class="recommendation-heading">
+          <h2 id="recommendations-title">推荐加点</h2>
+          <p id="recommendation-meta" class="recommendation-meta" role="status" hidden></p>
+        </div>
+        <div id="recommendation-options" class="recommendation-options"></div>
+        <button id="leveling-jump" class="text-button leveling-jump" type="button" aria-controls="leveling-guide" hidden>点击查看练级加点顺序</button>
+      </section>
+
+      <div id="shared-note" class="shared-note" hidden>
+        <p>正在查看分享方案，修改保留在当前页面。</p>
+        <button id="return-local" class="text-button" type="button">查看本机方案</button>
+      </div>
+      <div class="talent-workspace">
+        <div id="tree-deck" class="tree-deck"></div>
+        <aside id="talent-reader" aria-label="天赋详情">
+          <div id="talent-hint">
+            <strong>天赋详情</strong>
+            <p>把鼠标移到天赋上，查看效果和解锁条件。</p>
+          </div>
+          <div id="talent-tooltip" class="talent-tooltip" role="tooltip" hidden></div>
+        </aside>
+      </div>
+      <section id="leveling-guide" class="leveling-guide" aria-labelledby="leveling-title" tabindex="-1" hidden>
+        <header class="leveling-header">
+          <div>
+            <h2 id="leveling-title">练级加点顺序</h2>
+            <p id="leveling-route-name" class="leveling-route-name"></p>
+          </div>
+          <p id="leveling-current-level" class="leveling-current-level"></p>
+        </header>
+        <table class="leveling-table" aria-label="各等级的推荐加点">
+          <thead>
+            <tr>
+              <th class="leveling-level" scope="col">等级</th>
+              <th class="leveling-tree" scope="col">天赋系</th>
+              <th scope="col">天赋</th>
+              <th class="leveling-rank" scope="col">加到</th>
+            </tr>
+          </thead>
+          <tbody id="leveling-steps"></tbody>
+        </table>
+      </section>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+  </main>
+
+  <dialog id="talent-dialog" class="dialog talent-dialog" aria-labelledby="talent-title">
+    <header class="dialog-header">
+      <div id="talent-dialog-icon" class="dialog-icon" aria-hidden="true"></div>
+      <div class="dialog-title">
+        <h2 id="talent-title"></h2>
+        <p id="talent-rank"></p>
+      </div>
+      <button class="close-button" id="close-talent" type="button" aria-label="关闭天赋详情" autofocus>×</button>
+    </header>
+    <div id="talent-details" class="dialog-content"></div>
+    <div class="talent-actions">
+      <button id="remove-point" class="button" type="button">退 1 点</button>
+      <button id="add-point" class="button button-primary" type="button">加 1 点</button>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <div class="dialog-copy">
+        <h2 id="reset-title">重置职业天赋</h2>
+        <p id="reset-message"></p>
+      </div>
+      <div class="talent-actions">
+        <button class="button" value="cancel" autofocus>取消</button>
+        <button class="button button-primary" value="reset">确认重置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog" class="dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <div class="dialog-copy">
+        <h2 id="copy-title">复制分享链接</h2>
+        <label for="share-url">选中链接后即可手动复制。</label>
+        <input id="share-url" class="share-input" type="url" readonly>
+      </div>
+      <div class="talent-actions">
+        <button class="button button-primary">完成</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

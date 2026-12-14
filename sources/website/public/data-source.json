@@ -1,0 +1,7 @@
+{
+  "mode": "local",
+  "fallbackOnError": true,
+  "guides": {
+    "enabled": false
+  }
+}

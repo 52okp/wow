@@ -1,0 +1,369 @@
+{
+  "note": "兑换商人为荆棘谷藏宝海湾的皮克希·希基克斯（28.52, 75.86）。参考库存计价单位为褪色的安德麦雷亚尔，单角色携带上限 165 枚。商品名优先匹配 70938 简中客户端。",
+  "sources": [
+    {
+      "name": "Kovarel · 雷亚尔兑换清单",
+      "href": "https://kovarel.com/cn/wow-forever/features/undermine-real"
+    },
+    {
+      "name": "Wago Tools · 1.60.1.70938 ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "商品"
+    },
+    {
+      "key": "slot",
+      "label": "部位"
+    },
+    {
+      "key": "role",
+      "label": "职业"
+    },
+    {
+      "key": "itemLevel",
+      "label": "物品等级"
+    },
+    {
+      "key": "required",
+      "label": "需求等级"
+    },
+    {
+      "key": "cost",
+      "label": "所需雷亚尔"
+    },
+    {
+      "key": "id",
+      "label": "物品 ID"
+    }
+  ],
+  "filters": [
+    "slot",
+    "role"
+  ],
+  "rows": [
+    {
+      "name": "受损的安德麦补给箱",
+      "id": 272151,
+      "slot": "补给箱",
+      "role": "全职业通用",
+      "itemLevel": 60,
+      "required": "—",
+      "cost": 5
+    },
+    {
+      "name": "潮汐图腾",
+      "id": 272431,
+      "slot": "圣物 · 图腾",
+      "role": "萨满祭司",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "风暴图腾",
+      "id": 272432,
+      "slot": "圣物 · 图腾",
+      "role": "萨满祭司",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "蜂拥神像",
+      "id": 272430,
+      "slot": "圣物 · 神像",
+      "role": "德鲁伊",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "嚎风神像",
+      "id": 272427,
+      "slot": "圣物 · 神像",
+      "role": "德鲁伊",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "经济圣契",
+      "id": 272436,
+      "slot": "圣物 · 圣契",
+      "role": "圣骑士",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "狂怒神像",
+      "id": 272428,
+      "slot": "圣物 · 神像",
+      "role": "德鲁伊",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "律法圣契",
+      "id": 272435,
+      "slot": "圣物 · 圣契",
+      "role": "圣骑士",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "燃烧图腾",
+      "id": 272433,
+      "slot": "圣物 · 图腾",
+      "role": "萨满祭司",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "哨兵圣契",
+      "id": 272434,
+      "slot": "圣物 · 圣契",
+      "role": "圣骑士",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "综合神像",
+      "id": 272429,
+      "slot": "圣物 · 神像",
+      "role": "德鲁伊",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 50
+    },
+    {
+      "name": "奥术交织披风",
+      "slot": "披风",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "导魔师的戒指",
+      "id": 272406,
+      "slot": "戒指",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "嚎风者的毛皮",
+      "slot": "披风",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "恢复斗篷",
+      "id": 272413,
+      "slot": "披风",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "坚毅披风",
+      "slot": "披风",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "警觉之戒",
+      "id": 272409,
+      "slot": "戒指",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "切喉者的印记",
+      "id": 272408,
+      "slot": "戒指",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "神圣之光戒指",
+      "id": 272407,
+      "slot": "戒指",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 75
+    },
+    {
+      "name": "变形者的腰带",
+      "id": 272396,
+      "slot": "史诗腰带 · 皮甲",
+      "role": "德鲁伊",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "忏悔者的束腰",
+      "id": 272394,
+      "slot": "史诗腰带 · 布甲",
+      "role": "牧师",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "刺客的护腰",
+      "id": 272395,
+      "slot": "史诗腰带 · 皮甲",
+      "role": "潜行者",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "风行者的腰带",
+      "id": 272410,
+      "slot": "史诗腰带 · 锁甲",
+      "role": "萨满祭司",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "唤风者的束带",
+      "id": 272399,
+      "slot": "史诗腰带 · 锁甲",
+      "role": "萨满祭司",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "救赎者的腰索",
+      "id": 272405,
+      "slot": "史诗腰带 · 板甲",
+      "role": "圣骑士",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "看守者的腰索",
+      "id": 272398,
+      "slot": "史诗腰带 · 皮甲",
+      "role": "德鲁伊",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "魔术师的腰索",
+      "slot": "史诗腰带 · 布甲",
+      "role": "法师",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "守备官的腰带",
+      "id": 272404,
+      "slot": "史诗腰带 · 板甲",
+      "role": "圣骑士",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "先知的腰索",
+      "id": 272402,
+      "slot": "史诗腰带 · 锁甲",
+      "role": "萨满祭司",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "勇士的护腰",
+      "id": 272403,
+      "slot": "史诗腰带 · 板甲",
+      "role": "战士",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "游侠的腰带",
+      "id": 272397,
+      "slot": "史诗腰带 · 锁甲",
+      "role": "猎人",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "月神之索",
+      "id": 272401,
+      "slot": "史诗腰带 · 皮甲",
+      "role": "德鲁伊",
+      "itemLevel": 60,
+      "required": 60,
+      "cost": 100
+    },
+    {
+      "name": "防御者的握把稳定器",
+      "id": 272440,
+      "slot": "饰品",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 125
+    },
+    {
+      "name": "宁静领域",
+      "id": 272439,
+      "slot": "饰品",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 125
+    },
+    {
+      "name": "弱点分析仪",
+      "id": 272438,
+      "slot": "饰品",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 125
+    },
+    {
+      "name": "自适应战斗助手",
+      "id": 272437,
+      "slot": "饰品",
+      "role": "全职业通用",
+      "itemLevel": 65,
+      "required": 60,
+      "cost": 125
+    }
+  ]
+}

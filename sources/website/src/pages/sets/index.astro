@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ItemSetDirectory from '../../components/ItemSetDirectory.astro';
+import { pageUrl } from '../../data/routes.mjs';
+---
+<SiteLayout title="全部套装 · 魔兽世界无限" description="按职业、物品等级及套装类型查询装备部件与套装奖励。" canonicalPath={pageUrl('sets')} activeId="sets">
+  <ItemSetDirectory />
+</SiteLayout>

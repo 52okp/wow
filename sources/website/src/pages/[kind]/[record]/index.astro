@@ -1,0 +1,76 @@
+---
+import atlas from '../../../../public/data/atlas.json';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import DirectoryIcon from '../../../components/DirectoryIcon.astro';
+import { directoryIconFile } from '../../../data/directory-icons.mjs';
+import ItemIcon from '../../../components/ItemIcon.astro';
+import { jsonForHtml, pageUrl, recordKinds, recordUrl } from '../../../data/routes.mjs';
+import { qualityClass, recordFacts, recordsFor, similarItems } from '../../../data/records.mjs';
+
+export function getStaticPaths() {
+  return Object.keys(recordKinds).filter(kind => kind !== 'quest').flatMap(kind => recordsFor(kind).rows.map((row, offset) => ({
+    params: { kind, record: String(row.id) },
+    props: { offset },
+  })));
+}
+
+const kind = Astro.params.kind;
+const collection = recordsFor(kind);
+const info = recordKinds[kind];
+const item = collection.rows[Astro.props.offset];
+const url = recordUrl(kind, item.id);
+const file = directoryIconFile(info.section, item);
+const areaMap = item.area ? atlas.maps.find(map => map.name === item.area) : undefined;
+const facts = recordFacts(collection, item);
+const similar = kind === 'item' && item.slot ? similarItems(collection, item) : [];
+const description = item.name + ' · ' + info.name + ' ' + item.id + ' · ' + facts.slice(1, 4).map(fact => fact.value).join(' · ');
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['魔兽世界无限', pageUrl('home')], [info.name, pageUrl(info.section)], [item.name, url],
+  ].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })),
+};
+const entity = {
+  '@context': 'https://schema.org',
+  '@type': 'Thing',
+  name: item.name,
+  identifier: String(item.id),
+  url: new URL(url, Astro.site).href,
+};
+---
+<SiteLayout title={item.name + ' · ' + info.name + ' · 魔兽世界无限'} description={description} canonicalPath={url} activeId={info.section}>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={jsonForHtml(breadcrumbs)}></script>
+    <script type="application/ld+json" is:inline set:html={jsonForHtml(entity)}></script>
+  </Fragment>
+  <main id="main-content" class="content-width resource-page record-page" data-pagefind-body>
+    <nav class="record-breadcrumb" aria-label="面包屑" data-pagefind-ignore>
+      <a href={pageUrl('home')}>首页</a><span aria-hidden="true">/</span><a href={pageUrl(info.section)}>{info.name}</a>
+    </nav>
+    <header class="resource-heading">
+      <h1 class:list={[qualityClass(item.quality), { 'item-record-title': kind === 'item' || file }]} data-pagefind-meta="title">
+        {kind === 'item' ? <ItemIcon id={item.id} loading="eager" /> : <DirectoryIcon file={file} size={42} loading="eager" />}{item.name}
+      </h1>
+      <p class="resource-description" data-pagefind-filter="类型">{info.name}</p>
+    </header>
+    {(item.is_deprecated || item.deprecated) && <p class="record-detail">该条目已标记为旧版资料。</p>}
+    <section class="resource-section record-section">
+      <h2>条目资料</h2>
+      <dl class="record-facts">
+        {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+      {item.detail && <p class="record-detail">{item.detail}</p>}
+    </section>
+    {similar.length > 0 && <section class="resource-section record-section" data-pagefind-ignore>
+      <h2>同部位装备</h2>
+      <ul class="resource-cards">
+        {similar.map(row => <li><a href={recordUrl(kind, row.id)} data-tooltip={kind + ':' + row.id}><strong class:list={[qualityClass(row.quality), 'item-icon-label']}><ItemIcon id={row.id} />{row.name}</strong></a></li>)}
+      </ul>
+    </section>}
+    {item.area && <section class="record-section" data-pagefind-ignore>
+      <a href={pageUrl('zones') + '?q=' + encodeURIComponent(item.area)}>查阅区域资料</a>
+      {areaMap && <a class="button" href={'/map/?map=' + areaMap.id}>查看区域地图</a>}
+    </section>}
+  </main>
+</SiteLayout>

@@ -1,0 +1,1 @@
+import{Mn as e,ur as t}from"../jse/index-index-Jb8laohl.js";import{n}from"./styleChecker-Dcc1tMlf.js";var r=(()=>{let r=t(!1);return e(()=>{r.value=n()}),r});export{r as t};

@@ -1,0 +1,91 @@
+---
+import DungeonTableHead from './DungeonTableHead.astro';
+import ItemIcon from './ItemIcon.astro';
+import DirectoryIcon from './DirectoryIcon.astro';
+import { qualityClass } from '../data/records.mjs';
+import { recordUrl } from '../data/routes.mjs';
+
+const { loot, encounters, inhabitants } = Astro.props;
+const bosses = new Map(encounters.filter(boss => boss.id).map(boss => [boss.id, boss.name]));
+const names = new Map(inhabitants.map(npc => [npc.id, npc.name]));
+const order = new Map(encounters.map((boss, index) => [boss.name, index]));
+const groups = new Map();
+for (const drop of loot) {
+  const origins = drop.sources?.length ? drop.sources : [{ name: '来源待补' }];
+  for (const source of origins) {
+    const npc = /^n(\d+)$/.exec(source.id ?? '');
+    const npcId = source.npc ?? (npc && Number(npc[1]));
+    const name = bosses.get(npcId) ?? names.get(npcId) ?? (source.name || '来源待补');
+    const group = groups.get(name) ?? { name, items: new Map(), aliases: new Set() };
+    group.items.set(drop.id, drop);
+    if (source.name && source.name !== name) group.aliases.add(source.name);
+    groups.set(name, group);
+  }
+}
+const sources = [...groups.values()].sort((left, right) =>
+  (order.get(left.name) ?? Number.MAX_SAFE_INTEGER) - (order.get(right.name) ?? Number.MAX_SAFE_INTEGER));
+const slots = [...new Set(loot.map(drop => drop.slot).filter(Boolean))];
+const columns = [['物品', 'name'], ['品质', 'quality'], ['需求等级', 'required'], ['物品等级', 'level']];
+---
+{loot.length ? <div class="dungeon-grouped-loot">
+  <aside class="dungeon-loot-sources" aria-label="掉落来源" data-pagefind-ignore>
+    <h2>掉落来源</h2>
+    <button class="dungeon-all-loot" type="button" data-loot-source="" aria-pressed="true">
+      <span>全部掉落</span><small>{loot.length}</small>
+    </button>
+    <div class="dungeon-loot-source-list" role="group" aria-label="按来源筛选">
+      {sources.map(source => <button type="button" data-loot-source={source.name} data-loot-source-aliases={[...source.aliases].join('\n')} aria-pressed="false">
+        <span>{source.name}</span><small>{source.items.size}</small>
+      </button>)}
+    </div>
+  </aside>
+
+  <div class="dungeon-loot-results">
+    <div class="dungeon-loot-controls" data-pagefind-ignore>
+      <div class="dungeon-loot-filter-main">
+        <div class="dungeon-loot-options" role="group" aria-label="物品类型">
+          <button class="button dungeon-loot-filter" type="button" data-loot-type="" aria-pressed="true">全部类型</button>
+          {slots.length > 0 && <button class="button dungeon-loot-filter" type="button" data-loot-type="equipment" aria-pressed="false">装备</button>}
+        </div>
+        <input class="resource-input dungeon-loot-search" type="search" aria-label="搜索掉落" placeholder="物品名称或编号" data-loot-query>
+      </div>
+      {slots.length > 0 && <div class="dungeon-loot-slot-line">
+        <span>部位</span>
+        <div class="dungeon-loot-options" role="group" aria-label="装备部位">
+          <button class="button dungeon-loot-filter" type="button" data-loot-slot="" aria-pressed="true">全部</button>
+          {slots.map(slot => <button class="button dungeon-loot-filter" type="button" data-loot-slot={slot} aria-pressed="false">{slot}</button>)}
+        </div>
+      </div>}
+      <p class="visually-hidden" role="status" data-loot-count>显示 {loot.length} 件物品</p>
+    </div>
+
+    <p class="dungeon-empty" data-loot-empty hidden>没有符合条件的掉落。</p>
+    {sources.map(source => <section class="dungeon-loot-group" data-loot-group aria-label={source.name + '掉落'}>
+      <h2>{source.name}</h2>
+      <div class="library-scroll" role="region" aria-label={source.name + '掉落列表'} tabindex="0">
+        <table class="library-table dungeon-table dungeon-loot-table" data-dungeon-sortable>
+          <DungeonTableHead columns={columns} />
+          <tbody>
+            {[...source.items.values()].map(drop => {
+              const name = drop.name || '物品 #' + drop.id;
+              return <tr data-loot-row data-loot-id={drop.id} data-sources={source.name} data-type={drop.slot ? 'equipment' : ''}
+                data-slot={drop.slot ?? ''} data-name={name} data-quality={drop.quality} data-level={drop.level}
+                data-required={drop.required} data-search={name + ' ' + drop.id}>
+                <th scope="row">
+                  {drop.local ? <a class:list={['item-icon-label', qualityClass(drop.quality)]} href={recordUrl('item', drop.id)} data-tooltip={'item:' + drop.id}>
+                    <ItemIcon id={drop.id} /><span>{name}</span>
+                  </a> : <span class:list={['item-icon-label', qualityClass(drop.quality)]}>
+                    <DirectoryIcon file={drop.icon} size={34} /><span>{name}</span>
+                  </span>}
+                </th>
+                <td class={qualityClass(drop.quality)}>{drop.quality || '—'}</td>
+                <td>{drop.required || '—'}</td>
+                <td>{drop.level || '—'}</td>
+              </tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>)}
+  </div>
+</div> : <p class="dungeon-empty">本站暂未收录该副本的掉落资料。</p>}

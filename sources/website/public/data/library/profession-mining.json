@@ -1,0 +1,449 @@
+{
+  "build": "1.60.1.70938",
+  "note": "简中客户端的技能线、制作结果及材料表。黄灰阈值取技能线记录，学习物品在有对应记录时显示。",
+  "sources": [
+    {
+      "name": "Wago Tools · SkillLineAbility",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellReagents",
+      "href": "https://wago.tools/db2/SpellReagents/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellEffect",
+      "href": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemXItemEffect",
+      "href": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellName",
+      "href": "https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "名称"
+    },
+    {
+      "key": "category",
+      "label": "类型"
+    },
+    {
+      "key": "required",
+      "label": "最低技能"
+    },
+    {
+      "key": "yellow",
+      "label": "变黄"
+    },
+    {
+      "key": "gray",
+      "label": "变灰"
+    },
+    {
+      "key": "output",
+      "label": "产物"
+    },
+    {
+      "key": "materials",
+      "label": "所需材料"
+    },
+    {
+      "key": "id",
+      "label": "法术 ID"
+    }
+  ],
+  "filters": [
+    "category"
+  ],
+  "rows": [
+    {
+      "id": 2575,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2576,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2580,
+      "name": "寻找矿物",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2656,
+      "name": "熔炼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 3564,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 8388,
+      "name": "寻找矿物",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 10248,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240951,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240962,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240973,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240986,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1235230,
+      "name": "采矿",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 1,
+      "gray": 1,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1230161,
+      "name": "磁石",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 20,
+      "gray": 20,
+      "output": "磁石",
+      "materials": "劣质的石头 ×1、铜锭 ×1",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 2657,
+      "name": "熔炼铜锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 25,
+      "gray": 70,
+      "output": "铜锭",
+      "materials": "铜矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 3304,
+      "name": "熔炼锡锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 50,
+      "gray": 75,
+      "output": "锡锭",
+      "materials": "锡矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 2659,
+      "name": "熔炼青铜",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 65,
+      "gray": 115,
+      "output": "青铜锭",
+      "materials": "铜锭 ×1、锡锭 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 2577,
+      "name": "采矿",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 100,
+      "gray": 125,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2658,
+      "name": "熔炼银锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 100,
+      "gray": 125,
+      "output": "银锭",
+      "materials": "银矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 2578,
+      "name": "采矿",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 125,
+      "gray": 150,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 3307,
+      "name": "熔炼铁锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 130,
+      "gray": 140,
+      "output": "铁锭",
+      "materials": "铁矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 1262975,
+      "name": "岩石园",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 140,
+      "gray": 140,
+      "output": "岩石园",
+      "materials": "沉重的石头 ×2、铁矿石 ×1、银锭 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：岩石园（技能 140）。"
+    },
+    {
+      "id": 2579,
+      "name": "采矿",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 150,
+      "gray": 175,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 3569,
+      "name": "熔炼钢锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 165,
+      "gray": 165,
+      "output": "钢锭",
+      "materials": "铁锭 ×1、煤块 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 3308,
+      "name": "熔炼金锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 170,
+      "gray": 185,
+      "output": "金锭",
+      "materials": "金矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 10097,
+      "name": "熔炼秘银",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 175,
+      "gray": 175,
+      "output": "秘银锭",
+      "materials": "秘银矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 10098,
+      "name": "熔炼真银",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 230,
+      "gray": 230,
+      "output": "真银锭",
+      "materials": "真银矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 14891,
+      "name": "熔炼黑铁",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 230,
+      "gray": 230,
+      "output": "黑铁锭",
+      "materials": "黑铁矿石 ×8",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 16153,
+      "name": "熔炼瑟银",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 250,
+      "gray": 250,
+      "output": "瑟银锭",
+      "materials": "瑟银矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 1249637,
+      "name": "熔炼艾泽拉斯金",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 275,
+      "gray": 275,
+      "output": "艾泽拉斯金锭",
+      "materials": "沥青铀矿 ×2、煤块 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 1263071,
+      "name": "熔火铸造厂",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 300,
+      "gray": 300,
+      "output": "熔火铸造厂",
+      "materials": "瑟银锭 ×5、厚重的石头 ×2、真银锭 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：熔火铸造厂（技能 300）。"
+    },
+    {
+      "id": 1306126,
+      "name": "熔炼重瑟银锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 300,
+      "gray": 315,
+      "output": "沉重的瑟银锭",
+      "materials": "沉重的瑟银矿石 ×1",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 22967,
+      "name": "熔炼源质",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 310,
+      "gray": 320,
+      "output": "源质锭",
+      "materials": "源质矿石 ×1、奥金锭 ×10、炽热之核 ×1、元素助熔剂 ×3",
+      "detail": "客户端归类为熔炼锭。"
+    },
+    {
+      "id": 1213638,
+      "name": "熔炼黑曜石注能瑟银锭",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 315,
+      "gray": 330,
+      "output": "物品 #234003",
+      "materials": "魔化瑟银锭 ×2、大块黑曜石碎片 ×2"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<dialog class="task-map-dialog" id="task-map-dialog" aria-labelledby="task-map-dialog-title" data-task-map-dialog data-pagefind-ignore>
+  <header class="task-map-dialog-heading">
+    <h2 id="task-map-dialog-title" data-task-map-title>放大地图</h2>
+    <div class="task-map-controls" role="group" aria-label="地图缩放">
+      <button type="button" class="button" data-task-map-zoom="out" aria-label="缩小地图">−</button>
+      <button type="button" class="button" data-task-map-zoom="fit" aria-label="恢复适合窗口的大小">适应窗口</button>
+      <button type="button" class="button" data-task-map-zoom="in" aria-label="继续放大地图">+</button>
+      <output aria-live="polite" data-task-map-scale>100%</output>
+    </div>
+    <form method="dialog"><button type="submit" class="button" autofocus>关闭</button></form>
+  </header>
+  <div class="task-map-scroll" role="region" aria-label="放大的地图，可滚动查看" tabindex="0" data-task-map-scroll></div>
+</dialog>
+
+<script>
+  import '../runtime/task-map-zoom.js';
+</script>
+
+<style>
+  .task-map-dialog {
+    width: min(calc(100% - 1.2rem), 66rem);
+    max-width: none;
+    max-height: calc(100dvh - 1.2rem);
+    padding: .75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: .48rem;
+    background: var(--pale);
+    color: var(--ink);
+  }
+  .task-map-dialog::backdrop { background: #201a12aa; }
+  .task-map-dialog-heading, .task-map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+  .task-map-dialog-heading { margin-bottom: .55rem; }
+  .task-map-dialog-heading h2 { flex: 1 1 8rem; margin: 0; color: var(--navy); font-size: 1rem; }
+  .task-map-dialog-heading form { margin-inline-start: auto; }
+  .task-map-controls .button { min-height: 2rem; padding: .25rem .5rem; white-space: nowrap; }
+  .task-map-controls output { min-width: 3.2rem; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+  .task-map-scroll { max-height: 73dvh; overflow: auto; overscroll-behavior: contain; }
+  .task-map-scroll > :global([data-task-map-expanded]) { width: var(--task-map-width, 100%); max-width: none; }
+  .task-map-scroll :global([data-task-map-active-pin]) { outline: 2px solid #fff4cb; outline-offset: 2px; }
+</style>

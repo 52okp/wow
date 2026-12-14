@@ -1,0 +1,226 @@
+{
+  "build": "1.60.1.70938",
+  "note": "简中客户端的技能线、制作结果及材料表。黄灰阈值取技能线记录，学习物品在有对应记录时显示。",
+  "sources": [
+    {
+      "name": "Wago Tools · SkillLineAbility",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellReagents",
+      "href": "https://wago.tools/db2/SpellReagents/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellEffect",
+      "href": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemXItemEffect",
+      "href": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellName",
+      "href": "https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "名称"
+    },
+    {
+      "key": "category",
+      "label": "类型"
+    },
+    {
+      "key": "required",
+      "label": "最低技能"
+    },
+    {
+      "key": "yellow",
+      "label": "变黄"
+    },
+    {
+      "key": "gray",
+      "label": "变灰"
+    },
+    {
+      "key": "output",
+      "label": "产物"
+    },
+    {
+      "key": "materials",
+      "label": "所需材料"
+    },
+    {
+      "key": "id",
+      "label": "法术 ID"
+    }
+  ],
+  "filters": [
+    "category"
+  ],
+  "rows": [
+    {
+      "id": 7620,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 7731,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 7732,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 7738,
+      "name": "鱼竿",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 18248,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240948,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240959,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240970,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240983,
+      "name": "钓鱼",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1278067,
+      "name": "钓鱼用具",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 43308,
+      "name": "寻找渔点",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 1,
+      "gray": 1,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1229745,
+      "name": "鱼缸",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 20,
+      "gray": 20,
+      "output": "鱼缸",
+      "materials": "新鲜的闪亮小鱼 ×1、空瓶 ×1",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 1262990,
+      "name": "钓鱼架",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 140,
+      "gray": 140,
+      "output": "钓鱼架",
+      "materials": "普通木柴 ×2、水晶瓶 ×1、新鲜的秘银冠鳟 ×2",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：钓鱼架（技能 140）。"
+    },
+    {
+      "id": 1262998,
+      "name": "钓鱼小屋",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 300,
+      "gray": 300,
+      "output": "钓鱼小屋",
+      "materials": "普通木柴 ×5、符文布卷 ×2、时令鱼排 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：钓鱼小屋（技能 300）。"
+    }
+  ]
+}

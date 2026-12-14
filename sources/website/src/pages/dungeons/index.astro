@@ -1,0 +1,70 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { dungeonRows, dungeonLevel, dungeonTotals, dungeonUrl } from '../../data/dungeons.mjs';
+import '../../styles/dungeons.css';
+
+const description = '查看地下城的建议等级、首领、掉落、任务及入口位置。';
+const locale = new Intl.Collator('zh-CN');
+const kinds = [...new Set(dungeonRows.map(row => row.kind).filter(Boolean))];
+const areas = [...new Set(dungeonRows.map(row => row.area).filter(Boolean))].sort(locale.compare);
+---
+<SiteLayout title="地下城 · 魔兽世界无限" {description} canonicalPath="/dungeons/" activeId="dungeons">
+  <main id="main-content" class="content-width resource-page dungeon-directory" data-dungeon-directory data-pagefind-body>
+    <header class="resource-heading">
+      <h1>地下城</h1>
+      <p class="resource-description">{description}</p>
+    </header>
+    <form class="dungeon-filters" role="search" aria-label="筛选地下城" data-dungeon-filter data-pagefind-ignore>
+      <label>搜索地下城
+        <input class="resource-input" type="search" name="q" placeholder="副本名称或入口区域" autocomplete="off">
+      </label>
+      <label>区域
+        <select class="select" name="area">
+          <option value="">全部区域</option>
+          {areas.map(area => <option value={area}>{area}</option>)}
+        </select>
+      </label>
+      <label>类型
+        <select class="select" name="kind">
+          <option value="">全部类型</option>
+          {kinds.map(kind => <option value={kind}>{kind}</option>)}
+        </select>
+      </label>
+      <label>排序
+        <select class="select" name="sort">
+          <option value="level">等级从低到高</option>
+          <option value="level-desc">等级从高到低</option>
+          <option value="name">按名称</option>
+        </select>
+      </label>
+    </form>
+    <section aria-label="地下城列表">
+      <p class="set-results-count dungeon-list-count" data-dungeon-count role="status">显示 {dungeonRows.length} 个地下城</p>
+      <div class="dungeon-row dungeon-list-head" aria-hidden="true">
+        <span>副本</span><span>建议等级</span><span>入口区域</span><span>规模</span><span>首领</span><span>掉落</span><span>任务</span>
+      </div>
+      <ul class="dungeon-list" data-dungeon-list>
+        {dungeonRows.map(row => {
+          const totals = dungeonTotals(row.id);
+          return <li data-dungeon-row data-area={row.area} data-kind={row.kind}
+            data-name={row.name} data-level={Number.parseInt(row.level, 10)} data-search={[row.name, row.detail?.split(' · 英文 ')[1], row.area, row.id].filter(Boolean).join(' ')}>
+            <a class="dungeon-row dungeon-button" href={dungeonUrl(row.id)}>
+              <span class="dungeon-identity">
+                {row.image && <img class="dungeon-thumb" src={row.image} alt="" width="80" height="48" loading="lazy" decoding="async">}
+                <span><strong>{row.name}</strong><small>{row.kind}</small></span>
+              </span>
+              <span class="dungeon-list-level"><small>等级</small>{dungeonLevel(row.level)}</span>
+              <span class="dungeon-list-area"><small>区域</small>{row.area}</span>
+              <span class="dungeon-list-size">{row.players ? row.players + ' 人' : '—'}</span>
+              <span class="dungeon-list-stat"><small>首领</small>{totals.bosses}</span>
+              <span class="dungeon-list-stat"><small>掉落</small>{totals.loot}</span>
+              <span class="dungeon-list-stat"><small>任务</small>{totals.quests}</span>
+            </a>
+          </li>;
+        })}
+      </ul>
+      <p class="dungeon-empty" data-dungeon-empty hidden>没有匹配的地下城。</p>
+    </section>
+  </main>
+  <script>import { activateRemotePage } from '../../runtime/backend-view.js'; activateRemotePage().then(handled=>{if(!handled)import('../../runtime/dungeons.js');});</script>
+</SiteLayout>

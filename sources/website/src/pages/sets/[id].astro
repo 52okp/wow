@@ -1,0 +1,86 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { itemSetData } from '../../data/item-sets.mjs';
+import { groupItemSetsByName, itemLevelLabel, itemSetUrl, setClassLabels } from '../../data/item-set-list.mjs';
+import { itemIconUrl } from '../../data/item-icon-url.mjs';
+import { qualityClass } from '../../data/records.mjs';
+import { pageUrl, recordUrl } from '../../data/routes.mjs';
+
+export function getStaticPaths() {
+  const names = groupItemSetsByName(itemSetData.rows);
+  return itemSetData.rows.map(set => ({
+    params: { id: String(set.id) },
+    props: { set, variants: names.get(set.name).filter(other => other.id !== set.id) },
+  }));
+}
+
+const { set, variants } = Astro.props;
+const facts = [
+  ['套装 ID', set.id], ['内容起源', set.origin], ['物品等级', itemLevelLabel(set.itemLevels)],
+  ['需求等级', set.requiredLevel || '—'], ['类型', set.types.join(' · ') || '—'],
+];
+const description = set.name + ' · ' + (set.classes.length ? set.classes.join('、') + ' · ' : '') +
+  set.parts.length + ' 件部件 · 套装奖励与物品资料。';
+---
+<SiteLayout title={set.name + ' · 全部套装 · 魔兽世界无限'} {description} activeId="sets">
+  <main id="main-content" class="content-width resource-page set-detail" data-pagefind-body>
+    <nav class="record-breadcrumb" aria-label="面包屑" data-pagefind-ignore>
+      <a href={pageUrl('sets')}>全部套装</a><span aria-hidden="true">/</span><span>{set.name}</span>
+    </nav>
+    <header class="resource-heading">
+      <h1 data-pagefind-meta="title">{set.name}</h1>
+      <div class="set-detail-meta">
+        {set.classes.length > 0 && <span set:html={setClassLabels(set.classes, itemSetData.classIcons)}></span>}
+        <span>{set.parts.length ? set.parts.length + ' 件部件' : '部件未收录'}</span>
+        {set.tag !== '其他套装' && <span class="set-detail-tag">{set.tag}</span>}
+        {set.role && <span>{set.role}</span>}
+      </div>
+    </header>
+
+    <dl class="set-facts">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+
+    {variants.length > 0 && <section class="set-variants" aria-labelledby="set-variants-title" data-pagefind-ignore>
+      <h2 id="set-variants-title">同名套装</h2>
+      <ul>
+        {variants.map(other => <li><a href={itemSetUrl(other.id)}>
+          <strong>{other.origin} · ID {other.id}</strong>
+          <small>{other.parts.length} 件 · {other.itemLevels.length ? '物品等级 ' + itemLevelLabel(other.itemLevels) : '物品等级未收录'}</small>
+        </a></li>)}
+      </ul>
+    </section>}
+
+    <div class="set-detail-grid">
+      <section class="resource-section" aria-labelledby="set-members">
+        <h2 id="set-members">套装部件</h2>
+        {set.parts.length ? <ul class="set-detail-list">
+          {set.parts.map(part => {
+            const name = part.name || part.slot || '物品 #' + part.id;
+            const icon = itemIconUrl(part.icon);
+            const secondary = [part.slot, part.type !== part.slot ? part.type : '', part.level ? '物品等级 ' + part.level : '', !part.known ? '#' + part.id : ''].filter(Boolean);
+            return <li>
+              {icon && <img class="item-icon" src={icon} alt="" width="38" height="38" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+              <div class="set-part-copy">
+                {part.known ? <a href={recordUrl('item', part.id)} data-tooltip={'item:' + part.id} class={qualityClass(part.quality)}>{name}</a>
+                  : <strong class={qualityClass(part.quality)}>{name}</strong>}
+                {secondary.length > 0 && <small>{secondary.join(' · ')}</small>}
+              </div>
+            </li>;
+          })}
+        </ul> : <p class="resource-description">客户端当前未列出该套装的部件。</p>}
+      </section>
+
+      <section class="resource-section" aria-labelledby="set-bonuses">
+        <h2 id="set-bonuses">套装奖励</h2>
+        {set.bonuses.length ? <ul class="set-bonus-list">
+          {set.bonuses.map(bonus => <li>
+            <span class="set-bonus-threshold">{bonus.threshold} 件</span>
+            <p>{bonus.description || (bonus.known ? <a href={recordUrl('spell', bonus.spellId)} data-tooltip={'spell:' + bonus.spellId}>{bonus.name}</a>
+              : '法术 #' + bonus.spellId)}</p>
+          </li>)}
+        </ul> : <p class="resource-description">客户端当前未列出这套装备的奖励。</p>}
+      </section>
+    </div>
+  </main>
+</SiteLayout>

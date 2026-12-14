@@ -1,0 +1,55 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/feature-catalogs.css';
+import { enhancementOptions, enhancementPageSize, enhancementRows, filterEnhancements } from '../../data/raid-enhancements-view.mjs';
+
+const rows = JSON.parse(readFileSync(resolve('public/data/raid-enhancements.json'), 'utf8'));
+const initial = filterEnhancements(rows, new URLSearchParams());
+const ready = initial.slice(0, enhancementPageSize);
+const filters = [['slot', '部位'], ['change', '改动标识'], ['category', '专业类别']];
+---
+<SiteLayout title="团本附魔与装备强化 · 魔兽世界无限" description="按部位查找永久装备强化、材料与配方获取方式。" activeId="raid-enchants">
+  <main id="main-content" class="content-width resource-page enchant-directory" data-raid-enhancements data-pagefind-body>
+    <h1>附魔与强化清单</h1>
+    <form class="enchant-filters" data-enchant-filters>
+      <div class="enchant-search">
+        <label>搜索<input type="search" name="q" class="resource-input" placeholder="附魔、属性、材料或配方"></label>
+        <button type="submit" class="button button-primary">搜索</button>
+        <button type="button" class="button" data-enchant-clear>清除</button>
+      </div>
+      <div class="enchant-selects">
+        {filters.map(([field, label]) => (
+          <label>{label}<select class="select" name={field}>
+            <option value="">全部</option>
+            {enhancementOptions(rows, field).map(value => <option value={value}>{value}</option>)}
+          </select></label>
+        ))}
+        <div class="enchant-phase">
+          <span>阶段范围</span>
+          <label><input type="checkbox" name="more" value="1">显示其他／来源待核对</label>
+        </div>
+      </div>
+    </form>
+    <p class="resource-status" data-enchant-count role="status">共 {initial.length} 条 · 显示 1–{ready.length}</p>
+    <div class="library-scroll" role="region" aria-label="附魔与强化列表" tabindex="0">
+      <table class="library-table enchant-table">
+        <thead><tr>
+          <th scope="col">附魔／道具</th><th scope="col">部位</th><th scope="col">强化效果</th>
+          <th scope="col">材料</th><th scope="col">配方与获取</th>
+        </tr></thead>
+        <tbody data-enchant-results set:html={enhancementRows(ready)}></tbody>
+      </table>
+    </div>
+    <nav class="library-pager" aria-label="附魔分页">
+      <button type="button" class="button" data-enchant-prev disabled>上一页</button>
+      <span data-enchant-page>第 1 / {Math.ceil(initial.length / enhancementPageSize)} 页</span>
+      <button type="button" class="button" data-enchant-next>下一页</button>
+    </nav>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../runtime/raid-enhancements.js';
+</script>

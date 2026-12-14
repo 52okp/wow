@@ -1,0 +1,77 @@
+---
+import SiteBrand from './SiteBrand.astro';
+import { menuGroups, shortcuts, pages, pageHref, pageName } from '../data/routes.mjs';
+const { activeId } = Astro.props;
+const shortcutIsCurrent = shortcuts.includes(activeId);
+const firstGroupFor = (id) => menuGroups.findIndex(group =>
+  group.sections.some(section => section.pages.includes(id)),
+);
+const activeGroup = shortcutIsCurrent ? -1 : firstGroupFor(activeId);
+
+function dropdownHref(id, index) {
+  const href = pageHref(id);
+  // The standalone auction terminal has its own header.
+  if (id === 'auction' || (!shortcuts.includes(id) && index === firstGroupFor(id))) return href;
+  const destination = new URL(href, Astro.site);
+  destination.searchParams.set('nav-group', 'group-' + index);
+  return destination.pathname + destination.search + destination.hash;
+}
+---
+<header class="site-header portal-header" data-pagefind-ignore>
+  <div class="site-header-inner site-nav-width">
+    <SiteBrand current={activeId === 'home'} />
+    <form action="/search/" class="portal-search" role="search">
+      <label class="visually-hidden" for="portal-search">搜索本站</label>
+      <input id="portal-search" class="resource-input" name="q" type="search" placeholder="搜索物品、法术、任务或 NPC" required>
+      <button class="button" type="submit">搜索</button>
+    </form>
+  </div>
+  <nav class="site-navigation" aria-label="站点导航">
+    <div class="site-nav-width">
+      <button type="button" class="site-menu-toggle button" aria-controls="site-menu" aria-expanded="false" hidden>菜单</button>
+      <div id="site-menu" class="site-menu" data-active-page={activeId}>
+        <div class="navigation-groups">
+          {menuGroups.map((group, index) => (
+            <details class:list={['navigation-group', { 'is-current': index === activeGroup }]}
+              data-nav-group={'group-' + index} style={{ '--menu-columns': group.sections.length }}>
+              <summary>{group.title}</summary>
+              <div class="navigation-dropdown">
+                {group.sections.map(section => (
+                  <section>
+                    <h2>{section.title}</h2>
+                    <ul>
+                      {section.pages.map(id => (
+                        <li><a href={dropdownHref(id, index)}
+                          target={id === 'auction' ? '_blank' : undefined} rel={id === 'auction' ? 'noopener' : undefined} data-nav-page={id}
+                          aria-current={index === activeGroup && id === activeId ? 'page' : undefined}>{pageName(id)}</a></li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+        <div class="navigation-shortcuts" role="group" aria-label="快捷入口">
+          {shortcuts.map(id => (
+            <a href={pageHref(id)}
+              target={id === 'auction' ? '_blank' : undefined} rel={id === 'auction' ? 'noopener' : undefined} data-nav-page={id}
+              aria-current={id === activeId ? 'page' : undefined}>{pages[id]?.shortcut ?? pageName(id)}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .portal-header .site-header-inner {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) min(32rem, 44vw) minmax(0, 1fr);
+  }
+  .portal-search { display: flex; gap: .4rem; min-width: 0; width: 100%; }
+  .portal-search input { flex: 1; min-width: 0; }
+  @media (max-width: 780px) {
+    .portal-header .site-header-inner { grid-template-columns: minmax(0, 1fr); gap: .45rem; padding: .5rem 0; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+const { build, note, sources = [] } = Astro.props;
+const links = sources.filter(({ href }) => {
+  if (!URL.canParse(href)) return false;
+  const url = new URL(href);
+  return url.protocol === 'https:' && url.hostname !== 'kovarel.com' && !url.hostname.endsWith('.kovarel.com');
+});
+---
+<div class="data-credit">
+  {build && <p class="data-build">资料版本 <code>{build}</code></p>}
+  {note && <p class="data-description">{note}</p>}
+  {links.length > 0 && (
+    <div class="data-sources">
+      <span>数据来源</span>
+      <ul>
+        {links.map(({ name, href }) => (
+          <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  .data-credit {
+    display: grid;
+    gap: .38rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: .8125rem;
+    line-height: 1.65;
+  }
+
+  .data-build code {
+    display: inline-block;
+    margin-inline-start: .2rem;
+    padding-inline: .34rem;
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    background: var(--deep-paper);
+    color: var(--navy);
+  }
+
+  .data-sources, .data-sources ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .18rem .8rem;
+    min-width: 0;
+  }
+
+  .data-sources ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

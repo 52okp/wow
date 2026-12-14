@@ -1,0 +1,217 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageDataCredit from '../../components/PageDataCredit.astro';
+import { pageHref, pageName, pageUrl, pages } from '../../data/routes.mjs';
+import { resourceCredit } from '../../data/resource-view.mjs';
+
+const title = '关于我们';
+const description = '了解魔兽世界无限资料站的收录范围、数据来源，以及九职业天赋模拟器和其他站内工具。';
+const catalog = JSON.parse(readFileSync(resolve('public', 'data', 'talent-catalog.json'), 'utf8'));
+const translations = catalog.translatedTalentNames ?? [];
+const talentCredit = {
+  build: catalog.build,
+  note: '简中译名与描述取自同版本客户端导出，逐级数值经整理。' +
+    (translations.length ? '「' + translations.join('」「') + '」说明根据同版本英文补译。' : ''),
+  sources: [
+    { name: 'Zephras · 天赋结构与逐级数值', href: 'https://zephras.com/data/' },
+    { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/deed.zh-hans' },
+    { name: '客户端语言表', href: 'https://wago.tools/db2/Spell?build=' + catalog.build + '&locale=zhCN' },
+  ],
+};
+const credits = [
+  { id: 'talents', credit: talentCredit },
+  { id: 'map', credit: {
+    build: '1.60.1.70938',
+    note: '地图由同版本客户端图块合成。地图上的地名依据简中区域表和主城地名整理，在底图对应区域重新排印。飞行点按客户端世界坐标换算，连线表示直达连接。',
+    sources: [
+      { name: '客户端地图图块', href: 'https://wago.tools/db2/UiMapArtTile?build=1.60.1.70938' },
+      { name: '简中区域名称', href: 'https://wago.tools/db2/AreaTable?build=1.60.1.70938&locale=zhCN' },
+      { name: '飞行点', href: 'https://wago.tools/db2/TaxiNodes?build=1.60.1.70938' },
+      { name: '飞行航线', href: 'https://wago.tools/db2/TaxiPath?build=1.60.1.70938' },
+    ],
+  } },
+  ...Object.keys(pages).flatMap(id => {
+    const credit = id === 'map' ? undefined : resourceCredit(id);
+    if (id === 'dungeons' && credit) {
+      return [{ id, credit: {
+        ...credit,
+        note: credit.note + ' 掉落及入口资料按副本与编号整理。NPC 补充资料来自 Efficient Games 公开观测数据，经本站关联。物品属性另取客户端构建 1.60.1.71091。',
+        sources: [
+          ...credit.sources,
+          { name: 'AllTheThings · 无限版副本资料', href: 'https://github.com/ATTWoWAddon/AllTheThings/tree/master/.contrib/.db/forever' },
+          { name: 'Efficient Games · NPC 观测数据', href: 'https://github.com/JIVESCORP/eg-link-output-wowf' },
+          { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/deed.zh-hans' },
+          { name: 'QuestieDB · 简中名称', href: 'https://github.com/Questie/QuestieDB/tree/master/l10n/Forever' },
+        ],
+      } }];
+    }
+    if (id === 'quests' && credit) {
+      return [{ id, credit: {
+        ...credit,
+        note: credit.note + ' 攻略的接取、交付和任务坐标采用 QuestieDB 与玩家观测。部分英文目标有暂译。副本入口和任务坐标分别标记。',
+        sources: [
+          ...credit.sources,
+          { name: 'QuestieDB · 无限版任务、角色及坐标', href: 'https://github.com/Questie/QuestieDB/tree/master/data/Forever' },
+          { name: 'Efficient Games · 任务目标与坐标观测', href: 'https://github.com/JIVESCORP/eg-link-output-wowf' },
+          { name: 'AllTheThings · 副本任务接取点', href: 'https://github.com/ATTWoWAddon/AllTheThings/tree/master/.contrib/.db/forever' },
+          { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/deed.zh-hans' },
+        ],
+      } }];
+    }
+    return credit ? [{ id, credit }] : [];
+  }),
+];
+const contents = [
+  ['overview', '本站简介'],
+  ['coverage', '资料范围'],
+  ['sources', '数据来源'],
+  ['tools', '常用工具'],
+  ['ownership', '版权与独立性'],
+];
+const tools = [
+  ['talents', '选择职业、查看推荐和练级加点顺序，也可生成配点分享链接。'],
+  ['professions', '按专业查配方、材料和技能阈值，查看 1–300 升级路线。'],
+  ['map', '查看客户端地图，按阵营查找飞行点和直达航线。'],
+  ['items', '按名称、等级、部位或品质查找装备和材料。'],
+  ['legacy', '分配传承特长，查看节点所需点数和前置条件。'],
+];
+---
+<SiteLayout title={title + ' · 魔兽世界无限'} {description} canonicalPath={pageUrl('about')}>
+  <main id="main-content" class="content-width about-page" data-pagefind-body>
+    <header class="about-heading">
+      <h1>{title}</h1>
+      <p>面向《魔兽世界》无限版玩家的中文资料站，提供天赋模拟器、专业升级路线和可搜索的游戏资料。</p>
+    </header>
+    <div class="about-layout">
+      <nav class="about-contents" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ul>
+          {contents.map(([id, label]) => <li><a href={'#' + id}>{label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="about-body">
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">本站简介</h2>
+          <p>本站由玩家独立维护。你可以查物品、法术、任务、NPC、地下城和声望奖励，也可以规划职业天赋与传承点数。</p>
+        </section>
+
+        <section id="coverage" aria-labelledby="coverage-title">
+          <h2 id="coverage-title">资料范围</h2>
+          <p>站内资料以无限版为主。物品和法术变动页会对照经典旧世客户端版本，任务与 NPC 栏目包含已标明的经典资料。不同栏目的构建号和收录范围可在下方查看。</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">数据来源</h2>
+          <p>物品、法术和专业配方等资料主要来自游戏客户端。任务与 NPC 使用 EverlookDB 的公开资料补充，天赋与传承资料参考 Zephras，拍卖报价来自 AHledger。</p>
+          <details class="source-index" data-pagefind-ignore>
+            <summary>按栏目查看版本和来源</summary>
+            <div class="about-source-list">
+              {credits.map(({ id, credit }) => (
+                <details class="about-source">
+                  <summary>{pageName(id)}</summary>
+                  <div class="about-source-copy">
+                    <PageDataCredit {...credit} />
+                    <a href={pageHref(id)}>打开{pageName(id)}</a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </details>
+        </section>
+
+        <section id="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">常用工具</h2>
+          <ul class="about-tools">
+            {tools.map(([id, text]) => (
+              <li><a href={pageHref(id)}><strong>{pageName(id)}</strong><span>{text}</span></a></li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="ownership" aria-labelledby="ownership-title">
+          <h2 id="ownership-title">版权与独立性</h2>
+          <p>本站是玩家自建的独立资料站。游戏名称、文本、图标、地图和副本插画归暴雪娱乐所有。第三方数据的来源及许可见对应资料说明。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .about-page { padding-block: clamp(1.25rem, 2.6vw, 2.3rem) 3rem; }
+
+  .about-heading {
+    padding: clamp(1.2rem, 3vw, 2.45rem);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: linear-gradient(115deg, var(--surface-raised), var(--deep-paper) 64%, var(--pale));
+  }
+
+  .about-heading h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+  .about-heading p { max-width: 36rem; margin-top: .7rem; color: var(--muted); line-height: 1.7; }
+
+  .about-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+
+  .about-contents, .about-body {
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    background: var(--pale);
+  }
+
+  .about-contents { align-self: start; position: sticky; top: 1rem; padding: .95rem; }
+  .about-contents h2 { margin-bottom: .45rem; font-size: .9375rem; }
+
+  .about-contents ul, .about-tools {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-contents a { display: block; padding: .38rem 0; font-size: .875rem; text-decoration: none; }
+  .about-contents a:hover { text-decoration: underline; }
+
+  .about-body { padding-inline: clamp(.9rem, 2.5vw, 1.55rem); }
+  .about-body section { padding-block: 1.2rem; scroll-margin-block-start: 1rem; }
+  .about-body section + section { border-top: 1px solid var(--line); }
+  .about-body h2 { margin-bottom: .45rem; font-size: 1.15rem; }
+  .about-body section > p { color: var(--muted); font-size: .9375rem; line-height: 1.75; }
+
+  .source-index { margin-top: .8rem; }
+  .source-index, .about-source, .about-tools a {
+    border: 1px solid var(--line);
+    border-radius: .42rem;
+    background: var(--deep-paper);
+  }
+
+  .source-index summary, .about-source summary {
+    padding: .58rem .7rem;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: .875rem;
+    font-weight: 650;
+  }
+
+  .source-index summary:hover, .about-source summary:hover, .about-tools a:hover { background: var(--surface-hover); }
+
+  .about-source-list, .about-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .52rem; align-items: start; }
+  .about-source-list { padding: 0 .58rem .58rem; }
+  .about-source { min-width: 0; background: var(--pale); }
+  .about-source-copy { padding: 0 .7rem .7rem; color: var(--muted); }
+  .about-source-copy > a { display: inline-block; margin-top: .48rem; font-size: .8125rem; }
+  .about-tools a { display: grid; gap: .26rem; padding: .68rem .75rem; text-decoration: none; }
+  .about-tools strong { font-size: .92rem; }
+  .about-tools span { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+
+  @media (max-width: 760px) {
+    .about-layout { grid-template-columns: minmax(0, 1fr); }
+    .about-contents { position: static; }
+    .about-contents ul { display: flex; flex-wrap: wrap; gap: 0 .76rem; }
+  }
+
+  @media (max-width: 510px) {
+    .about-source-list, .about-tools { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

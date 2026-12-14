@@ -1,0 +1,260 @@
+{
+  "build": "1.60.1.70938",
+  "note": "简中客户端的技能线、制作结果及材料表。黄灰阈值取技能线记录，学习物品在有对应记录时显示。",
+  "sources": [
+    {
+      "name": "Wago Tools · SkillLineAbility",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellReagents",
+      "href": "https://wago.tools/db2/SpellReagents/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellEffect",
+      "href": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemXItemEffect",
+      "href": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellName",
+      "href": "https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "名称"
+    },
+    {
+      "key": "category",
+      "label": "类型"
+    },
+    {
+      "key": "required",
+      "label": "最低技能"
+    },
+    {
+      "key": "yellow",
+      "label": "变黄"
+    },
+    {
+      "key": "gray",
+      "label": "变灰"
+    },
+    {
+      "key": "output",
+      "label": "产物"
+    },
+    {
+      "key": "materials",
+      "label": "所需材料"
+    },
+    {
+      "key": "id",
+      "label": "法术 ID"
+    }
+  ],
+  "filters": [
+    "category"
+  ],
+  "rows": [
+    {
+      "id": 2366,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2368,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2369,
+      "name": "草药学",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2371,
+      "name": "草药学",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 2383,
+      "name": "寻找草药",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 3570,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 8387,
+      "name": "寻找草药",
+      "category": "采集及辅助",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 11993,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240949,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240960,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240971,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240984,
+      "name": "草药学",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1278062,
+      "name": "园艺工作",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 1235236,
+      "name": "采集草药",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 1,
+      "gray": 1,
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1229705,
+      "name": "熏香蜡烛",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 20,
+      "gray": 20,
+      "output": "熏香蜡烛",
+      "materials": "宁神花 ×1、银叶草 ×1",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 1262980,
+      "name": "温室",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 140,
+      "gray": 140,
+      "output": "温室",
+      "materials": "普通木柴 ×2、阿尔萨斯之泪 ×1、紫莲花 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：温室（技能 140）。"
+    },
+    {
+      "id": 1263070,
+      "name": "种子杂交器",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 300,
+      "gray": 300,
+      "output": "种子杂交器",
+      "materials": "山鼠草 ×4、水晶瓶 ×1、符文布 ×2",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：种子杂交器（技能 300）。"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { itemIconUrl } from '../../data/item-icon-url.mjs';
+import { jsonForHtml } from '../../data/routes.mjs';
+import atlas from '../../../public/data/atlas.json';
+import '../../styles/world-atlas.css';
+
+const groups = [
+  { label: '大陆与岛屿', test: map => [947, 1414, 1415, 2521].includes(map.id) },
+  { label: '东部王国', test: map => map.parent === 1415 },
+  { label: '卡利姆多', test: map => map.parent === 1414 },
+  { label: '战场', test: map => [1459, 1460, 1461].includes(map.id) },
+];
+const mapGroups = groups.map(group => ({
+  label: group.label,
+  maps: atlas.maps.filter(group.test),
+})).filter(group => group.maps.length);
+const initial = atlas.maps.find(map => map.id === 947) ?? mapGroups[0].maps[0];
+const description = '查看艾泽拉斯大陆、城市和区域地图，按阵营查询飞行点及直达航线。';
+const factionIcons = { 联盟: 132239, 部落: 132268, '共用或未标注': 132161 };
+---
+<SiteLayout title="世界地图 · 魔兽世界无限" description={description} canonicalPath="/map/" activeId="map">
+  <main id="main-content" class="content-width resource-page world-atlas" data-atlas data-pagefind-body>
+    <header class="resource-heading">
+      <h1>世界地图</h1>
+      <p class="resource-description">{description}</p>
+    </header>
+    <div class="atlas-controls">
+      <label>地图
+        <select id="atlas-map" class="select" data-atlas-map>
+          {mapGroups.map(group => <optgroup label={group.label}>
+            {group.maps.map(map => <option value={map.id} selected={map.id === initial.id}>{map.name}</option>)}
+          </optgroup>)}
+        </select>
+      </label>
+      <label>阵营
+        <select id="atlas-faction" class="select" data-atlas-faction>
+          <option value="">全部阵营</option>
+          <option>联盟</option>
+          <option>部落</option>
+          <option>共用或未标注</option>
+        </select>
+      </label>
+      <label class="atlas-search">查找飞行点
+        <input type="search" class="resource-input" placeholder="例如：暴风城、塔纳利斯" autocomplete="off" data-atlas-query>
+      </label>
+    </div>
+    <div class="atlas-layout">
+      <section class="atlas-canvas-card" aria-label="地图和飞行点">
+        <header class="atlas-canvas-heading">
+          <h2 data-atlas-title>{initial.name}</h2>
+          <a href="/travel/">查看船只与飞艇</a>
+        </header>
+        <div class="atlas-canvas" data-atlas-canvas style={`aspect-ratio: ${initial.width} / ${initial.height}`}>
+          <img class="atlas-art" src={`/images/atlas/${initial.id}.webp`} alt={initial.name + '地图'} width={initial.width} height={initial.height} fetchpriority="high" data-atlas-image>
+          <div class="atlas-lines" aria-hidden="true" data-atlas-lines></div>
+          <div class="atlas-pins" data-atlas-pins></div>
+          <span class="atlas-coordinate" aria-hidden="true" hidden data-atlas-coordinate></span>
+        </div>
+        <div class="atlas-legend">
+          {Object.entries(factionIcons).map(([faction, icon]) => <span data-faction={faction}>
+            <img src={itemIconUrl(icon)} alt="" width="20" height="20" referrerpolicy="no-referrer">{faction}
+          </span>)}
+          <span class="atlas-legend-route">直达航线</span>
+        </div>
+        <details class="atlas-coordinate-form">
+          <summary>按坐标标记</summary>
+          <form data-atlas-coordinates>
+            <label>X <input class="resource-input" name="x" type="number" min="0" max="100" step=".01" required></label>
+            <label>Y <input class="resource-input" name="y" type="number" min="0" max="100" step=".01" required></label>
+            <button class="button" type="submit">标记</button>
+            <output data-atlas-coordinate-label aria-live="polite"></output>
+          </form>
+        </details>
+      </section>
+      <aside class="atlas-sidebar" aria-label="飞行点列表">
+        <section class="atlas-point" aria-live="polite" data-atlas-detail>
+          <h2>飞行点</h2>
+          <p>点击地图标记或列表中的飞行点，查看坐标和直达地点。</p>
+        </section>
+        <p class="atlas-count" data-atlas-count role="status"></p>
+        <ul class="atlas-list" data-atlas-list aria-label="本图飞行点"></ul>
+      </aside>
+    </div>
+    <noscript><p>启用 JavaScript 后可以切换地图和查看飞行点。</p></noscript>
+    <script type="application/json" is:inline data-atlas-data set:html={jsonForHtml({ maps: mapGroups.flatMap(group => group.maps), points: atlas.points, factionIcons })}></script>
+  </main>
+  <script>import '../../runtime/world-atlas.js';</script>
+</SiteLayout>

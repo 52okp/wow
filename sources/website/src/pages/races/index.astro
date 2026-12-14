@@ -1,0 +1,95 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { itemIconUrl } from '../../data/item-icon-url.mjs';
+import { pageUrl, recordUrl } from '../../data/routes.mjs';
+import '../../styles/feature-catalogs.css';
+import '../../styles/faction-art.css';
+
+const races = JSON.parse(readFileSync(resolve('src/data/race-traits.json'), 'utf8'));
+const { classes } = JSON.parse(readFileSync(resolve('public/data/talent-catalog.json'), 'utf8'));
+const classesByName = new Map(classes.map(character => [character.name, character]));
+const factions = [
+  { id: 'alliance', name: '联盟', crest: '/images/races/alliance-crest.webp' },
+  { id: 'horde', name: '部落', crest: '/images/races/horde-crest.webp' },
+].map(faction => ({ ...faction, races: races.filter(race => race.faction === faction.name) }));
+
+function effectsOf(ability) {
+  const groups = new Map();
+  for (const variant of ability.variants) {
+    const key = JSON.stringify([variant.description, variant.cooldown, variant.passive]);
+    const group = groups.get(key) ?? { ...variant, classes: [] };
+    group.classes.push(...variant.classes.filter(name => !group.classes.includes(name)));
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+}
+---
+<SiteLayout title="种族天赋 · 魔兽世界无限" description="按阵营与种族查看主动特长、被动效果和可选职业。" activeId="races">
+  <main id="main-content" class="content-width resource-page racial-directory" data-pagefind-body>
+    <header class="resource-heading">
+      <h1>种族天赋</h1>
+      <p class="resource-description">按阵营查看种族特长、冷却时间和可选职业。</p>
+    </header>
+
+    <div class="racial-factions" style={`--faction-rows: ${1 + Math.max(...factions.map(faction => faction.races.length))}`}>
+      {factions.map(faction => (
+        <section id={faction.id} class:list={['racial-faction', faction.id]} data-faction-theme={faction.id} aria-labelledby={'faction-' + faction.id}>
+          <header class="faction-index">
+            <img class="faction-crest" src={faction.crest} alt="" width="50" height="58" decoding="async">
+            <div>
+              <h2 id={'faction-' + faction.id}><a href={'#' + faction.id}>{faction.name}</a></h2>
+              <nav aria-label={faction.name + '种族'}>
+                <ul>
+                  {faction.races.map(race => <li><a href={'#race-' + race.id}>{race.name}</a></li>)}
+                </ul>
+              </nav>
+            </div>
+          </header>
+          {faction.races.map(race => (
+            <article id={'race-' + race.id} class="racial-card faction-art" aria-labelledby={'race-name-' + race.id}>
+              <header class="racial-card-heading">
+                {race.portrait && <img class="item-icon" src={itemIconUrl(race.portrait)} alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+                <div>
+                  <h3 id={'race-name-' + race.id}>{race.name}</h3>
+                  {race.zone && <small>起始区域 · {race.zone}</small>}
+                </div>
+              </header>
+              <div class="racial-class-row">
+                <span>可选职业</span>
+                <ul>
+                  {race.classes.map(name => {
+                    const character = classesByName.get(name);
+                    return <li>{character ? <a href={pageUrl('talents') + '?class=' + encodeURIComponent(character.token)}>
+                      <img src={'/icons/' + character.icon + '.webp'} alt="" width="15" height="15" loading="lazy" decoding="async" />{name}
+                    </a> : <span>{name}</span>}</li>;
+                  })}
+                </ul>
+              </div>
+              <ul class="racial-abilities">
+                {race.abilities.map(ability => {
+                  const effects = effectsOf(ability);
+                  const first = effects[0];
+                  return <li>
+                    {first.icon && <img class="item-icon" src={itemIconUrl(first.icon)} alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+                    <div class="racial-ability">
+                      <h4><a href={recordUrl('spell', first.id)} data-tooltip={'spell:' + first.id}>{ability.name}</a>
+                        <small>{first.passive ? '被动' : '主动'}{first.cooldown ? ' · 冷却 ' + first.cooldown : ''}</small>
+                      </h4>
+                      {effects.length === 1 ? <p>{first.description}</p> : (
+                        <ul class="racial-variants">
+                          {effects.map(effect => <li><strong>{effect.classes.join('／')}</strong><p>{effect.description}</p></li>)}
+                        </ul>
+                      )}
+                    </div>
+                  </li>;
+                })}
+              </ul>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </main>
+</SiteLayout>

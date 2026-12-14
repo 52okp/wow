@@ -1,0 +1,9 @@
+ImageGen built-in
+Use case: stylized-concept. Asset type: one original nine-tile background atlas for class selection cards on a dark fantasy game talent calculator homepage.
+
+Create exactly three equal columns by three equal rows of distinct borderless environmental illustrations, touching edge-to-edge on a landscape 3:2 canvas. Each tile is a self-contained wide scene. The dividing positions must be exactly at the thirds of the canvas, with NO gutters, margins, borders, labels, lettering, watermark, logos, UI or class icons. This is an asset atlas, not a website mockup. Use original locations and objects, with nothing copied from an existing game or screenshot. Rich realistic materials, atmospheric depth, high-end cinematic dark fantasy concept art. Strong contrast and clear forms even at thumbnail scale. Keep important forms in the upper and middle-right of each cell, and a relatively calm dark lower-left for the website's own overlaid text.
+
+Top row, left to right: copper and ember light from a war-forge in rugged basalt mountains; a golden beam through a tall stone sanctuary with a glowing circular stained-glass opening; a moss-green forest outpost with a distant wooden hunting watchtower and morning mist.
+Middle row: smoky teal and violet night roofs and shadowy passages; cool pearly moonlight spilling across a blue-black gothic cloister with a slender bell tower; blue-white lightning branching into the waves below storm-dark stone totems on a coast.
+Bottom row: luminous cyan ice crystals in an alpine ruined observatory; a deep-violet ruined gate with wisps of eerie green arcane fire; an old mossy tree grove rooted around a pool, with emerald foliage and small amber rays through the branches.
+Use one cohesive lighting and rendering style throughout, while making the nine motifs and color casts individually recognizable.

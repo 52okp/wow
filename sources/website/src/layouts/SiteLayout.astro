@@ -1,0 +1,70 @@
+---
+import BaiduAnalytics from '../components/BaiduAnalytics.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { siteMarkPath, siteName } from '../../site/identity.mjs';
+import '../styles/theme.css';
+import '../styles/base.css';
+import '../styles/portal.css';
+import '../styles/dropdowns.css';
+import '../styles/tooltip.css';
+import '../styles/backend-view.css';
+const {
+  title, description, keywords = title.split(' · '),
+  canonicalPath = Astro.url.pathname, activeId, noindex = false,
+} = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
+const shareImage = new URL(siteMarkPath, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8efdc">
+    <meta name="description" content={description}>
+    {!noindex && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')}>}
+    {noindex && <meta name="robots" content="noindex,follow">}
+    <title>{title}</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content={siteName}>
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical.href}>
+    <meta property="og:image" content={shareImage.href}>
+    <meta property="og:image:alt" content={siteName + '图标'}>
+    <link rel="icon" type="image/png" sizes="64x64" href={siteMarkPath}>
+    <link rel="canonical" href={canonical.href}>
+    <link rel="alternate" hreflang="zh-CN" href={canonical.href}>
+    <slot name="head" />
+    <link rel="stylesheet" href="/wow-guides.css" />
+    <script is:inline type="module" src="/wow-guides-widget.js"></script>
+    <BaiduAnalytics />
+    <script is:inline>
+      if (!window.CSS || !CSS.supports('display', 'grid') || !('noModule' in document.createElement('script'))) {
+        document.addEventListener('DOMContentLoaded', function () {
+          var tip = document.createElement('div');
+          tip.setAttribute('role', 'status');
+          tip.style.cssText = 'background:#fff4c2;color:#372813;padding:12px;text-align:center;font:16px sans-serif';
+          tip.textContent = '当前浏览器模式可能无法完整显示页面。请切换到极速模式或升级浏览器。';
+          document.body.insertBefore(tip, document.body.firstChild);
+        });
+      }
+    </script>
+  </head>
+  <body class="site-page">
+    <SiteHeader activeId={activeId}/>
+    <slot/>
+    <SiteFooter />
+    <script>
+      import { activateRemotePage } from '../runtime/backend-view.js';
+      void activateRemotePage();
+      import '../runtime/navigation.js';
+      import '../runtime/tooltip.js';
+      import '../runtime/dropdowns.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{Dr as e,Fn as t,un as n}from"../jse/index-index-Jb8laohl.js";import{t as r}from"./_plugin-vue_export-helper-D7rTavZ4.js";var i={};function a(e,r){return t(),n(`div`)}var o=r(i,[[`render`,a]]),s=e({IFrameView:()=>o});export{s as t};

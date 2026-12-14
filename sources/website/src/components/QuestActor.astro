@@ -1,0 +1,25 @@
+---
+import { isQuestRecord, questLocation } from '../data/quest-guide.mjs';
+import { recordUrl } from '../data/routes.mjs';
+
+const { actor, role, maps } = Astro.props;
+const points = maps.flatMap(map => map.pins
+  .filter(pin => pin.roles.includes(role) && pin.names.includes(actor.name))
+  .map(pin => ({ map, pin })));
+const first = points[0];
+---
+<li class="quest-actor">
+  <div class="quest-actor-name">
+    {actor.action && <span>{actor.action} </span>}
+    {isQuestRecord(actor) ? <a href={recordUrl(actor.kind, actor.id)}>{actor.name}</a> : <strong>{actor.name}</strong>}
+    {actor.amount > 0 && <span class="quest-target-count"> ×{actor.amount}</span>}
+  </div>
+  {(actor.area || first) && <p class="quest-actor-area">
+    {actor.area || first.map.name}
+    {first && <>
+      <button type="button" class="quest-location-link" data-quest-show-map={first.map.id} data-quest-show-pin={first.pin.key}>
+        {first.map.name !== actor.area && <span>{first.map.name} </span>}{questLocation(first.pin)}
+      </button>
+    </>}
+  </p>}
+</li>

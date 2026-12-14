@@ -1,0 +1,41 @@
+.quest-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding-block: .78rem .1rem;
+}
+
+.quest-groups .button { min-height: 2.16rem; }
+
+.quest-groups .button[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-tint);
+  color: var(--navy);
+}
+
+.quest-filters-extra {
+  margin-top: .68rem;
+  padding-top: .56rem;
+  border-top: 1px solid var(--line);
+}
+
+.quest-filters-extra summary { color: var(--navy); cursor: pointer; font-size: .875rem; font-weight: 700; }
+
+.quest-filter-grid .quest-reward-filter {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  min-height: 2.4rem;
+  color: var(--ink);
+}
+
+.quest-table { min-width: 43rem; }
+.quest-table th:first-child { width: 33%; }
+.quest-table th:nth-child(2), .quest-table th:nth-child(3) { white-space: nowrap; }
+.quest-name { color: var(--navy); font-weight: 700; text-decoration: none; }
+.quest-name:hover { text-decoration: underline; }
+.quest-name-note { display: inline-block; margin-inline-start: .38rem; font-size: .75rem; color: var(--muted); font-weight: 400; }
+
+.quest-reward-icons { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; }
+.quest-reward-icons .item-icon { display: block; width: 1.4rem; height: 1.4rem; }
+.quest-reward-icons a:hover .item-icon { border-color: var(--blue); }

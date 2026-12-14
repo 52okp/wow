@@ -1,0 +1,169 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ItemIcon from '../../../components/ItemIcon.astro';
+import SleepingBagWaypoints from '../../../components/SleepingBagWaypoints.astro';
+import TaskMapZoom from '../../../components/TaskMapZoom.astro';
+import { pageUrl, recordUrl } from '../../../data/routes.mjs';
+import { sleepingBagGuideUrl, sleepingBagStarts, sleepingBagSteps } from '../../../data/sleeping-bag.mjs';
+import '../../../styles/faction-art.css';
+
+const title = '舒适的睡袋任务攻略';
+const description = '魔兽世界无限服舒适的睡袋获取路线，含联盟和部落起点、六步任务、坐标、任务地图与索拉丁之墙上墙方法。';
+const keywords = ['魔兽世界无限睡袋', '舒适的睡袋', '无限服睡袋攻略', '睡袋任务坐标', '索拉丁之墙怎么上去'];
+---
+<SiteLayout title={title + ' · 魔兽世界无限'} {description} {keywords} canonicalPath={sleepingBagGuideUrl} activeId="quests">
+  <main class="content-width resource-page sleeping-bag-guide" data-sleeping-bag-guide data-pagefind-body>
+    <nav class="record-breadcrumb" aria-label="面包屑" data-pagefind-ignore>
+      <a href={pageUrl('home')}>首页</a><span aria-hidden="true">/</span><a href="/quests/">任务</a>
+    </nav>
+    <header class="bag-intro">
+      <div class="item-icon-label"><ItemIcon id={211527} loading="eager" /><h1>{title}</h1></div>
+      <p><strong>14 级可接</strong>。先按阵营接字条任务，再去另一块大陆交。两边拿到《垫脚石》后，路线就合并了。</p>
+      <p>睡袋靠点击沿途的物件推进。找不到接任务的 NPC 时，先核对下面的物件名称和坐标。</p>
+      <nav class="bag-route-jumps" aria-label="选择阵营或跳到任务步骤">
+        <a class="button bag-start-link" href="#alliance" data-faction-theme="alliance">联盟起点</a>
+        <a class="button bag-start-link" href="#horde" data-faction-theme="horde">部落起点</a>
+        <a class="button" href="#camp">接着做第 2 步</a>
+        <a class="button" href="#wall">直接看怎么上墙</a>
+      </nav>
+      <p class="bag-map-note">坐标按各区域地图标注。装了 TomTom 可以复制 /way，在游戏聊天框粘贴。</p>
+    </header>
+
+    <section aria-labelledby="bag-start-title" class="bag-start-section">
+      <h2 id="bag-start-title">第 1 步 · 接字条任务，再去另一阵营的起点交</h2>
+      <div class="bag-starts">
+        {sleepingBagStarts.map(start => (
+          <article class="bag-step bag-faction-start faction-art" id={start.anchor} data-faction-theme={start.anchor}>
+            <header class="bag-step-head">
+              <h3>{start.faction} · {start.points[0].area}出发</h3>
+              <a href={recordUrl('quest', start.id)}>任务 #{start.id}</a>
+            </header>
+            <ol class="bag-actions">{start.actions.map(action => <li>{action}</li>)}</ol>
+            <SleepingBagWaypoints points={start.points} />
+            <p class="bag-next"><strong>下一站</strong> <a href="#camp">{start.next}</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bag-common" aria-labelledby="bag-common-title">
+      <h2 id="bag-common-title">第 2–6 步 · 两个阵营都走这条路线</h2>
+      {sleepingBagSteps.map((step, index) => (
+        <article class="bag-step" id={step.anchor}>
+          <header class="bag-step-head">
+            <h3>第 {step.number} 步 · {step.title}</h3>
+            <a href={recordUrl('quest', step.id)}>{step.quest}</a>
+          </header>
+          {step.travel && <details class="bag-travel" id={step.anchor + '-travel'}>
+            <summary>查看路线 <span>{step.travelTitle}</span></summary>
+            <div class="bag-travel-grid">
+              {step.travel.map(faction => (
+                <section class="bag-travel-faction" data-faction-theme={faction.theme}>
+                  <h4>{faction.name}</h4>
+                  <dl>
+                    {faction.routes.map(([label, directions]) => (
+                      <div><dt>{label}</dt><dd>{directions}</dd></div>
+                    ))}
+                  </dl>
+                </section>
+              ))}
+            </div>
+          </details>}
+          <ol class="bag-actions">{step.actions.map(action => <li>{action}</li>)}</ol>
+          <SleepingBagWaypoints points={step.points} routeImage={step.routeImage} />
+          {step.next
+            ? <p class="bag-next"><strong>下一站</strong> <a href={'#' + sleepingBagSteps[index + 1].anchor}>{step.next}</a></p>
+            : <p class="bag-next"><a href={recordUrl('item', 211527)}>查看舒适的睡袋物品资料</a></p>}
+        </article>
+      ))}
+    </section>
+
+    <section class="bag-sources" aria-labelledby="bag-sources-title">
+      <h2 id="bag-sources-title">参考资料</h2>
+      <ul>
+        <li><a href="https://wowforever.wclbox.com/shuidai" target="_blank" rel="noopener noreferrer">新手盒子：中文物件名与点位</a></li>
+        <li><a href="https://www.wowhead.com/forever/guide/cozy-sleeping-bag-locations-rewards" target="_blank" rel="noopener noreferrer">Wowhead：任务顺序与进山路线</a></li>
+        <li><a href="https://www.method.gg/wow-forever/how-to-unlock-the-cozy-sleeping-bag-in-wow-forever" target="_blank" rel="noopener noreferrer">Method：跨大陆路线和上墙走法</a></li>
+        <li><a href="https://news.blizzard.com/en-us/article/24304071/world-of-warcraft-forever-found-photos-panel-recap" target="_blank" rel="noopener noreferrer">暴雪官方：米奈希尔港与南海镇的新航线</a></li>
+      </ul>
+    </section>
+    <output class="visually-hidden" data-waypoint-status aria-live="polite"></output>
+    <TaskMapZoom />
+  </main>
+</SiteLayout>
+
+<script>
+  const guide = document.querySelector('[data-sleeping-bag-guide]');
+  const status = guide?.querySelector('[data-waypoint-status]');
+  if (guide && status && navigator.clipboard?.writeText) {
+    for (const button of guide.querySelectorAll<HTMLButtonElement>('button[data-waypoint-copy]')) {
+      button.hidden = false;
+    }
+    guide.addEventListener('click', async event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-waypoint-copy]');
+      if (!button || !button.dataset.waypointCopy) return;
+      try {
+        await navigator.clipboard.writeText(button.dataset.waypointCopy);
+        button.textContent = '已复制';
+        status.textContent = '已复制 TomTom 坐标：' + button.dataset.waypointCopy;
+        setTimeout(() => { button.textContent = '复制 /way'; }, 1600);
+      } catch {
+        status.textContent = '无法复制，请手动输入坐标。';
+        button.textContent = '请手动输入';
+      }
+    });
+  }
+</script>
+
+<style>
+  .sleeping-bag-guide { max-width: 65rem; }
+  .bag-intro, .bag-step { min-width: 0; padding: clamp(.8rem, 2.2vw, 1.25rem); border: 1px solid var(--line); border-radius: .5rem; background: var(--pale); }
+  .bag-intro { border-color: var(--accent-border); }
+  .bag-intro h1 { color: var(--navy); font-size: clamp(1.45rem, 3.2vw, 2.35rem); line-height: 1.2; }
+  .bag-intro p { margin-top: .65rem; line-height: 1.6; }
+  .bag-route-jumps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+  .bag-route-jumps .button { text-decoration: none; }
+  .bag-map-note { color: var(--muted); font-size: .875rem; }
+  .bag-start-section, .bag-common, .bag-sources { margin-top: 1.4rem; }
+  h2 { margin-bottom: .65rem; color: var(--navy); font-size: clamp(1.06rem, 2.1vw, 1.35rem); }
+  .bag-starts, .bag-common { display: grid; gap: .65rem; }
+  .bag-starts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bag-common h2 { margin-bottom: 0; }
+  .bag-step { scroll-margin-top: 5rem; }
+  .bag-step:target { border-color: var(--accent-border); box-shadow: 0 0 0 2px var(--accent-tint-hover); }
+  .bag-start-link { border-color: var(--faction-line); background: var(--faction-header); color: var(--faction-color); font-weight: 700; }
+  .bag-start-link:hover { border-color: var(--faction-color); background: var(--faction-surface); color: var(--faction-color); }
+  .bag-faction-start {
+    border-color: var(--faction-line);
+    border-top: 3px solid var(--faction-color);
+    background-color: var(--faction-surface);
+  }
+  .bag-faction-start:target {
+    --faction-banner-opacity: .26;
+    --faction-crest-opacity: .44;
+    border-color: var(--faction-color);
+    box-shadow: inset 0 0 0 1px var(--faction-color);
+    outline: 2px solid var(--faction-color);
+    outline-offset: 2px;
+  }
+  .bag-faction-start .bag-step-head h3 { color: var(--faction-color); }
+  .bag-step-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; margin-bottom: .5rem; }
+  .bag-step-head h3 { color: var(--navy); font-size: 1.05rem; }
+  .bag-step-head a { font-size: .875rem; }
+  .bag-travel { margin: .65rem 0 .75rem; border: 1px solid var(--accent-border); border-radius: .4rem; background: var(--surface-muted); }
+  .bag-travel summary { padding: .55rem .68rem; color: var(--navy); font-weight: 700; cursor: pointer; }
+  .bag-travel summary span { margin-inline-start: .35rem; color: var(--muted); font-size: .875rem; font-weight: 500; }
+  .bag-travel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding: 0 .65rem .65rem; }
+  .bag-travel-faction { min-width: 0; padding: .65rem; border: 1px solid var(--faction-line); border-top: 2px solid var(--faction-color); border-radius: .36rem; background: var(--faction-surface); }
+  .bag-travel-faction h4 { margin: 0 0 .42rem; color: var(--faction-color); font-size: .95rem; }
+  .bag-travel-faction dl { margin: 0; font-size: .875rem; line-height: 1.65; }
+  .bag-travel-faction dl > div + div { margin-top: .53rem; padding-top: .46rem; border-top: 1px solid var(--faction-line); }
+  .bag-travel-faction dt { color: var(--faction-color); font-weight: 700; }
+  .bag-travel-faction dd { margin: .15rem 0 0; }
+  .bag-actions { margin: 0; padding-inline-start: 1.25rem; line-height: 1.68; }
+  .bag-actions li + li { margin-top: .28rem; }
+  .bag-next { margin-top: .65rem; padding-top: .62rem; border-top: 1px solid var(--line); line-height: 1.6; }
+  .bag-sources ul { margin: 0; padding-inline-start: 1.2rem; font-size: .875rem; line-height: 1.8; }
+  @media (max-width: 880px) { .bag-starts { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .bag-travel-grid { grid-template-columns: 1fr; } }
+</style>

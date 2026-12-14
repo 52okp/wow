@@ -1,0 +1,1 @@
+import{Fn as e,Vt as t,cn as n,gn as r,gr as i}from"../jse/index-index-Jb8laohl.js";import{t as a}from"./fallback-C3G7y7fl.js";var o=r(t(t({},{name:`Fallback404Demo`}),{},{__name:`not-found`,setup(t){return(t,r)=>(e(),n(i(a),{status:`404`}))}}));export{o as default};

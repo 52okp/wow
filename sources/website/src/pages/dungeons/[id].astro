@@ -1,0 +1,147 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DungeonQuestPreview from '../../components/DungeonQuestPreview.astro';
+import DungeonLoot from '../../components/DungeonLoot.astro';
+import { questRewardRows } from '../../data/quest-rewards.mjs';
+import DungeonTableHead from '../../components/DungeonTableHead.astro';
+import DirectoryIcon from '../../components/DirectoryIcon.astro';
+import { dungeonRows, dungeonDetails, dungeonLevel, dungeonUrl } from '../../data/dungeons.mjs';
+import { qualityClass, recordsFor } from '../../data/records.mjs';
+import { pageUrl, recordUrl } from '../../data/routes.mjs';
+import '../../styles/dungeons.css';
+
+export function getStaticPaths() {
+  return dungeonRows.map(dungeon => ({ params: { id: String(dungeon.id) }, props: { dungeon } }));
+}
+
+const { dungeon } = Astro.props;
+const { areaId, entrance, entranceMap, encounters, inhabitants, loot, quests, continent, territory } = dungeonDetails(dungeon.id);
+const labels = [['掉落', 'loot', loot.length], ['任务', 'quests', quests.length], ['NPC', 'npcs', encounters.length + inhabitants.length], ['概览', 'overview']];
+const columns = {
+  quests: [['名称', 'name'], ['等级', 'level'], ['需求等级', 'required'], ['阵营', 'faction'], ['奖励']],
+  npcs: [['名称', 'name'], ['等级', 'level'], ['类型', 'rank']],
+};
+const description = dungeon.name + '的建议等级、掉落、任务、首领与副本入口。';
+
+const rewards = recordsFor('quest').rewardCatalog ?? {};
+const coordinates = entrance?.x != null && entrance.y != null ? [entrance.x, entrance.y] : null;
+---
+<SiteLayout title={dungeon.name + ' · 地下城 · 魔兽世界无限'} {description} canonicalPath={dungeonUrl(dungeon.id)} activeId="dungeons">
+  <main id="main-content" class="content-width resource-page dungeon-detail" data-dungeon-detail data-pagefind-body>
+    <nav class="record-breadcrumb" aria-label="面包屑" data-pagefind-ignore>
+      <a href={pageUrl('home')}>首页</a><span aria-hidden="true">/</span><a href="/dungeons/">地下城</a>
+    </nav>
+    <header class="dungeon-hero">
+      <div>
+        <p class="dungeon-kind">{dungeon.kind}</p>
+        <h1 data-pagefind-meta="title">{dungeon.name}</h1>
+        <p class="dungeon-summary" data-pagefind-filter="类型">地下城 · {dungeon.area}</p>
+        <ul class="dungeon-facts">
+          <li><span>建议等级</span><strong>{dungeonLevel(dungeon.level)}</strong></li>
+          <li><span>队伍规模</span><strong>{dungeon.players ? dungeon.players + ' 人' : '—'}</strong></li>
+          <li><span>首领</span><strong>{encounters.length} 位</strong></li>
+        </ul>
+      </div>
+      {dungeon.image && <img src={dungeon.image} class="dungeon-cover" alt="" width="420" height="204" fetchpriority="high">}
+    </header>
+    <div class="dungeon-tabs" data-pagefind-ignore>
+      <div class="dungeon-tablist" data-dungeon-tabs>
+        {labels.map(([label, id, count]) => <a id={'dungeon-tab-' + id} href={'#' + id}>
+          {label}{count != null && <small>{count}</small>}
+        </a>)}
+      </div>
+      <a class="dungeon-back" href="/dungeons/">返回地下城列表</a>
+    </div>
+
+    <div class="dungeon-detail-content">
+        <section id="loot" class="dungeon-panel" data-dungeon-panel data-dungeon-loot>
+          <DungeonLoot {loot} {encounters} {inhabitants} />
+        </section>
+        <section id="quests" class="dungeon-panel" data-dungeon-panel>
+          <h2 class="visually-hidden">相关任务</h2>
+          {quests.length ? <div class="library-scroll" role="region" aria-label="相关任务" tabindex="0">
+            <table class="library-table dungeon-table dungeon-quest-table" data-dungeon-sortable>
+              <DungeonTableHead columns={columns.quests} />
+              <tbody>
+                {quests.map(quest => {
+                  const items = [...new Map(questRewardRows(quest, rewards).flatMap(group => group.items)
+                    .map(item => [item.id, item])).values()];
+                  return <tr data-name={quest.name} data-level={quest.level} data-required={quest.requiredLevel} data-faction={quest.faction}>
+                    <th scope="row"><a href={recordUrl('quest', quest.id)} data-dungeon-quest-link>{quest.name}</a>{quest.locale === 'draft' && <small class="dungeon-translation">暂译</small>}</th>
+                    <td>{quest.level || '—'}</td><td>{quest.requiredLevel || '—'}</td>
+                    <td><span class="dungeon-faction" data-side={quest.faction}>{quest.faction || '—'}</span></td>
+                    <td><div class="dungeon-rewards">
+                      {items.slice(0, 4).map(item => item.local ? <a href={recordUrl('item', item.id)}
+                        aria-label={item.name} data-tooltip={'item:' + item.id} class={qualityClass(item.quality)}>
+                        {item.icon ? <DirectoryIcon file={item.icon} size={24} /> : item.name}
+                      </a> : item.icon ? <span class={qualityClass(item.quality)} role="img" aria-label={item.name} title={item.name}>
+                        <DirectoryIcon file={item.icon} size={24} />
+                      </span> : <span>{item.name}</span>)}
+                      {items.length > 4 && <a href={recordUrl('quest', quest.id) + '#quest-rewards'} data-dungeon-quest-link>+{items.length - 4}</a>}
+                    </div></td>
+                  </tr>;
+                })}
+              </tbody>
+            </table>
+          </div> : <p class="dungeon-empty">本站暂未收录该副本的相关任务。</p>}
+        </section>
+        <section id="npcs" class="dungeon-panel" data-dungeon-panel>
+          <h2 class="visually-hidden">首领与 NPC</h2>
+          <div class="library-scroll" role="region" aria-label="首领与 NPC" tabindex="0">
+            <table class="library-table dungeon-table dungeon-npc-table" data-dungeon-sortable>
+              <DungeonTableHead columns={columns.npcs} />
+              <tbody>
+                {[...encounters.map(boss => ({...boss, boss: true})), ...inhabitants].map(npc => <tr
+                  data-boss={npc.boss ? 'true' : undefined} data-name={npc.name} data-level={npc.level} data-rank={npc.rank}>
+                  <th scope="row"><span class="item-icon-label">
+                    {npc.local && npc.id ? <a href={recordUrl('npc', npc.id)}>{npc.name}</a> : npc.name}
+                    {npc.boss && <small class="dungeon-boss-label">首领</small>}
+                  </span></th>
+                  <td>{npc.level || '—'}</td><td>{npc.rank || '—'}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="overview" class="dungeon-panel" data-dungeon-panel>
+          <h2>概览</h2>
+          <div class="dungeon-overview-grid">
+            <section class="dungeon-overview-info">
+              <h3>快速信息</h3>
+              <dl class="dungeon-quick-info">
+                <div><dt>入口区域</dt><dd>{dungeon.area}</dd></div>
+                {continent && <div><dt>地区</dt><dd>{continent}</dd></div>}
+                {territory && <div><dt>领土</dt><dd>{territory}</dd></div>}
+                <div><dt>建议等级</dt><dd>{dungeonLevel(dungeon.level)}</dd></div>
+                <div><dt>队伍规模</dt><dd>{dungeon.players ? dungeon.players + ' 人' : '—'}</dd></div>
+                <div><dt>类型</dt><dd>{dungeon.kind}</dd></div>
+                <div><dt>地图 ID</dt><dd>{dungeon.id}</dd></div>
+                {areaId != null && <div><dt>区域 ID</dt><dd>{areaId}</dd></div>}
+              </dl>
+            </section>
+            <section id="entrance" class="dungeon-overview-map">
+              <h3>入口地图</h3>
+              {entranceMap ? <>
+                <div class="dungeon-map" data-dungeon-map-preview>
+                  <img src={'/images/atlas/' + entranceMap.id + '.webp'} alt={entranceMap.name + '区域地图'} width={entranceMap.width} height={entranceMap.height} loading="lazy">
+                  {coordinates && <span class="dungeon-pin" style={`left:${coordinates[0]}%;top:${coordinates[1]}%`} title="副本入口"></span>}
+                </div>
+                <p class="dungeon-map-caption" id="dungeon-map-caption">{entranceMap.name}{coordinates && ' · ' + coordinates.map(n => n.toFixed(1)).join(', ')}</p>
+                <button class="button" type="button" aria-haspopup="dialog" aria-controls="dungeon-map-dialog" data-dungeon-map-expand hidden>放大地图</button>
+                <dialog id="dungeon-map-dialog" class="dungeon-map-dialog" aria-labelledby="dungeon-map-title"
+                  aria-describedby="dungeon-map-caption" data-dungeon-map-dialog data-pagefind-ignore>
+                  <header class="dungeon-map-dialog-heading">
+                    <h2 id="dungeon-map-title">{dungeon.name}入口地图</h2>
+                    <form method="dialog"><button type="submit" class="button" autofocus>关闭</button></form>
+                  </header>
+                  <div class="dungeon-map-scroll" role="region" aria-label="放大的入口地图" tabindex="0" data-dungeon-map-scroll></div>
+                </dialog>
+              </> : <p class="dungeon-empty">本站暂未收录该副本的入口地图。</p>}
+            </section>
+          </div>
+        </section>
+    </div>
+    {quests.length > 0 && <DungeonQuestPreview />}
+  </main>
+  <script>import { activateRemotePage } from '../../runtime/backend-view.js'; activateRemotePage().then(handled=>{if(!handled)import('../../runtime/dungeons.js');});</script>
+</SiteLayout>

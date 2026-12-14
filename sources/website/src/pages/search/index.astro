@@ -1,0 +1,176 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const title = '站内搜索';
+const description = '查找魔兽世界无限的物品、法术、任务和 NPC。';
+---
+
+<SiteLayout {title} {description} canonicalPath="/search/" noindex={true}>
+  <script is:inline slot="head">
+    (() => {
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+      const url = new URL(location.href);
+      if (!url.searchParams.has('q')) return;
+      url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
+    })();
+  </script>
+  <main class="content-width search-page" data-search-view data-pagefind-ignore="all">
+    <h1>站内搜索</h1>
+
+    <form class="search-form" action="/search/" method="get" role="search">
+      <label for="search-query" class="search-label">搜索关键词</label>
+      <input id="search-query" type="search" name="q" placeholder="物品、法术、任务或 NPC" enterkeyhint="search" required />
+      <button type="submit" class="search-button search-submit">搜索</button>
+    </form>
+
+    <p class="search-status" data-search-status role="status" tabindex="-1">输入名称或编号搜索本站资料。</p>
+    <ul class="search-results" data-search-results aria-label="搜索结果" aria-busy="false"></ul>
+    <nav class="search-pagination" data-search-pagination aria-label="搜索结果分页" hidden>
+      <button type="button" class="search-button" data-search-previous>上一页</button>
+      <span data-search-page></span>
+      <button type="button" class="search-button" data-search-next>下一页</button>
+    </nav>
+    <noscript><p>站内搜索需要 JavaScript。</p></noscript>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../runtime/search.js';
+</script>
+
+<style>
+  .search-page {
+    padding-block: 1.8rem 3rem;
+  }
+
+  .search-page h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.55rem, 4vw, 2rem);
+  }
+
+  .search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .55rem;
+    max-width: 48rem;
+  }
+
+  .search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .search-form input,
+  .search-button {
+    min-height: 2.6rem;
+    border: 1px solid var(--line);
+    border-radius: .34rem;
+    background: var(--input-surface);
+    color: inherit;
+    font: inherit;
+  }
+
+  .search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: .45rem .7rem;
+  }
+
+  .search-button {
+    padding: .4rem .8rem;
+    cursor: pointer;
+  }
+
+  .search-submit {
+    background: var(--action-fill);
+    color: var(--on-action);
+    font-weight: 650;
+  }
+
+  .search-button:hover:enabled {
+    background: var(--action-hover);
+  }
+
+  .search-button:disabled {
+    opacity: .55;
+    cursor: default;
+  }
+
+  .search-form input:focus-visible,
+  .search-button:focus-visible,
+  .search-results :global(.search-result a:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .search-status {
+    margin-block: .9rem .6rem;
+    color: var(--muted);
+    scroll-margin-top: 5rem;
+  }
+
+  .search-results {
+    display: grid;
+    gap: .6rem;
+    max-width: 58rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-results :global(.search-result) {
+    min-width: 0;
+    padding: .8rem .95rem;
+    border: 1px solid var(--line);
+    border-radius: .42rem;
+    background: var(--pale);
+    overflow-wrap: anywhere;
+  }
+
+  .search-results :global(.search-result h2) {
+    margin: 0;
+    font-size: 1.04rem;
+  }
+
+  .search-results :global(.search-result a) {
+    color: var(--navy);
+    text-decoration-color: var(--accent-border);
+  }
+
+  .search-results :global(.search-result p) {
+    margin: .38rem 0 0;
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.65;
+  }
+
+  .search-results :global(.search-result mark) {
+    padding-inline: .12em;
+    border-radius: .12rem;
+    background: var(--accent-tint-hover);
+    color: var(--navy);
+  }
+
+  .search-pagination:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.05rem;
+  }
+
+  @media (max-width: 480px) {
+    .search-page {
+      padding-top: 1.25rem;
+    }
+
+    .search-results :global(.search-result) {
+      padding-inline: .74rem;
+    }
+  }
+</style>

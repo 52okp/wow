@@ -1,0 +1,88 @@
+---
+import SiteBrand from './SiteBrand.astro';
+import { pageUrl } from '../data/routes.mjs';
+
+const links = [
+  ['talents', '天赋模拟器'],
+  ['professions', '专业升级'],
+  ['items', '物品资料'],
+  ['search', '站内搜索'],
+];
+---
+<footer class="portal-footer" data-pagefind-ignore="all">
+  <div class="footer-banner">
+    <div class="content-width footer-banner-inner">
+      <SiteBrand loading="lazy" />
+      <nav aria-label="页脚导航">
+        <ul class="footer-nav">
+          {links.map(([id, label]) => <li><a href={pageUrl(id)}>{label}</a></li>)}
+          <li><a href={pageUrl('about')} target="_blank" rel="noopener" aria-label="关于我们（在新标签页打开）">关于我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="content-width footer-content">
+    <div class="footer-legal">
+      <p>玩家自建资料站</p>
+      <p>游戏名称、文本和图标归暴雪娱乐所有。</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .portal-footer {
+    margin-block-start: auto;
+    border-top: 1px solid var(--line-strong);
+    background: var(--surface-muted);
+    color: var(--muted);
+  }
+
+  .footer-banner {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(110deg, var(--surface-raised), var(--deep-paper) 55%, var(--surface-muted));
+  }
+
+  .footer-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7rem 1.25rem;
+    min-height: 4.4rem;
+    padding-block: .85rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .875rem;
+  }
+
+  .footer-nav a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .footer-nav a:hover { text-decoration: underline; }
+
+  .footer-content { padding-block: 1.1rem 1.6rem; }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1.25rem;
+    color: var(--muted);
+    font-size: .8125rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .footer-banner-inner { align-items: flex-start; flex-direction: column; min-height: 0; }
+    .footer-nav { gap: .4rem .8rem; }
+    .footer-content { padding-block: .85rem 1.1rem; }
+  }
+</style>

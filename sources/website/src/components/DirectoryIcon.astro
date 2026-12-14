@@ -1,0 +1,7 @@
+---
+import { itemIconUrl } from '../data/item-icon-url.mjs';
+
+const { file, size = 28, loading = 'lazy' } = Astro.props;
+const src = itemIconUrl(file);
+---
+{src && <img class="item-icon" src={src} alt="" width={size} height={size} {loading} decoding="async" referrerpolicy="no-referrer" />}

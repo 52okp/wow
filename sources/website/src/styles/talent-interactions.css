@@ -1,0 +1,72 @@
+/* Keep the standard recommendation list above the trees at all widths. */
+#calculator .talent-workspace { margin-top: .95rem; }
+#calculator .tree-deck { margin-top: 0; gap: .65rem; }
+#calculator .tree-header { min-height: 46px; padding: .375rem .75rem; }
+#calculator .tree-board { --row-height: clamp(54px, 7.8vh, 68px); }
+#talent-hint { display: none; }
+#calculator .talent.is-inspected,
+#calculator.has-reader .talent[aria-describedby] {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.has-reader .talent-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(246px, 21vw, 290px);
+  gap: .75rem;
+}
+.has-reader #talent-reader {
+  position: sticky;
+  align-self: start;
+  top: .75rem;
+  min-width: 0;
+  border-radius: .55rem;
+  border: 1px solid #264752;
+  background: linear-gradient(140deg, #16384a, #0b2738);
+  color: #fff5d9;
+}
+.has-reader #talent-hint:not([hidden]) { display: block; padding: 1.25rem; line-height: 1.65; }
+#talent-hint p { font-size: .91rem; margin-top: .625rem; color: #e3ecec; }
+.has-reader #talent-tooltip {
+  position: static;
+  pointer-events: auto;
+  width: 100%;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* A non-modal detail sheet keeps other talent buttons available to touch. */
+#calculator.reading-talent { padding-bottom: 300px; }
+#calculator.reading-talent .control-area { position: static; }
+#talent-dialog.is-sheet[open] {
+  position: fixed;
+  inset: auto 6px max(6px,env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: min(460px, calc(100% - 12px));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  height: min(268px, 41vh);
+  max-height: min(268px, 41dvh);
+  border-radius: .9rem;
+  box-shadow: 0 0 0 1px #a38352, 0 -4px 20px #341c0626;
+}
+#talent-dialog.is-sheet .dialog-content { flex: 1; overflow: auto; padding: .56rem 1rem; }
+#talent-dialog.is-sheet .dialog-header,
+#talent-dialog.is-sheet .talent-actions { padding: .5rem .875rem; flex-shrink: 0; }
+#talent-dialog.is-sheet .talent-actions button { flex: 1; }
+@media (max-width: 780px) {
+  #calculator .talent-workspace { margin-top: .65rem; }
+  #calculator .tree-board { --row-height: clamp(54px, 7vh, 62px); }
+  #calculator .tree-header { display: none; }
+  #calculator .tree-panel { border-top: 2px solid var(--blue); }
+}
+@media (max-height: 640px) {
+  #talent-dialog.is-sheet .dialog-header,
+  #talent-dialog.is-sheet .talent-actions { padding: .25rem .625rem; }
+  #talent-dialog.is-sheet[open] { height: min(230px, 55vh); max-height: min(230px, 55vh); }
+}

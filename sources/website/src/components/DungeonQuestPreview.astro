@@ -1,0 +1,14 @@
+---
+import '../styles/quest-guide.css';
+---
+<dialog class="dungeon-quest-dialog" aria-labelledby="dungeon-quest-preview-title" data-dungeon-quest-preview data-pagefind-ignore>
+  <header class="dungeon-quest-dialog-header">
+    <h2 id="dungeon-quest-preview-title" class="visually-hidden">任务详情</h2>
+    <a class="dungeon-quest-full-link" data-quest-full-link>打开完整攻略</a>
+    <form method="dialog"><button type="submit" class="button" autofocus>关闭</button></form>
+  </header>
+  <div class="dungeon-quest-dialog-content" data-quest-preview-content></div>
+</dialog>
+<script>
+  import '../runtime/dungeon-quest-preview.js';
+</script>

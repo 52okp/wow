@@ -1,0 +1,4052 @@
+{
+  "build": "1.60.1.70938",
+  "note": "简中客户端中带军衔或荣誉勋章条件、并有装备部位的记录。军衔栏保留客户端原始编码。当前商人库存以游戏内为准。",
+  "sources": [
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "装备"
+    },
+    {
+      "key": "slot",
+      "label": "部位"
+    },
+    {
+      "key": "quality",
+      "label": "品质"
+    },
+    {
+      "key": "required",
+      "label": "需求等级"
+    },
+    {
+      "key": "rank",
+      "label": "军衔编码"
+    },
+    {
+      "key": "medal",
+      "label": "勋章字段"
+    },
+    {
+      "key": "id",
+      "label": "物品 ID"
+    }
+  ],
+  "filters": [
+    "slot",
+    "quality",
+    "rank"
+  ],
+  "rows": [
+    {
+      "id": 12584,
+      "name": "大元帅的长剑",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 16345,
+      "name": "高阶督军之剑",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18825,
+      "name": "大元帅的庇护之盾",
+      "slot": "盾牌",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18826,
+      "name": "高阶督军的墙盾",
+      "slot": "盾牌",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18827,
+      "name": "大元帅的手斧",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18828,
+      "name": "高阶督军的利斧",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18830,
+      "name": "大元帅的斩石斧",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18831,
+      "name": "高阶督军的战斧",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18833,
+      "name": "大元帅的硬弓",
+      "slot": "远程",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18835,
+      "name": "高阶督军的弯弓",
+      "slot": "远程",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18836,
+      "name": "大元帅的强弩",
+      "slot": "远程（右手）",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18837,
+      "name": "高阶督军的弩",
+      "slot": "远程（右手）",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18838,
+      "name": "大元帅的匕首",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18840,
+      "name": "高阶督军的剃刀",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18843,
+      "name": "大元帅的右手刃",
+      "slot": "主手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18844,
+      "name": "高阶督军的右手爪",
+      "slot": "主手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18847,
+      "name": "大元帅的左手刃",
+      "slot": "副手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18848,
+      "name": "高阶督军的左手爪",
+      "slot": "副手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18855,
+      "name": "大元帅的手持火炮",
+      "slot": "远程（右手）",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18860,
+      "name": "高阶督军的火枪",
+      "slot": "远程（右手）",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18865,
+      "name": "大元帅的惩戒之锤",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18866,
+      "name": "高阶督军的大头棒",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18867,
+      "name": "大元帅的战锤",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18868,
+      "name": "高阶督军的粉碎之锤",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18869,
+      "name": "大元帅的长刀",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18871,
+      "name": "高阶督军的赶猪棒",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18873,
+      "name": "大元帅的手杖",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18874,
+      "name": "高阶督军的战斗法杖",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18876,
+      "name": "大元帅的双刃刀",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 18877,
+      "name": "高阶督军的巨剑",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23451,
+      "name": "大元帅的法师之刃",
+      "slot": "主手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23452,
+      "name": "大元帅的力量之书",
+      "slot": "副手物品",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23453,
+      "name": "大元帅的恢复之书",
+      "slot": "副手物品",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23454,
+      "name": "大元帅的战锤",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23455,
+      "name": "大元帅的破坏者",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23456,
+      "name": "大元帅的迅捷之刃",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23464,
+      "name": "高阶督军的战斗钉锤",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23465,
+      "name": "高阶督军的毁灭者",
+      "slot": "双手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23466,
+      "name": "高阶督军的法术之刃",
+      "slot": "主手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23467,
+      "name": "高阶督军的迅捷之刃",
+      "slot": "单手",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23468,
+      "name": "高阶督军的毁灭宝典",
+      "slot": "副手物品",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 23469,
+      "name": "高阶督军的治愈之书",
+      "slot": "副手物品",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 18,
+      "medal": "—"
+    },
+    {
+      "id": 16441,
+      "name": "元帅的丝质宝冠",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16443,
+      "name": "元帅的丝质外衣",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16444,
+      "name": "元帅的丝质肩甲",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16449,
+      "name": "元帅的龙皮肩甲",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16451,
+      "name": "元帅的龙皮头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16452,
+      "name": "元帅的龙皮胸甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16453,
+      "name": "元帅的皮甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16455,
+      "name": "元帅的皮甲面具",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16457,
+      "name": "元帅的皮甲肩饰",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16465,
+      "name": "元帅的链甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16466,
+      "name": "元帅的链甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16468,
+      "name": "元帅的链甲护肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16473,
+      "name": "元帅的板层甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16474,
+      "name": "元帅的板层甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16476,
+      "name": "元帅的板层甲肩铠",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16477,
+      "name": "元帅的板甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16478,
+      "name": "元帅的板甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16480,
+      "name": "元帅的板甲护肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16533,
+      "name": "督军的丝质罩帽",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16535,
+      "name": "督军的丝质外衣",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16536,
+      "name": "督军的丝质披肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16541,
+      "name": "督军的板甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16542,
+      "name": "督军的板甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16544,
+      "name": "督军的板甲护肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16549,
+      "name": "督军的龙皮锁甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16550,
+      "name": "督军的龙皮头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16551,
+      "name": "督军的龙皮肩饰",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16561,
+      "name": "督军的皮甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16562,
+      "name": "督军的皮甲肩铠",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16563,
+      "name": "督军的皮甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16565,
+      "name": "督军的链甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16566,
+      "name": "督军的链甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16568,
+      "name": "督军的链甲护肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16577,
+      "name": "督军的锁甲",
+      "slot": "胸部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16578,
+      "name": "督军的锁甲头盔",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16580,
+      "name": "督军的锁甲肩铠",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17578,
+      "name": "元帅的头冠",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17580,
+      "name": "元帅的鬼纹护肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17581,
+      "name": "元帅的鬼纹长袍",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17590,
+      "name": "督军的鬼纹衬肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17591,
+      "name": "督军的鬼纹罩帽",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17592,
+      "name": "督军的鬼纹长袍",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17602,
+      "name": "元帅的头饰",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17604,
+      "name": "元帅的绸缎衬肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17605,
+      "name": "元帅的绸缎外衣",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17622,
+      "name": "督军的绸缎衬肩",
+      "slot": "肩部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17623,
+      "name": "督军的绸缎罩帽",
+      "slot": "头部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 17624,
+      "name": "督军的绸缎长袍",
+      "slot": "长袍",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 17,
+      "medal": "—"
+    },
+    {
+      "id": 16437,
+      "name": "统帅的丝质裹足",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16438,
+      "name": "统帅的丝质护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16439,
+      "name": "统帅的丝质腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16440,
+      "name": "统帅的丝质手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16442,
+      "name": "统帅的丝质护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16445,
+      "name": "统帅的龙皮护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16446,
+      "name": "统帅的皮甲护足",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16447,
+      "name": "统帅的龙皮腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16448,
+      "name": "统帅的龙皮手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16450,
+      "name": "统帅的龙皮腿甲",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16454,
+      "name": "统帅的皮甲护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16456,
+      "name": "统帅的皮甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16458,
+      "name": "统帅的皮甲束带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16459,
+      "name": "统帅的龙皮战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16460,
+      "name": "统帅的皮甲护臂",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16461,
+      "name": "统帅的链甲护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16462,
+      "name": "统帅的链甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16463,
+      "name": "统帅的链甲护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16464,
+      "name": "统帅的链甲护腕",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16467,
+      "name": "统帅的链甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16469,
+      "name": "统帅的板层甲护臂",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16470,
+      "name": "统帅的板层甲腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16471,
+      "name": "统帅的板层甲手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16472,
+      "name": "统帅的板层甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16475,
+      "name": "统帅的板层甲腿铠",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16479,
+      "name": "统帅的板甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16481,
+      "name": "统帅的板甲护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16482,
+      "name": "统帅的板甲腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16483,
+      "name": "统帅的板甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16484,
+      "name": "统帅的板甲护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16534,
+      "name": "将军的丝质长裤",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16537,
+      "name": "将军的丝质腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16538,
+      "name": "将军的丝质腕轮",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16539,
+      "name": "将军的丝质长靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16540,
+      "name": "将军的丝质护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16543,
+      "name": "将军的板甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16545,
+      "name": "将军的板甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16546,
+      "name": "将军的板甲护臂",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16547,
+      "name": "将军的板甲束带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16548,
+      "name": "将军的板甲护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16552,
+      "name": "将军的龙皮护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16553,
+      "name": "将军的龙皮护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16554,
+      "name": "将军的龙皮战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16555,
+      "name": "将军的龙皮手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16556,
+      "name": "将军的龙皮腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16557,
+      "name": "将军的皮甲束带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16558,
+      "name": "将军的皮甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16559,
+      "name": "将军的皮甲护臂",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16560,
+      "name": "将军的皮甲手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16564,
+      "name": "将军的皮甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16567,
+      "name": "将军的链甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16569,
+      "name": "将军的链甲马靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16570,
+      "name": "将军的链甲护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16571,
+      "name": "将军的链甲手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16572,
+      "name": "将军的链甲束带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16573,
+      "name": "将军的锁甲战靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16574,
+      "name": "将军的锁甲护手",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16575,
+      "name": "将军的锁甲腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16576,
+      "name": "将军的锁甲护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16579,
+      "name": "将军的锁甲护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17579,
+      "name": "元帅的鬼纹护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17582,
+      "name": "统帅的鬼纹护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17583,
+      "name": "统帅的鬼纹长靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17584,
+      "name": "统帅的鬼纹手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17585,
+      "name": "统帅的鬼纹腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17586,
+      "name": "将军的鬼纹长靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17587,
+      "name": "将军的鬼纹护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17588,
+      "name": "将军的鬼纹手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17589,
+      "name": "将军的鬼纹腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17593,
+      "name": "将军的鬼纹短裤",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17603,
+      "name": "元帅的绸缎短裤",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17606,
+      "name": "统帅的绸缎护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17607,
+      "name": "统帅的绸缎便鞋",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17608,
+      "name": "统帅的绸缎手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17609,
+      "name": "统帅的绸缎腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17618,
+      "name": "将军的绸缎长靴",
+      "slot": "脚部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17619,
+      "name": "将军的绸缎护腕",
+      "slot": "手腕",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17620,
+      "name": "将军的绸缎手套",
+      "slot": "手部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17621,
+      "name": "将军的绸缎腰带",
+      "slot": "腰部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 17625,
+      "name": "将军的绸缎护腿",
+      "slot": "腿部",
+      "quality": "史诗",
+      "required": 60,
+      "rank": 16,
+      "medal": "—"
+    },
+    {
+      "id": 16415,
+      "name": "少校的丝质肩甲",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16416,
+      "name": "少校的头冠",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16418,
+      "name": "少校的皮甲面罩",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16420,
+      "name": "少校的皮甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16423,
+      "name": "少校的龙皮肩铠",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16424,
+      "name": "少校的龙皮披风",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16427,
+      "name": "少校的链甲肩铠",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16428,
+      "name": "少校的链甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16429,
+      "name": "护卫骑士的板甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16432,
+      "name": "护卫骑士的板甲肩铠",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16434,
+      "name": "少校的板层甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16436,
+      "name": "少校的板层甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16489,
+      "name": "勇士的丝质兜帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16492,
+      "name": "勇士的丝质护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16501,
+      "name": "勇士的龙皮肩甲",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16503,
+      "name": "勇士的龙皮头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16506,
+      "name": "勇士的皮甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16507,
+      "name": "勇士的皮甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16514,
+      "name": "百夫长的板甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16516,
+      "name": "百夫长的板甲肩甲",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16521,
+      "name": "百夫长的锁甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16524,
+      "name": "百夫长的锁甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16528,
+      "name": "勇士的链甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17566,
+      "name": "少校的头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17569,
+      "name": "少校的鬼纹衬肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17570,
+      "name": "勇士的鬼纹罩帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17573,
+      "name": "勇士的鬼纹护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17598,
+      "name": "少校的头冠",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17601,
+      "name": "少校的绸缎披肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17610,
+      "name": "勇士的绸缎兜帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 17613,
+      "name": "勇士的绸缎护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23243,
+      "name": "勇士的板甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23244,
+      "name": "勇士的板甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23251,
+      "name": "勇士的链甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23252,
+      "name": "勇士的链甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23253,
+      "name": "勇士的龙皮头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23254,
+      "name": "勇士的龙皮护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23255,
+      "name": "勇士的鬼纹罩帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23256,
+      "name": "勇士的鬼纹肩饰",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23257,
+      "name": "勇士的皮甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23258,
+      "name": "勇士的皮甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23259,
+      "name": "勇士的锁甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23260,
+      "name": "勇士的锁甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23261,
+      "name": "勇士的绸缎头巾",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23262,
+      "name": "勇士的绸缎衬肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23263,
+      "name": "勇士的丝质罩帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23264,
+      "name": "勇士的丝质衬肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23276,
+      "name": "少校的板层甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23277,
+      "name": "少校的板层甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23306,
+      "name": "少校的链甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23307,
+      "name": "少校的链甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23308,
+      "name": "少校的龙皮头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23309,
+      "name": "少校的龙皮护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23310,
+      "name": "少校的鬼纹罩帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23311,
+      "name": "少校的鬼纹肩饰",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23312,
+      "name": "少校的皮甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23313,
+      "name": "少校的皮甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23314,
+      "name": "少校的板甲头盔",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23315,
+      "name": "少校的板甲护肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23316,
+      "name": "少校的绸缎头巾",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23317,
+      "name": "少校的绸缎衬肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23318,
+      "name": "少校的丝质罩帽",
+      "slot": "头部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 23319,
+      "name": "少校的丝质衬肩",
+      "slot": "肩部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 14,
+      "medal": "—"
+    },
+    {
+      "id": 16367,
+      "name": "骑士队长的丝质腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16370,
+      "name": "骑士队长的丝质护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16394,
+      "name": "骑士队长的皮甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16395,
+      "name": "骑士队长的龙皮臂甲",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16398,
+      "name": "骑士队长的皮甲腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16399,
+      "name": "骑士队长的龙皮腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16400,
+      "name": "骑士队长的链甲束带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16402,
+      "name": "骑士队长的链甲护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16404,
+      "name": "骑士队长的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16407,
+      "name": "骑士队长的板甲束带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16411,
+      "name": "骑士队长的板层甲腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16412,
+      "name": "骑士队长的板层甲护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16413,
+      "name": "骑士队长的丝质外衣",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16414,
+      "name": "骑士队长的丝质护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16417,
+      "name": "骑士队长的皮甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16419,
+      "name": "骑士队长的皮甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16421,
+      "name": "骑士队长的龙皮外套",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16422,
+      "name": "骑士队长的龙皮护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16425,
+      "name": "骑士队长的链甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16426,
+      "name": "骑士队长的链甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16430,
+      "name": "护卫骑士的板甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16431,
+      "name": "护卫骑士的板甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16433,
+      "name": "骑士队长的板层胸甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16435,
+      "name": "骑士队长的板层甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16488,
+      "name": "军团士兵的丝质腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16490,
+      "name": "军团士兵的丝质短裤",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16491,
+      "name": "军团士兵的丝质长袍",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16493,
+      "name": "军团士兵的龙皮护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16495,
+      "name": "军团士兵的龙皮腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16500,
+      "name": "军团士兵的皮甲束带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16502,
+      "name": "军团士兵的龙皮长裤",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16504,
+      "name": "军团士兵的龙皮胸甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16505,
+      "name": "军团士兵的皮甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16508,
+      "name": "军团士兵的皮甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16511,
+      "name": "军团士兵的板甲腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16512,
+      "name": "军团士兵的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16513,
+      "name": "百夫长的板甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16515,
+      "name": "百夫长的板甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16517,
+      "name": "军团士兵的链甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16520,
+      "name": "军团士兵的锁甲腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16522,
+      "name": "百夫长的锁甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16523,
+      "name": "军团士兵的锁甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16525,
+      "name": "军团士兵的链甲",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16527,
+      "name": "军团士兵的链甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16529,
+      "name": "军团士兵的链甲束带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17563,
+      "name": "骑士队长的鬼纹护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17565,
+      "name": "骑士队长的鬼纹腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17567,
+      "name": "骑士队长的鬼纹护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17568,
+      "name": "骑士队长的鬼纹长袍",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17571,
+      "name": "百夫长的鬼纹护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17572,
+      "name": "军团士兵的鬼纹长袍",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17574,
+      "name": "军团士兵的鬼纹腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17575,
+      "name": "军团士兵的鬼纹护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17595,
+      "name": "骑士队长的绸缎护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17597,
+      "name": "骑士队长的绸缎束腰",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17599,
+      "name": "护卫骑士的绸缎护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17600,
+      "name": "骑士队长的绸缎长袍",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17611,
+      "name": "百夫长的绸缎长裤",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17612,
+      "name": "百夫长的绸缎外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 58,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17614,
+      "name": "军团士兵的绸缎腰带",
+      "slot": "腰部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 17615,
+      "name": "军团士兵的绸缎护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 55,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22872,
+      "name": "军团士兵的板甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22873,
+      "name": "军团士兵的板甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22874,
+      "name": "军团士兵的链甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22875,
+      "name": "军团士兵的链甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22876,
+      "name": "军团士兵的锁甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22877,
+      "name": "军团士兵的龙皮护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22878,
+      "name": "军团士兵的龙皮护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22879,
+      "name": "军团士兵的皮甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22880,
+      "name": "军团士兵的皮甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22881,
+      "name": "军团士兵的邪纹护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22882,
+      "name": "军团士兵的绸缎护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22883,
+      "name": "军团士兵的丝质护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22884,
+      "name": "军团士兵的邪纹外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22885,
+      "name": "军团士兵的绸缎外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22886,
+      "name": "军团士兵的丝质外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 22887,
+      "name": "军团士兵的锁甲腿铠",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23272,
+      "name": "骑士队长的板层甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23273,
+      "name": "骑士队长的板层甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23292,
+      "name": "骑士队长的链甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23293,
+      "name": "骑士队长的链甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23294,
+      "name": "骑士队长的龙皮护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23295,
+      "name": "骑士队长的龙皮护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23296,
+      "name": "骑士队长的鬼纹护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23297,
+      "name": "骑士队长的鬼纹外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23298,
+      "name": "骑士队长的皮甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23299,
+      "name": "骑士队长的皮甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23300,
+      "name": "骑士队长的板甲护胸",
+      "slot": "胸部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23301,
+      "name": "骑士队长的板甲护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23302,
+      "name": "骑士队长的绸缎护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23303,
+      "name": "骑士队长的绸缎外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23304,
+      "name": "骑士队长的丝质护腿",
+      "slot": "腿部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 23305,
+      "name": "骑士队长的丝质外套",
+      "slot": "长袍",
+      "quality": "精良",
+      "required": 60,
+      "rank": 12,
+      "medal": "—"
+    },
+    {
+      "id": 16369,
+      "name": "骑士中尉的丝质长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16391,
+      "name": "骑士中尉的丝质手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16392,
+      "name": "骑士中尉的皮甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16393,
+      "name": "骑士中尉的龙皮裹足",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16396,
+      "name": "骑士中尉的皮甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16397,
+      "name": "骑士中尉的龙皮手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16401,
+      "name": "骑士中尉的链甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16403,
+      "name": "骑士中尉的链甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16405,
+      "name": "骑士队长的板甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16406,
+      "name": "骑士队长的板甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16409,
+      "name": "骑士中尉的板层甲马靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16410,
+      "name": "骑士中尉的板层甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16485,
+      "name": "血卫士的丝质裹足",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16487,
+      "name": "血卫士的丝质手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16494,
+      "name": "血卫士的龙皮战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16496,
+      "name": "血卫士的龙皮护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16498,
+      "name": "血卫士的皮甲长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16499,
+      "name": "血卫士的皮甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16509,
+      "name": "军团士兵的板甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16510,
+      "name": "军团士兵的板甲手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16518,
+      "name": "军团士兵的锁甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16519,
+      "name": "军团士兵的锁甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16530,
+      "name": "血卫士的链甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 16531,
+      "name": "血卫士的链甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17562,
+      "name": "骑士中尉的鬼纹长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17564,
+      "name": "骑士中尉的鬼纹手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17576,
+      "name": "血卫士的鬼纹长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17577,
+      "name": "血卫士的鬼纹手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17594,
+      "name": "骑士中尉的绸缎长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17596,
+      "name": "骑士中尉的绸缎手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17616,
+      "name": "血卫士的绸缎长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 17617,
+      "name": "血卫士的绸缎手套",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22843,
+      "name": "血卫士的链甲长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22852,
+      "name": "血卫士的龙皮长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22855,
+      "name": "血卫士的邪纹长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22856,
+      "name": "血卫士的皮甲长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22857,
+      "name": "血卫士的锁甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22858,
+      "name": "血卫士的板甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22859,
+      "name": "血卫士的绸缎长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22860,
+      "name": "血卫士的丝质长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22862,
+      "name": "血卫士的链甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22863,
+      "name": "血卫士的龙皮护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22864,
+      "name": "血卫士的皮甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22865,
+      "name": "血卫士的邪纹裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22867,
+      "name": "血卫士的锁甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22868,
+      "name": "血卫士的板甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22869,
+      "name": "血卫士的绸缎裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 22870,
+      "name": "血卫士的丝质裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23274,
+      "name": "骑士中尉的板层甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23275,
+      "name": "骑士中尉的板层甲马靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23278,
+      "name": "骑士中尉的链甲长靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23279,
+      "name": "骑士中尉的链甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23280,
+      "name": "骑士中尉的龙皮护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23281,
+      "name": "骑士中尉的龙皮便鞋",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23282,
+      "name": "骑士中尉的鬼纹裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23283,
+      "name": "骑士中尉的鬼纹便鞋",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23284,
+      "name": "骑士中尉的皮甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23285,
+      "name": "骑士中尉的皮甲便鞋",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23286,
+      "name": "骑士中尉的板甲护手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23287,
+      "name": "骑士中尉的板甲战靴",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23288,
+      "name": "骑士中尉的绸缎裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23289,
+      "name": "骑士中尉的绸缎便鞋",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23290,
+      "name": "骑士中尉的丝质裹手",
+      "slot": "手部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 23291,
+      "name": "骑士中尉的丝质便鞋",
+      "slot": "脚部",
+      "quality": "精良",
+      "required": 60,
+      "rank": 11,
+      "medal": "—"
+    },
+    {
+      "id": 15198,
+      "name": "骑士彩带",
+      "slot": "战袍",
+      "quality": "普通",
+      "required": "—",
+      "rank": 10,
+      "medal": "—"
+    },
+    {
+      "id": 15199,
+      "name": "石守卫的纹章",
+      "slot": "战袍",
+      "quality": "普通",
+      "required": "—",
+      "rank": 10,
+      "medal": "—"
+    },
+    {
+      "id": 16315,
+      "name": "士官斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 25,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 16336,
+      "name": "士官长斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 40,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 16337,
+      "name": "士官长斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 55,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 16486,
+      "name": "一等军士长的丝质护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 16497,
+      "name": "一等军士长的皮甲护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 16532,
+      "name": "一等军士长的锁甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18429,
+      "name": "一等军士长的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18430,
+      "name": "一等军士长的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18432,
+      "name": "一等军士长的锁甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18434,
+      "name": "一等军士长的龙皮护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18435,
+      "name": "一等军士长的皮甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18436,
+      "name": "一等军士长的龙皮护臂",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18437,
+      "name": "一等军士长的丝质护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18445,
+      "name": "士官长的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18447,
+      "name": "士官长的板甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18448,
+      "name": "士官长的链甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18449,
+      "name": "士官长的链甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18452,
+      "name": "士官长的皮甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18453,
+      "name": "士官长的皮甲护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18454,
+      "name": "士官长的龙皮护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18455,
+      "name": "士官长的龙皮护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18456,
+      "name": "士官长的丝质护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 58,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 18457,
+      "name": "士官长的丝质护腕",
+      "slot": "手腕",
+      "quality": "精良",
+      "required": 45,
+      "rank": 9,
+      "medal": "—"
+    },
+    {
+      "id": 15200,
+      "name": "高阶军士徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 30,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 16335,
+      "name": "高阶军士徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 18428,
+      "name": "高阶军士徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 45,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 18442,
+      "name": "军士长的徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 30,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 18443,
+      "name": "军士长的徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 18444,
+      "name": "军士长的徽记",
+      "slot": "颈部",
+      "quality": "精良",
+      "required": 45,
+      "rank": 8,
+      "medal": "—"
+    },
+    {
+      "id": 16341,
+      "name": "中士的披风",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 45,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 16342,
+      "name": "中士的斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 18427,
+      "name": "中士的披风",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 30,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 18440,
+      "name": "军士的斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 30,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 18441,
+      "name": "军士的斗篷",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 45,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 18461,
+      "name": "中士的披风",
+      "slot": "背部",
+      "quality": "精良",
+      "required": 58,
+      "rank": 7,
+      "medal": "—"
+    },
+    {
+      "id": 18834,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18845,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18846,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18849,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18850,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18851,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18852,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18853,
+      "name": "部落徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18854,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18856,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18857,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18858,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18859,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18862,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18863,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 18864,
+      "name": "联盟徽记",
+      "slot": "饰品",
+      "quality": "精良",
+      "required": "—",
+      "rank": 6,
+      "medal": "—"
+    },
+    {
+      "id": 15196,
+      "name": "列兵徽章",
+      "slot": "战袍",
+      "quality": "普通",
+      "required": "—",
+      "rank": 5,
+      "medal": "—"
+    },
+    {
+      "id": 15197,
+      "name": "斥候的徽章",
+      "slot": "战袍",
+      "quality": "普通",
+      "required": "—",
+      "rank": 5,
+      "medal": "—"
+    }
+  ]
+}

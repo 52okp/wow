@@ -1,0 +1,151 @@
+.quest-guide { min-width: 0; }
+.quest-guide-header {
+  padding: .95rem 0 .86rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--accent-border);
+}
+.quest-guide-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; }
+.quest-guide-title h1 { font-size: clamp(1.55rem, 3.25vw, 2.6rem); line-height: 1.18; color: var(--navy); }
+.quest-guide-subtitle { display: flex; flex-wrap: wrap; gap: .3rem .65rem; margin-top: .58rem; color: var(--muted); font-size: .85rem; }
+.quest-guide-subtitle span + span::before { content: "·"; margin-inline-end: .65rem; }
+.quest-guide-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .92fr); gap: 1rem; align-items: start; }
+.quest-guide-main, .quest-guide-side { min-width: 0; display: grid; gap: 1rem; }
+.quest-guide-section {
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .43rem;
+  background: var(--pale);
+}
+.quest-guide-section h2 { margin-bottom: .62rem; color: var(--navy); font-size: 1.12rem; }
+.quest-guide-note { color: var(--muted); font-size: .83rem; line-height: 1.55; }
+.quest-guide-steps, .quest-actors, .quest-map-points, .quest-reward-items { margin: 0; padding: 0; list-style: none; }
+.quest-guide-steps { display: grid; gap: .58rem; }
+.quest-guide-steps > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .65rem;
+  padding: .64rem 0;
+}
+.quest-guide-steps > li + li { border-top: 1px solid var(--line); }
+.quest-guide-steps h3, .quest-reward-choice h3 { margin-bottom: .34rem; color: var(--navy); font-size: .9rem; }
+.quest-step-marker, .quest-map-symbol, .quest-map-pin {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--mark, #1a678a);
+  background: var(--mark-paper, #e8f1f2);
+  color: var(--mark, #1a678a);
+  border-radius: .3rem;
+  font-size: .76rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.quest-step-marker { width: 1.75rem; height: 1.75rem; }
+.quest-guide [data-role="start"] { --mark: #81540c; --mark-paper: #f8e6ad; }
+.quest-guide [data-role="goal"] { --mark: #195678; --mark-paper: #d8eef4; }
+.quest-guide [data-role="end"] { --mark: #236840; --mark-paper: #e4f1d8; }
+.quest-guide [data-role="entrance"] { --mark: #504078; --mark-paper: #ede5f4; }
+.quest-actors { display: grid; gap: .45rem; margin-block: .16rem .24rem; }
+.quest-actor-name { color: var(--ink); font-size: .88rem; line-height: 1.35; }
+.quest-actor-name a, .quest-actor-name strong { font-weight: 650; }
+.quest-actor-area { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .42rem; margin-top: .16rem; color: var(--muted); font-size: .8rem; }
+.quest-location-link {
+  padding: 0;
+  border: 0;
+  color: var(--navy);
+  background: transparent;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.quest-location-link:hover { color: var(--blue); }
+.quest-target-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.quest-goal-copy { margin-bottom: .3rem; white-space: pre-line; font-size: .88rem; line-height: 1.65; }
+.quest-original { margin-top: .42rem; color: var(--muted); font-size: .8rem; }
+.quest-original summary { cursor: pointer; }
+.quest-original p { margin-top: .28rem; white-space: pre-line; line-height: 1.55; }
+.quest-chain, .quest-guide-facts { margin: 0; font-size: .85rem; }
+.quest-chain div, .quest-guide-facts div { display: grid; gap: .45rem; padding: .36rem 0; }
+.quest-chain div { grid-template-columns: minmax(4.2rem, auto) minmax(0, 1fr); }
+.quest-guide-facts div { grid-template-columns: minmax(4.2rem, auto) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.quest-guide-facts div:last-child { border-bottom: 0; }
+.quest-guide-facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.quest-chain dd { display: flex; flex-wrap: wrap; gap: .25rem .65rem; margin: 0; }
+.quest-chain dt, .quest-guide-facts dt { color: var(--muted); }
+.quest-guide-instance { display: inline-block; margin-top: .65rem; font-size: .82rem; }
+.quest-reward-choice + .quest-reward-choice { margin-top: .65rem; }
+.quest-reward-items { display: flex; flex-wrap: wrap; gap: .4rem; }
+.quest-reward-items li { padding: .22rem .44rem; border: 1px solid var(--line); border-radius: .27rem; font-size: .82rem; }
+.quest-reward-items .item-icon { width: 1.4rem; height: 1.4rem; }
+.quest-map-tabs { display: flex; flex-wrap: wrap; gap: .34rem; margin-bottom: .5rem; }
+.quest-map-tabs button { min-height: 1.9rem; padding: .2rem .48rem; font-size: .79rem; }
+.quest-map-tabs button[aria-pressed="true"] { border-color: var(--accent-border); background: var(--accent-tint); font-weight: 700; }
+.quest-map-art { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: .36rem; background: var(--deep-paper); }
+.quest-map-art img { width: 100%; height: 100%; display: block; }
+.quest-map-pin {
+  position: absolute;
+  min-width: 1.38rem;
+  min-height: 1.38rem;
+  padding: 0 .14rem;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 5px #24180a88;
+  z-index: 1;
+}
+.quest-map-pin:hover, .quest-map-pin[aria-pressed="true"] { z-index: 2; outline: 2px solid #fff5d1; outline-offset: 1px; }
+.quest-map-points { margin-top: .37rem; max-height: 12rem; overflow-y: auto; scrollbar-width: thin; }
+.quest-map-points li + li { border-top: 1px solid var(--line); }
+.quest-map-points button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .36rem;
+  width: 100%;
+  min-height: 1.9rem;
+  padding: .25rem;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  font-size: .78rem;
+}
+.quest-map-points button:is(:hover,[aria-pressed="true"]) { background: var(--accent-tint); }
+.quest-map-points small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.quest-map-symbol { min-width: 1.12rem; height: 1.12rem; padding: 0 .12rem; font-size: .65rem; }
+.quest-map-legend { display: flex; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .48rem; color: var(--muted); font-size: .76rem; }
+.quest-map-legend > span { display: inline-flex; align-items: center; gap: .24rem; }
+.quest-map-note { margin-top: .44rem; }
+.dungeon-quest-dialog {
+  width: min(calc(100% - 1.4rem), 65rem);
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: .56rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.dungeon-quest-dialog[open] { display: flex; flex-direction: column; }
+.dungeon-quest-dialog::backdrop { background: #201a128c; }
+.dungeon-quest-dialog-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  padding: .52rem .85rem;
+  background: var(--pale);
+  border-bottom: 1px solid var(--line);
+}
+.dungeon-quest-dialog-header a { font-size: .84rem; }
+.dungeon-quest-dialog-content { min-height: 0; padding: .2rem .85rem .85rem; overflow: auto; overscroll-behavior: contain; }
+.dungeon-quest-dialog-content > .quest-guide-note { margin-top: .9rem; }
+.dungeon-quest-dialog-content .quest-guide-header h1 { font-size: clamp(1.43rem, 3.2vw, 2.1rem); }
+@media (max-width: 690px) {
+  .quest-guide-layout { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .quest-guide-main, .quest-guide-side { gap: .65rem; }
+  .quest-guide-section { padding: .77rem; }
+  .dungeon-quest-dialog-content { padding-inline: .62rem; }
+}

@@ -1,0 +1,1 @@
+import{y as e}from"./console-Bwczhpn-.js";var t=e(`core-user`,{actions:{setUserInfo(e){var t;this.userInfo=e;let n=(t=e==null?void 0:e.roles)==null?[]:t;this.setUserRoles(n)},setUserRoles(e){this.userRoles=e}},state:()=>({userInfo:null,userRoles:[]})});export{t};

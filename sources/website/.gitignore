@@ -1,0 +1,5 @@
+node_modules/
+.astro/
+dist/
+.portal-build/
+.portal-output-previous/

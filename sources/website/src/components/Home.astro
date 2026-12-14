@@ -1,0 +1,216 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HomeDirectories from './HomeDirectories.astro';
+import { jsonForHtml, pageUrl } from '../data/routes.mjs';
+import { siteHostname, siteName } from '../../site/identity.mjs';
+
+const catalog = JSON.parse(readFileSync(resolve('public/data/talent-catalog.json'), 'utf8'));
+const talentUrl = pageUrl('talents');
+const title = siteName + '｜任务攻略、天赋模拟器与物品数据库';
+const description = '魔兽世界无限非官方中文资料站。查看睡袋和免费坐骑任务攻略、九职业天赋模拟器、专业升级路线，以及物品、NPC 和地下城资料。';
+const keywords = ['魔兽世界无限', 'WoW Forever', '魔兽世界无限攻略', '魔兽世界无限天赋模拟器', '魔兽世界无限数据库', '魔兽世界无限任务', '魔兽世界无限专业升级'];
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteName,
+  alternateName: siteHostname,
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'zh-CN',
+};
+---
+<SiteLayout {title} {description} {keywords} canonicalPath={pageUrl('home')} activeId="home">
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonForHtml(website)}></script>
+  <script is:inline>
+    const redirectShare = () => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (params.has('b') || ['v','c','l','t'].every(key => params.has(key))) {
+        location.replace('/tools/talent-calc/' + location.search + location.hash);
+      }
+    };
+    redirectShare();
+    window.addEventListener('hashchange', redirectShare);
+  </script>
+
+  <main id="main-content" class="content-width talent-home">
+    <section aria-labelledby="home-title">
+      <header class="talent-home-heading">
+        <h1 id="home-title">{siteName}</h1>
+        <p>天赋模拟器 · 选择职业，查看天赋树与练级推荐。</p>
+      </header>
+
+      <ul class="home-class-grid">
+        {catalog.classes.map((character, index) => (
+          <li>
+            <a class="home-class-card" href={talentUrl + '?class=' + encodeURIComponent(character.token)}
+              aria-label={'打开' + character.name + '天赋模拟器'} style={{ '--class-accent': character.color }}>
+              <img class="home-class-art" src={'/images/home/' + character.token + '.webp'} alt=""
+                width="508" height="337" loading={index < 3 ? 'eager' : 'lazy'} decoding="async"/>
+              <div class="home-class-caption">
+                <span class="home-class-icon" aria-hidden="true">
+                  <img class="game-icon" src={'/icons/' + character.icon + '.webp'} alt="" width="56" height="56" decoding="async"/>
+                </span>
+                <strong class="home-class-name">{character.name}</strong>
+                <span class="home-class-trees">{character.trees.map(tree => tree.name).join(' · ')}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <HomeDirectories />
+  </main>
+</SiteLayout>
+
+<style>
+  .talent-home {
+    padding: 2rem 0 3.2rem;
+    padding-top: clamp(1.7rem, 3vw, 2.8rem);
+  }
+
+  .talent-home-heading {
+    margin-bottom: 1.2rem;
+  }
+
+  .talent-home-heading h1 {
+    color: var(--navy);
+    font-size: clamp(2rem, 1.25rem + 2.5vw, 3.45rem);
+    font-weight: 750;
+    letter-spacing: .055em;
+  }
+
+  .talent-home-heading p {
+    margin-top: .55rem;
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.5;
+  }
+
+  .home-class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .82rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-class-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 9rem;
+    min-height: clamp(8.35rem, 11.5vw, 10.25rem);
+    height: 100%;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: .62rem;
+    background: var(--deep-paper);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 .35rem .85rem #58442424;
+  }
+
+  .home-class-art {
+    position: absolute;
+    z-index: -2;
+    top: 0; right: 0; bottom: 0; left: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 49%;
+    transition: transform 200ms ease;
+  }
+
+  .home-class-card::after {
+    position: absolute;
+    z-index: -1;
+    top: 0; right: 0; bottom: 0; left: 0;
+    inset: 0;
+    background: linear-gradient(180deg, #2a211415, transparent 55%, #30241a42);
+    content: "";
+  }
+
+  .home-class-caption {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    column-gap: .62rem;
+    row-gap: .08rem;
+    padding: .62rem .78rem .75rem;
+    border-top: 1px solid var(--line);
+    background: #fbf4e2;
+  }
+
+  .home-class-icon {
+    display: block;
+    grid-row: 1 / span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    overflow: hidden;
+    border: 1px solid #947747;
+    border-radius: .33rem;
+    background: #463723;
+  }
+
+  .home-class-icon .game-icon { object-position: center top; }
+
+  .home-class-name {
+    color: var(--ink);
+    font-size: 1.14rem;
+    letter-spacing: .055em;
+    line-height: 1.25;
+  }
+
+  @supports (background: color-mix(in srgb, red, blue)) {
+    .home-class-caption {
+      border-top-color: color-mix(in srgb, var(--class-accent) 38%, var(--line));
+      background: color-mix(in srgb, var(--pale) 96%, transparent);
+    }
+    .home-class-icon { border-color: color-mix(in srgb, var(--class-accent) 60%, #947747); }
+    .home-class-name { color: color-mix(in srgb, var(--class-accent) 32%, var(--ink)); }
+  }
+
+  .home-class-trees {
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .home-class-card:hover, .home-class-card:focus-visible {
+    border-color: var(--accent-border);
+  }
+
+  .home-class-card:hover .home-class-art { transform: scale(1.035); }
+
+  .home-class-card:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 780px) {
+    .talent-home { padding: 1.35rem 0 2.2rem; }
+    .talent-home-heading { margin-bottom: .92rem; }
+    .home-class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .56rem; }
+    .home-class-card { min-height: 8.1rem; }
+    .home-class-caption {
+      grid-template-columns: 1.55rem minmax(0, 1fr);
+      column-gap: .42rem;
+      row-gap: .27rem;
+      padding: .5rem .52rem .57rem;
+    }
+    .home-class-icon { width: 1.55rem; height: 1.55rem; grid-row: auto; }
+    .home-class-name { font-size: .99rem; }
+    .home-class-trees { grid-column: 1 / -1; font-size: .755rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-class-art { transition: none; }
+    .home-class-card:hover .home-class-art { transform: none; }
+  }
+</style>

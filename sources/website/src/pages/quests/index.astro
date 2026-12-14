@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { recordsFor } from '../../data/records.mjs';
+import { questGroups, questPageSize, questRows, questSorts, selectQuests } from '../../data/quest-directory.mjs';
+import { firstMountGuideTitle, firstMountGuideUrl } from '../../data/first-mount.mjs';
+import { paladinWarhorseGuideTitle, paladinWarhorseGuideUrl } from '../../data/paladin-warhorse.mjs';
+import { sleepingBagGuideUrl } from '../../data/sleeping-bag.mjs';
+import '../../styles/quest-directory.css';
+
+const { rows, rewardCatalog = {} } = recordsFor('quest');
+const initial = selectQuests(rows).slice(0, questPageSize);
+const areas = [...new Set(rows.map(row => row.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+const ranges = [['min-level', '最低任务等级'], ['max-level', '最高任务等级'],
+  ['min-required', '最低需求等级'], ['max-required', '最高需求等级']];
+const keywords = ['魔兽世界无限任务', '魔兽世界无限任务攻略', '无限服任务数据库', '舒适的睡袋', '40级免费坐骑'];
+---
+<SiteLayout title="任务查询与攻略 · 魔兽世界无限" description="查找魔兽世界无限的任务，按区域、阵营、等级和物品奖励筛选，查看接取地点、任务地图与热门攻略。" {keywords} activeId="quests">
+  <main id="main-content" class="content-width resource-page quest-directory" data-quest-directory data-pagefind-body>
+    <header class="resource-heading">
+      <h1>任务</h1>
+      <p class="resource-description">收录 {rows.length} 条任务，支持中文、英文原名和任务编号搜索。</p>
+      <p class="resource-description"><a href={paladinWarhorseGuideUrl}>{paladinWarhorseGuideTitle}</a> · 免费初级骑术、联盟和亡灵圣骑士路线</p>
+      <p class="resource-description"><a href={firstMountGuideUrl}>{firstMountGuideTitle}</a> · 骑术费用、各族领取点和人类黑马路线</p>
+      <p class="resource-description"><a href={sleepingBagGuideUrl}>舒适的睡袋任务攻略</a> · 联盟、部落起点与六步坐标</p>
+    </header>
+
+    <form class="set-filter-panel resource-section" id="quest-directory-filters" data-quest-filter data-pagefind-ignore>
+      <div class="set-search-line">
+        <label>搜索任务<input name="q" class="resource-input" type="search" placeholder="任务名称或编号" autocomplete="off"></label>
+        <button class="button button-primary" type="submit">应用</button>
+        <button class="button" type="button" data-quest-clear>清除</button>
+      </div>
+      <div class="quest-groups" role="group" aria-label="任务分类">
+        <input type="hidden" name="group">
+        {questGroups.map(group => <button class="button" type="button" data-quest-group={group} aria-pressed={String(group === '全部')}>{group}</button>)}
+      </div>
+      <details class="quest-filters-extra" open>
+        <summary>筛选条件</summary>
+        <div class="set-filter-grid quest-filter-grid">
+          <label>阵营<select class="select" name="faction">
+            <option value="">全部</option>
+            {['联盟', '部落', '双方'].map(faction => <option value={faction}>{faction}</option>)}
+          </select></label>
+          <label>区域<select class="select" name="area">
+            <option value="">全部</option>
+            {areas.map(area => <option value={area}>{area}</option>)}
+          </select></label>
+          {ranges.map(([name, label]) => <label>{label}
+            <input type="number" min="0" name={name} class="resource-input" placeholder="不限" inputmode="numeric">
+          </label>)}
+          <label class="quest-reward-filter"><input type="checkbox" name="reward" value="1">有物品奖励</label>
+        </div>
+      </details>
+    </form>
+
+    <section class="resource-section" aria-labelledby="quest-results-title" data-pagefind-ignore>
+      <div class="set-results-heading">
+        <div>
+          <h2 id="quest-results-title">任务列表</h2>
+          <p class="set-results-count" data-quest-count role="status">共 {rows.length} 条 · 显示 1–{initial.length}</p>
+        </div>
+        <label class="set-sort">排序<select class="select" name="sort" form="quest-directory-filters" data-quest-sort>
+          {questSorts.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select></label>
+      </div>
+      <div class="library-scroll" role="region" aria-label="任务列表" tabindex="0">
+        <table class="library-table quest-table">
+          <thead><tr>
+            <th scope="col">任务名称</th><th scope="col">任务等级</th><th scope="col">需求等级</th>
+            <th scope="col">阵营</th><th scope="col">区域／分类</th><th scope="col">物品奖励</th>
+          </tr></thead>
+          <tbody data-quest-results set:html={questRows(initial, rewardCatalog)}></tbody>
+        </table>
+      </div>
+      <nav class="library-pager" aria-label="任务分页">
+        <button type="button" class="button" data-quest-prev disabled>上一页</button>
+        <span data-quest-page>第 1 / {Math.ceil(rows.length / questPageSize)} 页</span>
+        <button type="button" class="button" data-quest-next>下一页</button>
+        <a href="/quests/page/1/">按页浏览</a>
+      </nav>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  import { activateRemotePage } from '../../runtime/backend-view.js';
+  activateRemotePage().then(handled=>{if(!handled)import('../../runtime/quest-directory.js');});
+</script>

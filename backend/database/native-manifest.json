@@ -1,0 +1,12 @@
+{
+  "format": "wow-native-v1",
+  "count": 70873,
+  "counts": {
+    "page": 70822,
+    "data": 50,
+    "settings": 1
+  },
+  "shards": 591,
+  "sha256": "6b416088bf9500bd860f559d0c7cc5de18c59e82b8ea45ecbf9e36803f889fc7",
+  "bytes": 11616525
+}

@@ -1,0 +1,205 @@
+{
+  "build": "1.60.1.70938",
+  "note": "简中客户端的技能线、制作结果及材料表。黄灰阈值取技能线记录，学习物品在有对应记录时显示。",
+  "sources": [
+    {
+      "name": "Wago Tools · SkillLineAbility",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellReagents",
+      "href": "https://wago.tools/db2/SpellReagents/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellEffect",
+      "href": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemXItemEffect",
+      "href": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellName",
+      "href": "https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhCN"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "名称"
+    },
+    {
+      "key": "category",
+      "label": "类型"
+    },
+    {
+      "key": "required",
+      "label": "最低技能"
+    },
+    {
+      "key": "yellow",
+      "label": "变黄"
+    },
+    {
+      "key": "gray",
+      "label": "变灰"
+    },
+    {
+      "key": "output",
+      "label": "产物"
+    },
+    {
+      "key": "materials",
+      "label": "所需材料"
+    },
+    {
+      "key": "id",
+      "label": "法术 ID"
+    }
+  ],
+  "filters": [
+    "category"
+  ],
+  "rows": [
+    {
+      "id": 8613,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 8617,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 8618,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 10768,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240952,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240963,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240974,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240987,
+      "name": "剥皮",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1278068,
+      "name": "鞣制",
+      "category": "专业技能",
+      "band": "1–75",
+      "required": 1,
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 1229517,
+      "name": "营地椅子",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 20,
+      "gray": 20,
+      "output": "营地椅子",
+      "materials": "轻皮 ×3、普通木柴 ×2",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 1262985,
+      "name": "野外指南",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 140,
+      "gray": 140,
+      "output": "野外指南",
+      "materials": "中皮 ×3、粘糊糊的鱼人鳞片 ×2、细线 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：野外指南（技能 140）。"
+    },
+    {
+      "id": 1262982,
+      "name": "捕兽者工作台",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 300,
+      "gray": 300,
+      "output": "捕兽者工作台",
+      "materials": "普通木柴 ×2、重皮 ×4、铁锭 ×1",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：捕兽者工作台（技能 300）。"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{I as e}from"./useConfigInject-CUj_0sCn.js";var t=((t,n,r)=>{e(t,`[ant-design-vue: ${n}] ${r}`)});export{t};

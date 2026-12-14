@@ -1,0 +1,168 @@
+---
+import QuestActor from './QuestActor.astro';
+import DirectoryIcon from './DirectoryIcon.astro';
+import TaskMapZoom from './TaskMapZoom.astro';
+import { pageUrl, recordUrl } from '../data/routes.mjs';
+import { copperDisplay, guideFor, missionMarkers, questLocation, reputationDisplay } from '../data/quest-guide.mjs';
+import { questRewardRows } from '../data/quest-rewards.mjs';
+import { sleepingBagGuideUrl, sleepingBagQuestRoute, sleepingBagSteps } from '../data/sleeping-bag.mjs';
+import '../styles/quest-guide.css';
+
+const { quest, catalog } = Astro.props;
+const route = sleepingBagQuestRoute(quest.id);
+const next = route && sleepingBagSteps.find(step => step.number === route.number + 1);
+const guide = guideFor(quest, route?.points);
+const rewards = questRewardRows(quest, catalog);
+const goal = guide.goal || guide.goalDraft || guide.storyDraft;
+const facts = [
+  ['任务等级', quest.level], ['需求等级', quest.requiredLevel], ['阵营', quest.faction], ['类型', quest.type],
+  ['区域', guide.area], ['经验', quest.experience], ['金钱', guide.money && copperDisplay(guide.money)],
+  ['声望', reputationDisplay(guide.reputation)], ['英文原名', quest.nameEn !== quest.name && quest.nameEn],
+].filter(([, value]) => value);
+---
+<article class="quest-guide" data-quest-guide>
+  <header class="quest-guide-header">
+    <div class="quest-guide-title">
+      <h1 data-quest-guide-title data-pagefind-meta="title">{quest.name}</h1>
+      {quest.locale === 'draft' && <span class="quest-guide-note">名称暂译</span>}
+    </div>
+    <p class="quest-guide-subtitle">
+      <span data-pagefind-filter="类型">任务</span>
+      {quest.group && <span>{quest.group}</span>}
+      {quest.requiredLevel > 0 && <span>需 {quest.requiredLevel} 级</span>}
+      <span>#{quest.id}</span>
+    </p>
+  </header>
+
+  <div class="quest-guide-layout">
+    <div class="quest-guide-main">
+      {route ? <section class="quest-guide-section sleeping-bag-quest-card" aria-labelledby="quest-steps-title">
+        <h2 id="quest-steps-title">睡袋任务 · 第 {route.number} / 6 步{route.faction && ' · ' + route.faction}</h2>
+        <p><a href={sleepingBagGuideUrl + '#' + route.anchor}>查看完整路线与坐标</a></p>
+        <ol>{route.actions.map(action => <li>{action}</li>)}</ol>
+        <ul class="sleeping-bag-quest-points">
+          {route.points.map(point => {
+            const map = guide.maps.find(map => map.id === point.map);
+            const pin = map?.pins.find(pin => pin.x === point.x && pin.y === point.y);
+            return <li><strong>{point.label}</strong> {pin
+              ? <button type="button" class="quest-location-link" data-quest-show-map={map.id} data-quest-show-pin={pin.key}>
+                {point.area} {questLocation(point)}
+              </button> : <span>{point.area} {questLocation(point)}</span>}</li>;
+          })}
+        </ul>
+        {next && <p><strong>下一站：</strong><a href={sleepingBagGuideUrl + '#' + next.anchor}>{route.next}</a></p>}
+      </section> : <section class="quest-guide-section" aria-labelledby="quest-steps-title">
+        <h2 id="quest-steps-title">任务攻略</h2>
+        <ol class="quest-guide-steps">
+          <li>
+            <span class="quest-step-marker" data-role="start" aria-hidden="true">接</span>
+            <div>
+              <h3>接取任务</h3>
+              {guide.start.length ? <ul class="quest-actors">
+                {guide.start.map(actor => <QuestActor {actor} role="start" maps={guide.maps} />)}
+              </ul> : <p class="quest-guide-note">本站暂未收录接取方式。</p>}
+            </div>
+          </li>
+          <li>
+            <span class="quest-step-marker" data-role="goal" aria-hidden="true">标</span>
+            <div>
+              <h3>完成目标</h3>
+              {goal && <p class="quest-goal-copy">{goal} {(!guide.goal && goal) && <small class="quest-guide-note">暂译</small>}</p>}
+              {guide.targets.length > 0 && <ul class="quest-actors">
+                {guide.targets.map(actor => <QuestActor {actor} role="goal" maps={guide.maps} />)}
+              </ul>}
+              {!goal && !guide.targets.length && !guide.original && <p class="quest-guide-note">本站暂未收录详细目标。</p>}
+              {guide.original && <details class="quest-original">
+                <summary>{guide.goalEn ? '英文任务目标' : '英文任务说明'}</summary>
+                <p>{guide.original}</p>
+              </details>}
+            </div>
+          </li>
+          <li>
+            <span class="quest-step-marker" data-role="end" aria-hidden="true">交</span>
+            <div>
+              <h3>交付任务</h3>
+              {guide.end.length ? <ul class="quest-actors">
+                {guide.end.map(actor => <QuestActor {actor} role="end" maps={guide.maps} />)}
+              </ul> : <p class="quest-guide-note">本站暂未收录交付方式。</p>}
+            </div>
+          </li>
+        </ol>
+      </section>}
+
+      {(guide.previous.length > 0 || guide.next.length > 0) && <section class="quest-guide-section">
+        <h2>任务关系</h2>
+        <dl class="quest-chain">
+          {[['前置任务', guide.previous], ['后续任务', guide.next]].filter(([, quests]) => quests.length).map(([heading, quests]) =>
+            <div><dt>{heading}</dt><dd>{quests.map(entry => <a href={recordUrl('quest', entry.id)}>{entry.name}</a>)}</dd></div>
+          )}
+        </dl>
+      </section>}
+
+      {rewards.length > 0 && <section id="quest-rewards" class="quest-guide-section">
+        <h2>物品奖励</h2>
+        {rewards.map(group => <div class="quest-reward-choice">
+          <h3>{group.label}</h3>
+          <ul class="quest-reward-items">
+            {group.items.map(item => <li>
+              {item.local ? <a class="item-icon-label" href={recordUrl('item', item.id)} data-tooltip={'item:' + item.id}>
+                <DirectoryIcon file={item.icon} />{item.name}
+              </a> : <span class="item-icon-label"><DirectoryIcon file={item.icon} />{item.name}</span>}
+            </li>)}
+          </ul>
+        </div>)}
+      </section>}
+    </div>
+
+    <aside class="quest-guide-side">
+      <section class="quest-guide-section quest-map-section" data-quest-maps id="quest-map" data-pagefind-ignore>
+        <h2>任务地图</h2>
+        {guide.maps.length ? <>
+          {guide.maps.length > 1 && <div class="quest-map-tabs" role="group" aria-label="切换任务地图">
+            {guide.maps.map((map, i) => <button class="button" type="button" data-quest-map-tab={map.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {map.name}
+            </button>)}
+          </div>}
+          {guide.maps.map((map, i) => <div data-quest-map-view={map.id} hidden={i > 0} data-task-map>
+            <div class="quest-map-art" style={`aspect-ratio: ${map.width} / ${map.height}`} data-task-map-source>
+              <img src={`/images/atlas/${map.id}.webp`} alt={map.name + '地图'} width={map.width} height={map.height} loading="lazy">
+              {map.pins.map(pin => <button type="button" class="quest-map-pin" data-quest-pin={pin.key} data-role={pin.role}
+                style={`left:${pin.x}%;top:${pin.y}%`} title={pin.label} aria-label={pin.label + ' ' + questLocation(pin)}
+                aria-pressed="false" data-task-map-marker>{pin.mark}</button>)}
+            </div>
+            <a class="button quest-map-open" href={`/images/atlas/${map.id}.webp`} data-task-map-open>放大地图</a>
+            {map.pins.length ? <ul class="quest-map-points" aria-label={map.name + '任务位置'}>
+              {map.pins.map(pin => <li><button type="button" data-quest-pin={pin.key} aria-pressed="false">
+                <span class="quest-map-symbol" data-role={pin.role}>{pin.mark}</span>
+                <span>{pin.label}</span><small>{questLocation(pin)}</small>
+              </button></li>)}
+            </ul> : <p class="quest-guide-note quest-map-note">此图仅展示区域，本站暂未收录可标记的坐标。</p>}
+          </div>)}
+          {guide.maps.some(map => map.pins.length) && <div class="quest-map-legend" aria-label="任务标记图例">
+            {missionMarkers.filter(([role]) => guide.maps.some(map => map.pins.some(pin => pin.roles.includes(role))))
+              .map(([role, mark, label]) => <span><b class="quest-map-symbol" data-role={role}>{mark}</b>{label}</span>)}
+          </div>}
+          {guide.instance && guide.maps.some(map => map.pins.some(pin => pin.role === 'entrance')) && <p class="quest-guide-note quest-map-note">入口标记表示副本入口，副本内的位置见攻略。</p>}
+        </> : <p class="quest-guide-note">本站暂未收录此任务可用的地图位置。</p>}
+      </section>
+
+      <section class="quest-guide-section">
+        <h2>任务资料</h2>
+        <dl class="quest-guide-facts">
+          {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        {guide.instance && <a class="quest-guide-instance" href={pageUrl('dungeons') + guide.instance + '/'}>查看副本资料</a>}
+      </section>
+    </aside>
+  </div>
+  {guide.maps.length > 0 && <TaskMapZoom />}
+</article>
+
+<style>
+  .sleeping-bag-quest-card { border-color: var(--accent-border); }
+  .sleeping-bag-quest-card ol { margin: .65rem 0; padding-inline-start: 1.25rem; line-height: 1.65; }
+  .sleeping-bag-quest-card li + li { margin-top: .3rem; }
+  .sleeping-bag-quest-points { margin: .65rem 0; padding: .55rem .65rem; border-radius: .35rem; background: var(--surface-muted); list-style: none; font-size: .875rem; }
+  .sleeping-bag-quest-points button { font-variant-numeric: tabular-nums; }
+  .quest-map-open { margin-top: .45rem; font-size: .875rem; text-decoration: none; }
+</style>

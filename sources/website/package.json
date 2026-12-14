@@ -1,0 +1,25 @@
+{
+  "name": "wow-forever-talent-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node build-site.mjs",
+    "start": "node serve.mjs",
+    "test:auction": "node --test tests/auction/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/vue": "5.1.4",
+    "@floating-ui/dom": "1.8.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "5.18.2",
+    "lz-string": "1.5.0",
+    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4"
+  }
+}

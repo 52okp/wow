@@ -1,0 +1,78 @@
+.guide-page{padding-block:1.8rem 3rem;min-height:55vh}.guide-page h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:.6rem 0 1rem;color:var(--navy,#26374e)}.guide-breadcrumb,.guide-meta{font-size:.9rem;color:var(--muted,#657086);margin-bottom:1rem}.guide-categories{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.guide-categories a{border:1px solid var(--line,#d7d1c6);border-radius:6px;padding:.4rem .7rem;text-decoration:none}.guide-categories a[aria-current=page]{background:var(--action-fill,#284367);color:var(--on-action,#fff)}.guide-search{display:flex;gap:.5rem;max-width:40rem;margin:1.2rem 0}.guide-search input{min-width:0;flex:1}.guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.guide-card{border:1px solid var(--line,#d7d1c6);border-radius:8px;overflow:hidden;background:var(--pale,#fffaf1);min-width:0}.guide-card>div{padding:1rem}.guide-card h2{font-size:1.15rem;margin:.4rem 0}.guide-card p{margin:.5rem 0;color:var(--muted,#657086);line-height:1.7;overflow-wrap:anywhere}.guide-card img{width:100%;height:170px;object-fit:cover}.guide-card small{color:var(--muted,#657086)}.guide-pager{display:flex;gap:1rem;align-items:center;margin-top:1.5rem}.guide-cover{display:block;max-width:100%;max-height:460px;object-fit:contain;margin:1rem auto}.guide-summary{padding:1rem;border-left:3px solid var(--accent,#b99049);background:var(--pale,#fffaf1);line-height:1.8}.guide-prose{font-size:1rem;line-height:1.9;overflow-wrap:anywhere}.guide-prose p{margin:1em 0}.guide-prose h1,.guide-prose h2,.guide-prose h3{font-weight:700;margin:1.3em 0 .5em}.guide-prose h2{font-size:1.5rem}.guide-prose h3{font-size:1.2rem}.guide-prose ul{list-style:disc;padding-left:1.8em}.guide-prose ol{list-style:decimal;padding-left:1.8em}.guide-prose img,.guide-prose video{max-width:100%;height:auto}.guide-prose table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;margin:1rem 0}.guide-prose td,.guide-prose th{border:1px solid var(--line,#ccc);padding:.6rem}.guide-prose pre{white-space:pre-wrap;padding:1rem;background:var(--pale,#f6f4ed)}.guide-prose blockquote{border-left:3px solid var(--accent,#b99049);padding-left:1rem;color:var(--muted,#657086)}.published-guides{margin-block:2rem}.published-guides-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}.guide-empty{padding:1.5rem;color:var(--muted,#657086)}.guide-nav-section a{overflow-wrap:anywhere}
+/* Guide discovery: keep the same palette, widths and type as the resource directories. */
+.site-navigation .gh-entry,.site-navigation .gh-menu,.site-navigation .gh-mobile{font-weight:700;color:var(--navy,#123b51)}
+.site-navigation .gh-menu{grid-column:1/-1;background:var(--pale);padding:.55rem .65rem}
+.gh-mobile{display:none}
+.gh-panel,.gh-feed,.gh-intro,.gh-layout{min-width:0;overflow-wrap:anywhere}
+.gh-panel,.gh-feed{border:1px solid var(--line,#d8c9a9);background:var(--surface-raised,#fffaf1);border-radius:.65rem;padding:.45rem 1.15rem}
+.gh-panel{margin:1.45rem 0}
+.gh-heading,.gh-info,.gh-intro,.gh-tags{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.gh-intro,.gh-heading{justify-content:space-between}
+.gh-heading{padding:.62rem 0 .8rem;border-bottom:1px solid var(--line,#d8c9a9)}
+.gh-heading h2{font-size:1.14rem;line-height:1.45;font-weight:700;color:var(--navy,#10384b);margin:0}
+.gh-heading h2:before{content:"";display:inline-block;background:var(--accent,#af783a);width:4px;height:.95em;vertical-align:-.08em;border-radius:2px;margin-right:.55rem}
+.gh-heading>a,.gh-info,.gh-panel small,.gh-panel time,.gh-tags,.gh-heading small{font-size:.86rem;line-height:1.55}
+.gh-panel ul{list-style:none;padding:0;margin:0}
+.gh-panel li+li{border-top:1px solid var(--line,#e7ddca)}
+.gh-panel li a,.gh-entry-row{display:flex;gap:.75rem;align-items:center}
+.gh-panel li a{padding:.74rem 0;color:var(--ink,#213345);font-size:.98rem;line-height:1.55;text-decoration:none}
+.gh-panel li a span{flex:1;min-width:0}
+.gh-panel:not(.gh-home) li a:hover span,.gh-entry-row h3 a:hover{text-decoration:underline;text-underline-offset:.2em;color:var(--blue)}
+.gh-home ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
+.gh-home li{min-width:0;display:flex}
+.gh-home li:nth-child(2){border-top:0}
+.gh-home li:nth-child(n+11){display:none}
+.gh-home li a{flex:1;min-width:0;margin:.18rem -.5rem;padding:.56rem .5rem;border-radius:.45rem}
+.gh-home li a:hover,.gh-home li a:focus{
+  background-color:#f8edd7;box-shadow:inset 0 0 0 1px #c99e5e;
+  color:var(--ink,#213345);text-decoration:none;
+}
+.gh-home .gh-heading>a{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border-radius:.44rem;background:#093b54;color:#fff;padding:.42rem .9rem;
+  font-weight:700;font-size:.91rem;line-height:1.5;text-decoration:none;
+}
+.gh-home .gh-heading>a span{font-size:1.28rem;line-height:1}
+.gh-home .gh-heading>a:hover,.gh-home .gh-heading>a:focus{background:#125e7a;color:#fff;text-decoration:none}
+@media(max-width:780px){
+  .gh-home ul{grid-template-columns:minmax(0,1fr)}
+  .gh-home li:nth-child(2){border-top:1px solid var(--line,#e7ddca)}
+  .gh-home li:nth-child(n+6){display:none}
+  .gh-home .gh-heading>a{padding:.46rem .65rem;font-size:.86rem}
+}
+.gh-info,.gh-panel small,.gh-panel time,.gh-heading small,.gh-intro p{color:var(--muted,#695d50);font-variant-numeric:tabular-nums}
+.gh-panel time,.gh-panel small{white-space:nowrap}
+.gh-badge,.gh-rank{display:inline-block;background:#f4e4c2;color:#754509;font-size:.72rem;line-height:1.55;border-radius:4px;padding:1px .35rem;flex:none}
+.gh-new{color:#9c3619;background:#ffe5d1}
+.gh-rank{min-width:1.55rem;text-align:center}
+.gh-intro{margin-bottom:1.4rem}
+.gh-intro h1{margin:.15rem 0 .45rem}
+.gh-intro .guide-search{flex:1 1 20rem;max-width:30rem;margin:.5rem 0}
+.gh-intro .guide-search button{white-space:nowrap}
+.gh-tags{margin-bottom:1.2rem;gap:.5rem}
+.gh-tags a{padding:.36rem .75rem;border:1px solid var(--line);border-radius:1rem;text-decoration:none}
+.gh-tags a[aria-current],.gh-tags a:hover{background:var(--navy,#123b51);color:#fff}
+.gh-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.45rem;align-items:start}
+.gh-with-side{grid-template-columns:minmax(0,1fr) minmax(17rem,32%)}
+.gh-layout aside{min-width:0}
+.gh-layout aside .gh-panel{margin:0 0 1.2rem}
+.gh-entry-row{padding:1.1rem 0;gap:1.15rem}
+.gh-entry-row>div{min-width:0}
+.gh-entry-row+.gh-entry-row{border-top:1px solid var(--line)}
+.gh-entry-row img{display:block;width:9rem;max-width:24vw;aspect-ratio:16/10;object-fit:cover;border-radius:.4rem}
+.gh-entry-row h3{font-weight:700;font-size:1.15rem;line-height:1.5;margin:0}
+.gh-entry-row h3 a{color:var(--navy,#123b51);text-decoration:none}
+.gh-entry-row p{line-height:1.7;margin:.4rem 0;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gh-info{margin-top:.4rem;gap:.4rem .75rem}
+.guide-article .gh-info{margin-bottom:1.25rem}
+.guide-article,.guide-article h1{overflow-wrap:anywhere}
+@media(max-width:840px){.gh-with-side{grid-template-columns:minmax(0,1fr)}.gh-layout aside{order:-1}.gh-layout aside .gh-panel:last-child{margin-bottom:0}.gh-intro .guide-search{max-width:none}}
+@media(max-width:780px){.site-navigation .gh-mobile{display:inline-block;margin-left:1rem;font-size:.95rem;text-decoration:none}.site-navigation .navigation-shortcuts .gh-entry{display:none}}
+@media(max-width:550px){.gh-panel,.gh-feed{padding:.3rem .8rem}.gh-panel li a{gap:.48rem;font-size:.93rem}.gh-heading h2{font-size:1.05rem}.gh-entry-row{align-items:start;gap:.7rem}.gh-entry-row h3{font-size:1.04rem}.gh-entry-row p{font-size:.91rem}.gh-entry-row img{width:4.5rem;aspect-ratio:1}.gh-info{font-size:.8rem}.gh-panel time{font-size:.78rem}.gh-badge{font-size:.65rem}.gh-layout{gap:1rem}}
+@media(min-width:781px) and (max-width:1520px){.site-navigation .navigation-shortcuts a{padding-inline:.26rem;font-size:.85rem}}
+@media(max-width:840px){
+  .gh-layout aside{display:contents}
+  .gh-layout aside .gh-picks{order:-1;margin:0}
+  .gh-layout aside .gh-picks li:nth-child(n+4){display:none}
+  .gh-layout aside .gh-hot{order:1;margin:0}
+}

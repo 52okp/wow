@@ -1,0 +1,236 @@
+.enchant-directory > h1 { margin-bottom: .85rem; font-size: clamp(1.55rem, 3vw, 2rem); }
+
+.enchant-filters {
+  padding: .88rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: var(--deep-paper);
+}
+
+.enchant-search,
+.enchant-selects {
+  display: grid;
+  gap: .62rem .72rem;
+}
+
+.enchant-search { grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; }
+.enchant-search .button { min-height: 2.4rem; }
+.enchant-selects { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .68rem; }
+
+.enchant-search label,
+.enchant-selects > label,
+.enchant-phase {
+  display: grid;
+  gap: .32rem;
+  align-content: end;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.enchant-phase label {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 2.4rem;
+  padding: .38rem .55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .36rem;
+  background: var(--input-surface);
+  color: var(--ink);
+}
+
+.enchant-table { min-width: 57rem; }
+.enchant-table th:nth-child(1) { width: 24%; }
+.enchant-table th:nth-child(2) { width: 12%; }
+.enchant-table th:nth-child(3) { width: 22%; }
+.enchant-table th:nth-child(4) { width: 19%; }
+.enchant-table th:nth-child(5) { width: 23%; }
+.enchant-table td, .enchant-table tbody th { vertical-align: middle; }
+
+.enchant-title,
+.enchant-materials {
+  display: flex;
+  gap: .48rem;
+  align-items: center;
+}
+
+.enchant-title .item-icon { width: 2rem; height: 2rem; }
+.enchant-title a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.enchant-title a:hover, .enchant-source a:hover { text-decoration: underline; }
+
+.enchant-row-meta {
+  display: block;
+  margin-top: .18rem;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.enchant-materials { flex-wrap: wrap; gap: .32rem; }
+.enchant-material-icon { position: relative; display: inline-flex; width: 1.86rem; height: 1.86rem; }
+.enchant-material-icon .item-icon { width: 100%; height: 100%; }
+
+.enchant-material-icon small {
+  position: absolute;
+  right: -.12rem;
+  bottom: -.12rem;
+  min-width: .82rem;
+  padding: .03rem .1rem;
+  border-radius: .16rem;
+  background: var(--action-fill);
+  color: var(--on-action);
+  text-align: center;
+  font: 650 .65rem/1.1 ui-monospace, Consolas, monospace;
+}
+
+.enchant-material-text { color: var(--muted); font-size: .8rem; }
+.enchant-source { font-size: .83rem; line-height: 1.55; overflow-wrap: anywhere; }
+.enchant-formula { font-weight: 650; }
+
+.racial-factions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.racial-faction {
+  display: grid;
+  align-content: start;
+  gap: .8rem;
+  min-width: 0;
+  padding: .73rem;
+  border: 1px solid var(--faction-line);
+  border-top: 3px solid var(--faction-color);
+  border-radius: .58rem;
+  background: var(--faction-surface);
+  scroll-margin-top: 1rem;
+}
+
+.faction-index {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+  padding: .72rem .8rem;
+  border: 1px solid var(--faction-line);
+  border-radius: .4rem;
+  background: linear-gradient(105deg, var(--faction-header), var(--faction-surface) 80%);
+}
+
+.faction-crest {
+  display: block;
+  width: 100%;
+  height: 3.6rem;
+  object-fit: contain;
+}
+
+.faction-index h2 { margin-bottom: .36rem; font-size: 1.32rem; line-height: 1.2; }
+.faction-index h2 a { color: var(--faction-color); text-decoration: none; }
+
+.faction-index ul,
+.racial-class-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .37rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faction-index li a,
+.racial-class-row li a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .23rem .44rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--input-surface);
+  color: var(--navy);
+  font-size: .81rem;
+  text-decoration: none;
+}
+
+.faction-index li a:hover { border-color: var(--faction-line); background: var(--faction-header); }
+.racial-class-row li a:hover { border-color: var(--accent-border); background: var(--accent-tint); }
+
+.racial-card {
+  display: grid;
+  align-content: start;
+  gap: .67rem;
+  min-width: 0;
+  padding: .82rem .88rem;
+  border: 1px solid var(--faction-line);
+  border-radius: .45rem;
+  background: var(--pale);
+  scroll-margin-top: 1rem;
+}
+
+.racial-card:target {
+  border-color: var(--faction-color);
+  box-shadow: inset 0 0 0 1px var(--faction-color);
+}
+
+@media (min-width: 861px) {
+  @supports (grid-template-rows: subgrid) {
+    .racial-factions { grid-template-rows: repeat(var(--faction-rows), auto); }
+    .racial-faction {
+      grid-row: 1 / span var(--faction-rows);
+      grid-template-rows: subgrid;
+      align-content: stretch;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .racial-factions { grid-template-columns: minmax(0, 1fr); }
+}
+
+.racial-card-heading { display: flex; align-items: center; gap: .64rem; }
+.racial-card-heading > img { width: 2.75rem; height: 2.75rem; }
+.racial-card-heading h3 { color: var(--faction-color); font-size: 1.25rem; }
+.racial-card-heading small, .racial-class-row > span { color: var(--muted); font-size: .77rem; }
+
+.racial-class-row {
+  display: grid;
+  gap: .29rem;
+  padding-bottom: .66rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.racial-class-row img { width: .95rem; height: .95rem; border-radius: .17rem; }
+
+.racial-abilities, .racial-variants { display: grid; margin: 0; padding: 0; list-style: none; }
+.racial-abilities { gap: .52rem; }
+.racial-abilities > li { display: flex; align-items: start; gap: .55rem; }
+.racial-abilities > li > img { width: 2rem; height: 2rem; }
+.racial-ability { min-width: 0; }
+.racial-ability h4 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .23rem .5rem; margin: 0 0 .19rem; }
+.racial-ability h4 a { color: var(--navy); text-decoration: none; }
+.racial-ability h4 a:hover { text-decoration: underline; }
+.racial-ability h4 small { color: var(--muted); font-weight: 500; font-size: .74rem; }
+.racial-ability p { font-size: .82rem; line-height: 1.58; overflow-wrap: anywhere; }
+.racial-variants { gap: .32rem; margin-top: .32rem; }
+.racial-variants li { padding: .28rem .42rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface-muted); }
+.racial-variants strong { font-size: .74rem; color: var(--faction-color); }
+
+@media (max-width: 800px) {
+  .enchant-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .enchant-filters, .racial-card { padding: .62rem; }
+  .enchant-search { grid-template-columns: 1fr 1fr; }
+  .enchant-search label { grid-column: 1 / -1; }
+  .racial-faction { padding: .5rem; }
+  .faction-index { grid-template-columns: 2.35rem minmax(0, 1fr); gap: .6rem; padding: .6rem; }
+  .faction-crest { height: 2.9rem; }
+  .enchant-phase label { font-size: .77rem; }
+}

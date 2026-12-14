@@ -1,0 +1,1 @@
+import{In as e,Yn as t,ar as n,xn as r}from"../jse/index-index-Jb8laohl.js";import{It as i}from"./useConfigInject-CUj_0sCn.js";function a(a){let o=Symbol(`contextKey`);return{useProvide:(r,a)=>{let s=n({});return e(o,s),t(()=>{i(s,r,a||{})}),s},useInject:()=>r(o,a)||{}}}export{a as t};

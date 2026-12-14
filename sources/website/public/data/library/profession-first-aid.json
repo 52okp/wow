@@ -1,0 +1,549 @@
+{
+  "build": "1.60.1.70938",
+  "note": "学习技能按关联学习物品及已核对的训练门槛标注，未能核实的显示为「—」。冲级路线实际使用的配方已与无限服 1.60.1.71139 的升点阈值交叉核对。",
+  "sources": [
+    {
+      "name": "Wago Tools · SkillLineAbility",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellReagents",
+      "href": "https://wago.tools/db2/SpellReagents/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellEffect",
+      "href": "https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemSparse",
+      "href": "https://wago.tools/db2/ItemSparse/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · ItemXItemEffect",
+      "href": "https://wago.tools/db2/ItemXItemEffect/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · SpellName",
+      "href": "https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhCN"
+    },
+    {
+      "name": "Wago Tools · 无限服 1.60.1.71139 技能线",
+      "href": "https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71139"
+    },
+    {
+      "name": "无限服训练与升级路线",
+      "href": "https://www.wowhead.com/forever/guide/professions/first-aid/overview"
+    }
+  ],
+  "columns": [
+    {
+      "key": "name",
+      "label": "名称"
+    },
+    {
+      "key": "category",
+      "label": "类型"
+    },
+    {
+      "key": "required",
+      "label": "学习技能"
+    },
+    {
+      "key": "yellow",
+      "label": "变黄"
+    },
+    {
+      "key": "gray",
+      "label": "变灰"
+    },
+    {
+      "key": "output",
+      "label": "产物"
+    },
+    {
+      "key": "materials",
+      "label": "所需材料"
+    },
+    {
+      "key": "id",
+      "label": "法术 ID"
+    }
+  ],
+  "filters": [
+    "category"
+  ],
+  "rows": [
+    {
+      "id": 3273,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 3274,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 7924,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 10846,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240927,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240928,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240929,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1240930,
+      "name": "急救",
+      "category": "专业技能",
+      "band": "待核实",
+      "required": "—",
+      "yellow": "—",
+      "gray": "—",
+      "output": "—",
+      "materials": "—"
+    },
+    {
+      "id": 1230117,
+      "name": "急救包",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 20,
+      "gray": 20,
+      "output": "急救包",
+      "materials": "亚麻绷带 ×3、清凉的泉水 ×1",
+      "detail": "客户端归类为露营。"
+    },
+    {
+      "id": 3275,
+      "name": "亚麻绷带",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 1,
+      "yellow": 30,
+      "gray": 60,
+      "output": "亚麻绷带",
+      "materials": "亚麻布 ×1",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 3276,
+      "name": "厚亚麻绷带",
+      "category": "制作配方",
+      "band": "1–75",
+      "required": 40,
+      "yellow": 50,
+      "gray": 100,
+      "output": "厚亚麻绷带",
+      "materials": "亚麻布 ×2",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1244431,
+      "name": "初级治疗药水",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 55,
+      "gray": 95,
+      "output": "初级治疗药水",
+      "materials": "空瓶 ×1、甜香料 ×1、宁神花 ×1",
+      "detail": "客户端归类为治疗药水。"
+    },
+    {
+      "id": 3277,
+      "name": "绒线绷带",
+      "category": "制作配方",
+      "band": "75–150",
+      "required": 80,
+      "yellow": 80,
+      "gray": 150,
+      "output": "绒线绷带",
+      "materials": "毛料 ×1",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 7934,
+      "name": "抗毒药剂",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 80,
+      "gray": 150,
+      "output": "抗毒药剂",
+      "materials": "小毒囊 ×1",
+      "detail": "客户端归类为疗伤用品。"
+    },
+    {
+      "id": 1244432,
+      "name": "次级治疗药水",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 85,
+      "gray": 125,
+      "output": "次级治疗药水",
+      "materials": "空瓶 ×1、甜香料 ×2、石南草 ×1",
+      "detail": "客户端归类为治疗药水。"
+    },
+    {
+      "id": 1259342,
+      "name": "简易药膏",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 90,
+      "gray": 160,
+      "output": "简易药膏",
+      "materials": "蜘蛛的毒液 ×1、甜香料 ×1、瓶装达拉然黑葡萄酒 ×1",
+      "detail": "客户端归类为疗伤用品。"
+    },
+    {
+      "id": 3278,
+      "name": "厚绒线绷带",
+      "category": "制作配方",
+      "band": "75–150",
+      "required": 115,
+      "yellow": 115,
+      "gray": 185,
+      "output": "厚绒线绷带",
+      "materials": "毛料 ×2",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1259347,
+      "name": "毛纺止血带",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 120,
+      "gray": 190,
+      "output": "毛纺止血带",
+      "materials": "毛料 ×2、细线 ×2",
+      "detail": "客户端归类为疗伤用品。"
+    },
+    {
+      "id": 7935,
+      "name": "强力抗毒药剂",
+      "category": "制作配方",
+      "band": "75–150",
+      "required": 130,
+      "yellow": 130,
+      "gray": 200,
+      "output": "强力抗毒药剂",
+      "materials": "大毒囊 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：强力抗毒药剂（技能 130）。"
+    },
+    {
+      "id": 1244433,
+      "name": "治疗药水",
+      "category": "制作配方",
+      "band": "待核实",
+      "required": "—",
+      "yellow": 135,
+      "gray": 175,
+      "output": "治疗药水",
+      "materials": "铅瓶 ×1、辣椒 ×1、跌打草 ×1",
+      "detail": "客户端归类为治疗药水。"
+    },
+    {
+      "id": 1262996,
+      "name": "毒素研究",
+      "category": "制作配方",
+      "band": "75–150",
+      "required": 140,
+      "yellow": 140,
+      "gray": 140,
+      "output": "毒素研究",
+      "materials": "抗毒药剂 ×1、魔纹绷带 ×2、普通木柴 ×2",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：毒素研究（技能 140）。"
+    },
+    {
+      "id": 7928,
+      "name": "丝质绷带",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 150,
+      "yellow": 150,
+      "gray": 210,
+      "output": "丝质绷带",
+      "materials": "丝绸 ×1",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1259343,
+      "name": "巧妙药膏",
+      "category": "制作配方",
+      "band": "75–150",
+      "required": 140,
+      "yellow": 160,
+      "gray": 220,
+      "output": "巧妙药膏",
+      "materials": "鱼人的鳍 ×1、舒心草 ×1、雷霆麦酒 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：巧妙药膏（技能 140）。"
+    },
+    {
+      "id": 1244434,
+      "name": "强效治疗药水",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 155,
+      "yellow": 175,
+      "gray": 215,
+      "output": "强效治疗药水",
+      "materials": "铅瓶 ×1、辣椒 ×3、活根草 ×1",
+      "detail": "客户端归类为治疗药水。关联学习物品包括手册：强效治疗药水（技能 155）。"
+    },
+    {
+      "id": 7929,
+      "name": "厚丝质绷带",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 180,
+      "yellow": 180,
+      "gray": 240,
+      "output": "厚丝质绷带",
+      "materials": "丝绸 ×2",
+      "detail": "客户端归类为绷带。关联学习物品包括手册：厚丝质绷带（技能 180）。"
+    },
+    {
+      "id": 10840,
+      "name": "魔纹绷带",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 210,
+      "yellow": 210,
+      "gray": 270,
+      "output": "魔纹绷带",
+      "materials": "魔纹布 ×1",
+      "detail": "客户端归类为绷带。关联学习物品包括手册：魔纹绷带（技能 210）。"
+    },
+    {
+      "id": 1259348,
+      "name": "皮革止血带",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 200,
+      "yellow": 220,
+      "gray": 280,
+      "output": "皮革止血带",
+      "materials": "厚皮 ×2、丝线 ×2",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：皮革止血带（技能 200）。"
+    },
+    {
+      "id": 1259344,
+      "name": "优质药膏",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 210,
+      "yellow": 225,
+      "gray": 285,
+      "output": "优质药膏",
+      "materials": "元素之水 ×1、辣椒 ×1、矮人烈酒 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：优质药膏（技能 210）。"
+    },
+    {
+      "id": 1244435,
+      "name": "超强治疗药水",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 215,
+      "yellow": 230,
+      "gray": 270,
+      "output": "超强治疗药水",
+      "materials": "水晶瓶 ×1、舒心草 ×1、太阳草 ×1",
+      "detail": "客户端归类为治疗药水。关联学习物品包括手册：超强治疗药水（技能 215）。"
+    },
+    {
+      "id": 1259341,
+      "name": "强力抗毒药剂",
+      "category": "制作配方",
+      "band": "150–225",
+      "required": 215,
+      "yellow": 230,
+      "gray": 290,
+      "output": "强力抗毒药剂",
+      "materials": "肿胀的毒囊 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：强力抗毒药剂（技能 215）。"
+    },
+    {
+      "id": 10841,
+      "name": "厚魔纹绷带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 240,
+      "yellow": 240,
+      "gray": 300,
+      "output": "厚魔纹绷带",
+      "materials": "魔纹布 ×2",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 18629,
+      "name": "符文布绷带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 260,
+      "yellow": 260,
+      "gray": 320,
+      "output": "符文布绷带",
+      "materials": "符文布 ×1",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1259349,
+      "name": "外科止血带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 265,
+      "yellow": 280,
+      "gray": 340,
+      "output": "外科止血带",
+      "materials": "硬甲皮 ×2、符文布 ×2、粗丝线 ×2",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：外科止血带（技能 265）。"
+    },
+    {
+      "id": 18630,
+      "name": "厚符文布绷带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 290,
+      "yellow": 290,
+      "gray": 350,
+      "output": "厚符文布绷带",
+      "materials": "符文布 ×2",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1244436,
+      "name": "特效治疗药水",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 275,
+      "yellow": 290,
+      "gray": 330,
+      "output": "特效治疗药水",
+      "materials": "水晶瓶 ×1、舒心草 ×3、黄金参 ×1",
+      "detail": "客户端归类为治疗药水。关联学习物品包括手册：特效治疗药水（技能 275）。"
+    },
+    {
+      "id": 1259345,
+      "name": "强效药膏",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 280,
+      "yellow": 295,
+      "gray": 355,
+      "output": "强效药膏",
+      "materials": "水之精华 ×1、辣椒 ×1、壶装矮人蜜酒 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括手册：强效药膏（技能 280）。"
+    },
+    {
+      "id": 23787,
+      "name": "特效抗毒药剂",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 300,
+      "yellow": 300,
+      "gray": 360,
+      "output": "特效抗毒药剂",
+      "materials": "巨型毒囊 ×1",
+      "detail": "客户端归类为疗伤用品。关联学习物品包括配方：特效抗毒药剂（技能 300）。"
+    },
+    {
+      "id": 30021,
+      "name": "晶纹绷带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 300,
+      "yellow": 300,
+      "gray": 360,
+      "output": "晶纹绷带",
+      "materials": "DEPRECATED ITEM ×1、符文布 ×10",
+      "detail": "客户端归类为绷带。"
+    },
+    {
+      "id": 1263001,
+      "name": "瘟疫医生实验室",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 300,
+      "yellow": 300,
+      "gray": 300,
+      "output": "瘟疫医生实验室",
+      "materials": "普通木柴 ×2、强力抗毒药剂 ×2、厚符文布绷带 ×5",
+      "detail": "客户端归类为露营。关联学习物品包括蓝图：瘟疫医生实验室（技能 300）。"
+    },
+    {
+      "id": 470349,
+      "name": "致密符文布绷带",
+      "category": "制作配方",
+      "band": "225–300",
+      "required": 300,
+      "yellow": 315,
+      "gray": 340,
+      "output": "致密符文布绷带",
+      "materials": "厚符文布绷带 ×2",
+      "detail": "客户端归类为绷带。关联学习物品包括手册：致密符文布绷带（技能 300）。"
+    }
+  ]
+}

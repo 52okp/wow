@@ -1,0 +1,223 @@
+---
+import BaiduAnalytics from '../../components/BaiduAnalytics.astro';
+import { siteMarkPath } from '../../../site/identity.mjs';
+import { pageUrl } from '../../data/routes.mjs';
+
+const auctionPath = pageUrl('auction');
+const canonical = new URL(auctionPath, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看魔兽世界无限国服拍卖行报价，按市场搜索物品、比较在售价格并查看历史走势。">
+  <link rel="canonical" href={canonical.href}>
+  <link rel="icon" type="image/png" sizes="64x64" href={siteMarkPath}>
+  <link rel="stylesheet" href={auctionPath + "style.css"}>
+  <title>实时拍卖行 | 魔兽世界无限</title>
+  <script is:inline type="module" src={auctionPath + "app.js"}></script>
+  <BaiduAnalytics />
+  <script is:inline>
+      if (!window.CSS || !CSS.supports('display', 'grid') || !('noModule' in document.createElement('script'))) {
+        document.addEventListener('DOMContentLoaded', function () {
+          var tip = document.createElement('div');
+          tip.setAttribute('role', 'status');
+          tip.style.cssText = 'background:#fff4c2;color:#372813;padding:12px;text-align:center;font:16px sans-serif';
+          tip.textContent = '当前浏览器模式可能无法完整显示页面。请切换到极速模式或升级浏览器。';
+          document.body.insertBefore(tip, document.body.firstChild);
+        });
+      }
+    </script>
+  <script is:inline type="module" src="/wow-guides-widget.js?v=hub1"></script>
+  </head>
+<body>
+  <a class="skip-link" href="#main">跳到行情</a>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href={auctionPath} aria-label="实时拍卖行，魔兽世界无限首页">
+        <span class="brand-mark" aria-hidden="true">52</span><strong>实时拍卖行 <span class="brand-label">| 魔兽世界无限</span></strong>
+      </a>
+      <nav class="main-nav" aria-label="站点导航"><a href={auctionPath} aria-current="page">行情终端</a><a href={pageUrl('home')}>魔兽资料站</a></nav>
+      <div class="market-actions">
+        <label for="market">无限国服</label>
+        <select id="market" aria-label="当前市场">
+          <option value="pvp-horde">PvP · 部落</option>
+          <option value="pvp-alliance">PvP · 联盟</option>
+          <option value="normal-horde">普通 · 部落</option>
+          <option value="normal-alliance">普通 · 联盟</option>
+        </select>
+        <button id="refresh" type="button" class="outline-button refresh-button">刷新行情</button>
+        <button id="terminal-fullscreen" type="button" class="outline-button">全屏</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="frame terminal">
+    <header class="market-header">
+      <div class="market-overview">
+        <h1>国服拍卖行情</h1>
+        <span id="market-time"></span>
+      </div>
+      <div class="market-status">
+        <span id="market-status" role="status" data-state="loading">正在读取市场报价</span>
+        <label class="auto-refresh-control" title="网页可见时每 90 秒查询行情"><input id="auto-refresh" type="checkbox" checked>自动刷新</label>
+      </div>
+    </header>
+
+    <div class="market-ticker">
+      <h2 id="ticker-title">常用材料</h2>
+      <section id="featured" class="featured-grid" aria-labelledby="ticker-title"></section>
+    </div>
+
+    <div class="market-grid">
+      <section id="list-panel" class="panel list-panel" aria-labelledby="list-title">
+        <div class="panel-head">
+          <h2 id="list-title">市场物品</h2>
+          <button id="favorites-only" class="outline-button small-button" type="button" aria-pressed="false">我的自选</button>
+        </div>
+        <div class="list-controls">
+          <form id="filters" class="filters" role="search">
+            <label for="search" class="sr-only">物品名称或 ID</label>
+            <div class="search-input"><input id="search" type="search" placeholder="名称 / ID，多项用分号隔开" autocomplete="off" aria-describedby="search-error"><button id="clear-search" class="outline-button" type="button" aria-label="清除搜索">×</button></div>
+            <p id="search-error" class="filter-error" role="alert" hidden></p>
+            <details class="category-browser"><summary>物品分类</summary><div id="category-chips" class="category-tree" aria-label="物品分类"></div></details>
+            <details class="advanced-filters">
+              <summary>进阶筛选</summary>
+              <div class="advanced-fields">
+                <div class="filter-grid">
+                  <label for="slot">装备部位<select id="slot"><option value="">全部部位</option></select></label>
+                  <label for="sort">排序<select id="sort">
+                    <option value="turnover" disabled>1h 成交估算 · 暂无数据</option>
+                    <option value="quantity">在售数量 ↓</option>
+                    <option value="price-asc">最低单价 ↑</option>
+                    <option value="price-desc">最低单价 ↓</option>
+                    <option value="change-desc" disabled>24h 涨幅 · 缺少全市场基准</option>
+                    <option value="change-asc" disabled>24h 跌幅 · 缺少全市场基准</option>
+                  </select></label>
+                </div>
+                <fieldset class="quality-filter"><legend>品质（可多选）</legend><div id="quality"></div></fieldset>
+                <div class="filter-grid">
+                  <input id="category" type="hidden"><input id="subclass" type="hidden">
+                  <label for="min-level">最低物品等级<input id="min-level" type="number" min="0" step="1" placeholder="不限"></label>
+                  <label for="max-level">最高物品等级<input id="max-level" type="number" min="0" step="1" placeholder="不限"></label>
+                  <label for="max-price">最高单价（金）<input id="max-price" type="number" min="0" step="0.0001" placeholder="不限"></label>
+                </div>
+              </div>
+            </details>
+            <div class="filter-footer"><p class="secondary" id="list-count" aria-live="polite"></p><button id="reset-filters" class="text-button" type="button">重置</button></div>
+          </form>
+          <section id="groups-panel" class="watch-groups" aria-label="自选分组" hidden>
+            <label for="watch-group">查看分组<select id="watch-group"><option value="">星标关注</option></select></label>
+            <details><summary>管理分组</summary><p>仅保存在此浏览器，各市场分别管理。</p>
+              <label for="group-name" class="sr-only">分组名称</label><input id="group-name" maxlength="60" placeholder="分组名称，例如：团本消耗品">
+              <div class="group-actions"><button id="group-create" type="button" class="outline-button small-button">创建</button><button id="group-rename" type="button" class="outline-button small-button">重命名</button><button id="group-delete" type="button" class="outline-button small-button">删除分组</button></div>
+              <button id="group-item" type="button" class="outline-button small-button">将当前物品加入分组</button>
+              <p id="group-message" role="status"></p>
+            </details>
+          </section>
+        </div>
+        <p id="list-empty" class="empty-message">正在读取市场报价…</p>
+        <div id="table-area" class="market-table-wrap" role="region" aria-label="拍卖行物品报价列表" tabindex="0" hidden>
+          <table class="market-table">
+            <thead><tr><th scope="col">物品 / <button type="button" data-sort="quantity">数量</button></th><th scope="col"><button type="button" data-sort="price-asc">最低单价</button></th><th scope="col">24h 涨跌</th></tr></thead>
+            <tbody id="price-rows"></tbody>
+          </table>
+        </div>
+        <div id="pagination" class="pagination" hidden>
+          <span id="page-number"></span>
+          <button id="next" class="outline-button small-button" type="button">加载更多</button>
+        </div>
+      </section>
+
+      <section id="item-panel" class="panel item-panel" aria-labelledby="item-name" tabindex="-1">
+        <a id="back-to-list" class="mobile-back" href={auctionPath}>返回物品行情</a>
+        <div class="instrument-panel">
+          <div class="item-head">
+            <div id="item-icon" class="item-icon large-icon" aria-hidden="true"></div>
+            <div class="item-title">
+              <h2 id="item-name">选择物品</h2>
+              <p id="item-context" class="secondary">从物品列表打开报价和走势</p>
+            </div>
+            <button id="favorite" class="outline-button small-button" type="button" aria-pressed="false" disabled>加入自选</button>
+          </div>
+
+          <dl class="quote-grid">
+            <div class="primary-quote"><dt>最低单价</dt><dd id="item-min">—</dd></div>
+            <div><dt>挂单中位价</dt><dd id="item-median">—</dd></div>
+            <div><dt>在售数量</dt><dd id="item-quantity">—</dd></div>
+            <div><dt id="change-label">24h 涨跌</dt><dd id="item-change">—</dd></div>
+          </dl>
+        </div>
+
+        <section class="chart-section" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <h3 id="chart-title">价格走势</h3>
+            <div id="ranges" class="ranges" role="group" aria-label="走势图时间范围">
+              <button type="button" data-range="24h" aria-pressed="false">24 小时</button>
+              <button type="button" data-range="7d" aria-pressed="true">7 天</button>
+            </div>
+          </div>
+          <div class="chart-toolbar"><div id="periods" class="ranges" role="group" aria-label="报价周期"><button type="button" disabled title="数据源没有分钟采样">1m</button><button type="button" disabled title="数据源没有分钟采样">5m</button><button type="button" disabled title="数据源没有分钟采样">15m</button><button type="button" data-period="1h" aria-pressed="true">1h</button><button type="button" data-period="4h" aria-pressed="false">4h</button><button type="button" data-period="1d" aria-pressed="false">1d</button></div><button id="chart-fullscreen" type="button" class="text-button">放大图表</button></div>
+          <div class="chart-toolbar"><div class="chart-options"><label for="chart-mode" class="sr-only">图表类型</label><select id="chart-mode"><option value="candles">报价 K 线</option><option value="line">价格折线</option></select><label><input id="chart-ma" type="checkbox">MA5</label><label><input id="chart-macd" type="checkbox">MACD</label><button id="chart-reset" type="button" class="text-button">重置视图</button></div></div>
+          <p id="chart-readout" class="chart-readout" aria-live="polite">选择物品查看行情</p>
+          <div id="plot" class="plot">
+            <p id="chart-message" role="status">选择一个物品查看历史报价</p>
+            <canvas id="chart" height="286" role="group" tabindex="0" aria-label="报价图表，左右键查看报价，Home 和 End 到首尾，Escape 返回最新报价" hidden></canvas>
+            <div id="chart-tooltip" class="chart-tooltip" aria-hidden="true" hidden></div>
+          </div>
+          <p class="chart-note">K 线由小时价格采样汇总，开盘沿用前收盘；空缺时段留空。MA / MACD 按有采样的周期计算。下方为挂单快照数量，并非成交量。滚轮缩放，拖动平移。</p>
+          <details id="history-details" class="history-details" hidden>
+            <summary>查看历史报价明细</summary>
+            <div class="history-table-wrap">
+              <table class="history-table">
+                <thead><tr><th scope="col">采集时间（北京）</th><th scope="col">最低单价</th><th scope="col">中位价</th></tr></thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-credit" id="item-source" hidden><a id="item-credit" href="https://ahledger.com/" rel="nofollow">Prices from AHledger</a> <span id="observed"></span></p>
+        </section>
+        <section class="price-reference" aria-labelledby="summary-title">
+          <div class="section-head"><h3 id="summary-title">价格参考</h3><span class="section-note">市场历史快照</span></div>
+          <dl>
+            <div><dt>7 日中位价</dt><dd id="median-seven">—</dd></div>
+            <div><dt>30 日中位价</dt><dd id="median-thirty">—</dd></div>
+            <div><dt>30 日价格区间</dt><dd id="price-range">—</dd></div>
+          </dl>
+        </section>
+      </section>
+
+      <aside id="quote-panel" class="panel item-facts" aria-label="报价与物品档案">
+          <section class="facts-box depth-box" aria-labelledby="depth-title">
+            <div class="rail-head"><h3 id="depth-title">挂单深度</h3></div>
+            <div class="depth-columns"><span>单价</span><span>数量</span><span>累计数量</span></div>
+            <p class="depth-empty">暂无逐档挂单数据<small>当前数据源提供汇总报价。</small></p>
+            <div class="depth-columns depth-footer"><span>最低单价</span><strong id="depth-min">—</strong></div>
+          </section>
+          <section class="facts-box" aria-labelledby="facts-title">
+            <h3 id="facts-title">物品档案</h3>
+            <dl>
+              <div><dt>类别</dt><dd id="item-category">—</dd></div>
+              <div><dt>品质</dt><dd id="item-quality">—</dd></div>
+              <div><dt>物品等级</dt><dd id="item-level">—</dd></div>
+              <div><dt>需要等级</dt><dd id="item-required">—</dd></div>
+            </dl>
+          </section>
+          <details class="data-info">
+            <summary>行情口径</summary>
+            <p>价格与数量来自挂单快照。24h 涨跌以单品采集时间为基准，历史不足时对比最早报价。</p>
+          </details>
+      </aside>
+    </div>
+
+    <noscript><p>请启用 JavaScript 后查看拍卖行情。</p></noscript>
+    <footer class="site-footer">
+      <span>挂单快照 · 北京时间</span>
+      <a href="https://ahledger.com/" rel="nofollow">Prices from AHledger</a>
+    </footer>
+  </main>
+</body>
+</html>
