@@ -1,0 +1,33 @@
+{extend name="main"}
+{block name="content"}
+<div class="layui-card" id="wow-admin" data-csrf="{$csrf}" data-endpoint="{:url('status')}">
+ <div class="layui-card-header">魔兽世界无限资料管理</div>
+ <div class="layui-card-body">
+  <p id="wow-message" role="status">正在读取…</p><p id="wow-state"></p>
+  <button class="layui-btn layui-btn-primary" data-action="refresh">刷新状态</button>
+  <button class="layui-btn" data-action="publish">构建并发布资料</button>
+  <button class="layui-btn layui-btn-primary" data-action="resume">继续未完成发布</button>
+  <button class="layui-btn layui-btn-primary" data-action="cancel">取消未完成发布</button>
+  <button class="layui-btn layui-btn-primary" data-action="enable">开启公共 API</button>
+  <button class="layui-btn layui-btn-primary" data-action="disable">关闭公共 API</button>
+  <button class="layui-btn layui-btn-primary" data-action="prune">清理旧快照</button>
+  <hr><h3>导入资料</h3><p>上传完整 NDJSON 资料包。导入只进入暂存区；检查差异、采用批次并发布后才影响公开资料。人工修正会保留。关闭页面会暂停批次请求，可稍后继续。</p>
+  <input type="file" id="wow-file" accept=".ndjson"><button class="layui-btn" data-action="upload">上传并导入</button>
+  <div id="wow-batches"></div><h3>发布版本</h3><div id="wow-releases"></div>
+  <hr><h3>资料查看与人工修正</h3>
+  <label>批次 <select id="wow-batch"></select></label>
+  <label>类型 <select id="wow-kind"><option value="item">物品</option><option value="spell">法术</option><option value="npc">NPC</option><option value="quest">任务</option><option value="dungeon">副本</option></select></label>
+  <input id="wow-query" placeholder="名称"><button class="layui-btn layui-btn-primary" data-action="search">查询</button>
+  <div id="wow-records"></div><button data-action="previous">上一页</button><span id="wow-page"></span><button data-action="next">下一页</button>
+  <form id="wow-edit" hidden class="layui-form-item"><h4 id="wow-edit-title"></h4>
+   <label>修正名称<input class="layui-input" name="name" maxlength="255"></label><label>修正说明<textarea class="layui-textarea" name="summary" maxlength="1000"></textarea></label>
+   <label><input type="checkbox" name="hidden">不公开该资料</label><button class="layui-btn" type="submit">保存修正</button><button type="button" data-action="resetpatch">清除人工修正</button>
+   <pre id="wow-diff" style="white-space:pre-wrap;max-height:360px;overflow:auto"></pre>
+  </form>
+  <hr><h3>攻略草稿与发布</h3><p>正文支持富文本、图片和视频，使用系统配置的存储引擎上传。保存时自动过滤不安全的内容。攻略公开接口与小程序页面另行接入。</p>
+  <button data-action="newguide">新建攻略</button><div id="wow-guides"></div>
+  <form id="wow-guide"><input name="title" class="layui-input" placeholder="标题" maxlength="255" required><input name="category" class="layui-input" placeholder="分类" maxlength="100"><div class="relative"><input name="cover" class="layui-input" placeholder="封面图片地址"><button type="button" data-file="btn" data-field="cover" data-type="png,jpg,jpeg,webp,gif" data-path="wow/guides">上传封面</button><button type="button" data-file="image" data-field="cover" data-type="png,jpg,jpeg,webp,gif">选择已有图片</button></div><textarea name="summary" class="layui-textarea" placeholder="摘要"></textarea><textarea id="wow-guide-content" name="content" class="layui-textarea" placeholder="正文" style="min-height:260px"></textarea><button type="submit" class="layui-btn">保存草稿</button><button type="button" data-action="guidepublish">保存并发布攻略</button></form>
+ </div>
+</div>
+<script src="__ROOT__/static/wow-admin.js"></script>
+{/block}
