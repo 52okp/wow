@@ -73,6 +73,55 @@ try{
         $shell=str_replace('</head>','<link rel="stylesheet" href="/quest-route.css?v=1"></head>',$shell);
     }
     if($showGuides)$main=GuidePanels::decorate($main,$path,$response['guideSections']??[]);
+    // The native response supplies <main>; put the homepage-only banner in that fragment.
+    if($path==='/' && !str_contains($main,'id="wow-xiaolong-promo"')){
+        $foodAnchor = '~<section\b[^>]*\saria-labelledby=(?:"home-class-food-title"|\'home-class-food-title\')(?=\s|>)[^>]*>~i';
+        $anchorCount = preg_match_all($foodAnchor,$main,$foodMatches,PREG_OFFSET_CAPTURE);
+        $headEnd = strripos($shell,'</head>');
+        if($anchorCount===1 && $headEnd!==false){
+            $banner = <<<'XIAOLONG_HTML'
+<section id="wow-xiaolong-promo" aria-label="小龙攻略书">
+  <img class="wow-xl-desktop" src="/images/xiaolong-promo/xiaolong-banner-v2.webp" width="2048" height="546" loading="lazy" decoding="async" alt="小龙攻略书：用微信小程序查物品、看任务路线、试天赋加点">
+  <details class="wow-xl-mobile">
+    <summary>
+      <strong>小龙攻略书</strong>
+      <span>用微信小程序查物品、看任务路线、试天赋加点</span>
+      <span class="wow-xl-expand">小程序码</span>
+    </summary>
+    <div class="wow-xl-code">
+      <a href="/images/xiaolong-promo/xiaolong-wechat-code.jpg" aria-label="打开小龙攻略书小程序码原图">
+        <img src="/images/xiaolong-promo/xiaolong-wechat-code.jpg" width="344" height="344" loading="lazy" decoding="async" alt="小龙攻略书微信小程序码">
+      </a>
+      <small>微信内长按识别，也可以点开原图。</small>
+    </div>
+  </details>
+</section>
+XIAOLONG_HTML;
+            $promoStyle = <<<'XIAOLONG_CSS'
+<style id="wow-xiaolong-promo-css">
+#wow-xiaolong-promo{width:100%;margin:1.25rem auto}
+#wow-xiaolong-promo .wow-xl-desktop{display:block;width:100%;height:auto}
+#wow-xiaolong-promo .wow-xl-mobile{display:none}
+@media(max-width:767px){
+  #wow-xiaolong-promo .wow-xl-desktop{display:none}
+  #wow-xiaolong-promo .wow-xl-mobile{display:block;border:1px solid #d7bd8b;border-radius:.85rem;background:#f8edd6;color:#352819}
+  #wow-xiaolong-promo summary{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1rem 1.1rem;cursor:pointer}
+  #wow-xiaolong-promo summary::-webkit-details-marker{display:none}
+  #wow-xiaolong-promo summary strong{font-size:1.15rem;line-height:1.3}
+  #wow-xiaolong-promo summary span{line-height:1.5}
+  #wow-xiaolong-promo .wow-xl-expand{display:inline-flex;gap:.45rem;align-items:center;margin-top:.15rem;border:1px solid #ba955a;border-radius:1rem;background:#fff9eb;padding:.2rem .65rem;font-size:.9rem}
+  #wow-xiaolong-promo .wow-xl-expand::after{content:"▾"}
+  #wow-xiaolong-promo details[open] .wow-xl-expand::after{content:"▴"}
+  #wow-xiaolong-promo .wow-xl-code{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:0 1rem 1rem;text-align:center}
+  #wow-xiaolong-promo .wow-xl-code a{display:block;max-width:100%;width:12rem}
+  #wow-xiaolong-promo .wow-xl-code img{display:block;max-width:100%;height:auto}
+}
+</style>
+XIAOLONG_CSS;
+            $main = substr_replace($main,$banner."\n",$foodMatches[0][0][1],0);
+            $shell = substr_replace($shell,$promoStyle."\n",$headEnd,0);
+        }
+    }
     $shell=preg_replace_callback('~<main\b[\s\S]*?</main>~i',fn()=>$main,$shell,1);
     $shell=preg_replace_callback('~<title>[\s\S]*?</title>~i',fn()=>'<title>'.nativeEscape($data['title']).' - 魔兽世界无限</title>',$shell,1);
     $shell=preg_replace('~<meta\b[^>]*name=["\']description["\'][^>]*>|<link\b[^>]*rel=["\']canonical["\'][^>]*>|<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>[\s\S]*?</script>~i','',$shell);

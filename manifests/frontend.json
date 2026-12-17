@@ -1,8 +1,8 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "files": {
     ".env.example": "662354e97264c2ecae5f87347d8eee0c68876cddfc5d80b9c08a70f7b336f17c",
-    "VERSION": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca",
+    "VERSION": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c",
     "_wow/GuideClient.php": "80e1d3792c293504481dba17148675f4af4af72bb95e0fde10352832e1d9bee6",
     "_wow/GuidePanels.php": "218ef5eb7bccf3c0200a9d6d0e0c0e67e8930a1a072872d7ec06ce95d053e7d4",
     "_wow/QuestMaps.php": "a3df50bfdf8c998ccee11a1190e34880bbd6d28c2ec5883389f0c57f6b4b79de",
@@ -1036,6 +1036,8 @@
     "images/races/alliance-crest.webp": "e207acf9476b48667ca98300b6a954ceb1bf6fa8ca802b8fe70d8add0eaf94d2",
     "images/races/horde-banner.webp": "29e68dcb595f8f0525477674266c639e74485e6855c5a29db5f66ca2986fe8db",
     "images/races/horde-crest.webp": "d7a9474b48fff963181431d3bb7c1860e6559564828568de0c95df2471eb607b",
+    "images/xiaolong-promo/xiaolong-banner-v2.webp": "1d983e0e7e90b2354a6dd4ea3c3301552e1d4f9f415276f0f5bb7b6618b1d244",
+    "images/xiaolong-promo/xiaolong-wechat-code.jpg": "3d354d459d995795ce63bde59c823f7cf624160105bef6a747f78d8898e8f758",
     "index.php": "c535ca7dc223f28fda539537f33e6e75b139cd0d98cf18020a8148b1b2a4e1c2",
     "legacy/index.html": "c3e124d936d0ac59f27853fc96e8a84e48d2bee38a18e861ddb26225a423504c",
     "map/index.html": "baa443b7efd384883f4cc63e067e809e049bf2464b1d2aebc0bfe8f70bf4af4a",
@@ -1097,7 +1099,7 @@
     "stat-caps/index.html": "ffe66a0dd217a7c0d0835517cb051b721b2733bac2aff0b1c324640eb19b30ae",
     "tools/talent-calc/index.html": "43fe1216de8a70efeffe908ca0a85619b4d581f981a039fe1f3df5511beb449e",
     "wow-api.php": "25cd5e060ff18f7f3b112df687fa7406c5d014dbf9ac630cd39d4180000b5391",
-    "wow-content.php": "a86e2dee9a9cad358d7b7a3c452613d27624ac1a382acd86ff59c39f45582271",
+    "wow-content.php": "2708a02b74deb194a820321cf7ee3466667dd658a30b410366a256040470e1a4",
     "wow-guides-widget.js": "8fb09358f0efb8db06dfac14bb95fcc2f75854ae5d6f2d8a5b502caffc2cd4d8",
     "wow-guides.css": "e8c1384dc5a195a261869db0abffcea2f4a3e24564f6df5ced73601d7fbd3012",
     "wow-guides.php": "74393d8b88afb3c05751f3490cd8e306851e63074d8ccdc62bbd769972e7d2a6",

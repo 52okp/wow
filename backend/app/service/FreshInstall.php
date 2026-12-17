@@ -29,7 +29,7 @@ final class FreshInstall
         if($db->query('SHOW TABLES')->fetchColumn()!==false)throw new RuntimeException('请选择新的空数据库；不会修改已有站点数据库。');
         $handle=@fopen($root.'/install.lock','x');if(!$handle)throw new RuntimeException('无法创建安装锁，或另一个安装正在进行。');
         fwrite($handle,'installing');fclose($handle);chmod($root.'/install.lock',0600);
-        $config=['ADMIN_USERNAME'=>$input['admin'],'APP_DEBUG'=>'false','APP_VERSION'=>'1.1.2','DB_TYPE'=>'mysql','DB_MYSQL_HOST'=>$input['host'],'DB_MYSQL_PORT'=>$input['port'],'DB_MYSQL_DATABASE'=>$input['database'],'DB_MYSQL_USERNAME'=>$input['username'],'DB_MYSQL_PASSWORD_B64'=>base64_encode($input['password']),'DB_MYSQL_PREFIX'=>'','DB_MYSQL_CHARSET'=>'utf8mb4','CACHE_TYPE'=>'file','SESSION_TYPE'=>'file','SESSION_NAME'=>'wow_admin','SESSION_EXPIRE'=>'7200','OSS_ORIGIN'=>'https://app.52okp.com','OSS_PROJECT'=>'wow52okp','OSS_TOKEN'=>''];
+        $config=['ADMIN_USERNAME'=>$input['admin'],'APP_DEBUG'=>'false','APP_VERSION'=>'1.1.3','DB_TYPE'=>'mysql','DB_MYSQL_HOST'=>$input['host'],'DB_MYSQL_PORT'=>$input['port'],'DB_MYSQL_DATABASE'=>$input['database'],'DB_MYSQL_USERNAME'=>$input['username'],'DB_MYSQL_PASSWORD_B64'=>base64_encode($input['password']),'DB_MYSQL_PREFIX'=>'','DB_MYSQL_CHARSET'=>'utf8mb4','CACHE_TYPE'=>'file','SESSION_TYPE'=>'file','SESSION_NAME'=>'wow_admin','SESSION_EXPIRE'=>'7200','OSS_ORIGIN'=>'https://app.52okp.com','OSS_PROJECT'=>'wow52okp','OSS_TOKEN'=>''];
         $text='';foreach($config as $key=>$value)$text.=$key.'='.$value."\n";
         $env=fopen($root.'/.env','x');if(!$env)throw new RuntimeException('无法创建配置。');
         try{if(fwrite($env,$text)!==strlen($text))throw new RuntimeException('配置写入不完整。');}finally{fclose($env);}chmod($root.'/.env',0600);

@@ -1,8 +1,8 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "files": {
-    ".env.example": "817d3983345e2abca4838f0ca7b4ef38de7d261df7ce93d4199e1dcdd9fcbcda",
-    "VERSION": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca",
+    ".env.example": "e958a19a63f06b060c16530fce39b8bc415320b5c9b563b0aad6e223041c9330",
+    "VERSION": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c",
     "app/admin/Img2Storage.php": "0535c73e6827e21188cee888478a9cf3963f371973c4ee69c05069a8f59462f7",
     "app/admin/Service.php": "c783808955d1f1f9707ca87f37e1aee6fd8c2f9a1d6814dd5f688de312ee005a",
     "app/admin/controller/Auth.php": "4875fc3d828acb50b4cd31927a74fc8ed8991a652a43b2e496241fec3bb2a65c",
@@ -79,7 +79,7 @@
     "app/service/AdminPassword.php": "2ef64818b4f1edcba5b21a3ced793650e5ca30615c5acb87219e00c7c62c8bea",
     "app/service/AdminSecurity.php": "905d023c67231b4fb50fedd79cd51fb549b0f2fca9626f890406e7d981f79f2e",
     "app/service/ConsoleHealth.php": "a34e0e0024478bcb8ebc762b25c969552b5075965bc0e5e6f23a7ce78825b720",
-    "app/service/FreshInstall.php": "2f1931c4e9e2cb2aebedd1b2acfb86ca97354f8820a03f551cb90d2909ccd25f",
+    "app/service/FreshInstall.php": "52ae3e7f635a2a598318bf84a9676774b8c45dbfba5d373e4373bb23d5792541",
     "app/service/SchemaHealth.php": "afea04cf2c9eb56229a9e4e1e28681bcebc127c0d992b2a5680f4fe62ff8d8ac",
     "app/service/SiteAccess.php": "82e81f65002704eadd395aef5b787f02ff8d6269d6e00c84c29b50aefe62fd9b",
     "app/service/UpdateCenter.php": "5b68f8bebf8a75cc18b1c928d15f6c89df92331fab3b5b54d71615c8e55c316c",
